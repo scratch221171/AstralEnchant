@@ -31,6 +31,7 @@
 
 package net.scratch221171.astralenchant.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.tags.TagKey;
@@ -41,8 +42,6 @@ import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = DamageSource.class, remap = false)
 public class DamageSourceMixin implements IDamageSourceExtension {
@@ -54,13 +53,11 @@ public class DamageSourceMixin implements IDamageSourceExtension {
     /**
      * {@link AEEnchantments#NULLIFICATION} または {@link AEEnchantments#REACTIVE_ARMOR} によるタグ編集を反映する。
      */
-    @Inject(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("RETURN"), cancellable = true)
-    private void astralenchant$isExtraTag(TagKey<DamageType> tag, CallbackInfoReturnable<Boolean> cir) {
-        if (this.astralenchant$extraTags != null && this.astralenchant$extraTags.contains(tag)) {
-            cir.setReturnValue(true);
-        } else if (this.astralenchant$disabledTags != null && this.astralenchant$disabledTags.contains(tag)) {
-            cir.setReturnValue(false);
-        }
+    @ModifyReturnValue(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("RETURN"))
+    private boolean astralenchant$isExtraTag(boolean original, TagKey<DamageType> tag) {
+        if (this.astralenchant$extraTags != null && this.astralenchant$extraTags.contains(tag)) return true;
+        if (this.astralenchant$disabledTags != null && this.astralenchant$disabledTags.contains(tag)) return false;
+        return original;
     }
 
     @Override
@@ -91,5 +88,11 @@ public class DamageSourceMixin implements IDamageSourceExtension {
         if (this.astralenchant$disabledTags != null) {
             this.astralenchant$disabledTags.remove(tag);
         }
+    }
+
+    @Override
+    public void astralenchant$clearTagOverrides() {
+        this.astralenchant$extraTags = null;
+        this.astralenchant$disabledTags = null;
     }
 }

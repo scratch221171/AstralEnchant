@@ -14,6 +14,27 @@ import net.scratch221171.astralenchant.config.ServerConfig;
 
 public class EssenceOfEnchantmentHandler {
 
+    public static BiConsumer<Holder<Attribute>, AttributeModifier> wrapConsumer(
+            ItemStack stack, BiConsumer<Holder<Attribute>, AttributeModifier> original, String slotName) {
+        return new BiConsumer<>() {
+            private boolean resolved;
+            private int totalLevel;
+            private int level;
+
+            @Override
+            public void accept(Holder<Attribute> attribute, AttributeModifier modifier) {
+                // 最初の modifier が来たときに一度だけ調べる
+                if (!resolved) {
+                    totalLevel = stack.isEmpty() ? 0 : getTotalEnchantmentLevel(stack);
+                    level = totalLevel > 0 ? getLevel(stack) : 0;
+                    resolved = true;
+                }
+                addBonus(level, totalLevel, attribute, original, modifier.id(), slotName);
+                original.accept(attribute, modifier);
+            }
+        };
+    }
+
     public static void addModifier(
             ItemStack stack,
             int totalLevel,
@@ -21,36 +42,43 @@ public class EssenceOfEnchantmentHandler {
             BiConsumer<Holder<Attribute>, AttributeModifier> consumer,
             ResourceLocation id,
             String slotName) {
-        if (stack.isEmpty()) return;
+        if (stack.isEmpty() || totalLevel <= 0) return;
+        addBonus(getLevel(stack), totalLevel, attribute, consumer, id, slotName);
+    }
 
-        AEUtil.getEnchantmentHolder(AEEnchantments.ESSENCE_OF_ENCHANTMENT).ifPresent(holder -> {
-            var level = stack.getEnchantmentLevel(holder);
-            if (level <= 0) return;
-
-            var newId = ModUtils.loc("eoe_bonus_" + id.getNamespace() + "_" + id.getPath() + "_" + slotName);
-            var sentiment = ((IAttributeSentimentExtension) attribute.value()).astralenchant$getSentiment();
-            AttributeModifier newModifier;
-            var multiplier = ServerConfig.EnchantmentSettings.EssenceOfEnchantment.MULTIPLIER.getAsDouble();
-            switch (sentiment) {
-                // *(1 + a)
-                case POSITIVE ->
-                    newModifier = new AttributeModifier(
-                            newId,
-                            totalLevel * level * multiplier / 100f,
-                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-                // /(1 + a)
-                case NEGATIVE ->
-                    newModifier = new AttributeModifier(
-                            newId,
-                            -1 + 1 / (totalLevel * level * multiplier / 100f + 1),
-                            AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-                default -> {
-                    return;
-                }
+    private static void addBonus(
+            int level,
+            int totalLevel,
+            Holder<Attribute> attribute,
+            BiConsumer<Holder<Attribute>, AttributeModifier> consumer,
+            ResourceLocation id,
+            String slotName) {
+        if (level <= 0) return;
+        var newId = ModUtils.loc("eoe_bonus_" + id.getNamespace() + "_" + id.getPath() + "_" + slotName);
+        var sentiment = ((IAttributeSentimentExtension) attribute.value()).astralenchant$getSentiment();
+        AttributeModifier newModifier;
+        var multiplier = ServerConfig.EnchantmentSettings.EssenceOfEnchantment.MULTIPLIER.getAsDouble();
+        switch (sentiment) {
+            // *(1 + a)
+            case POSITIVE ->
+                newModifier = new AttributeModifier(
+                        newId, totalLevel * level * multiplier / 100f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            // /(1 + a)
+            case NEGATIVE ->
+                newModifier = new AttributeModifier(
+                        newId,
+                        -1 + 1 / (totalLevel * level * multiplier / 100f + 1),
+                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            default -> {
+                return;
             }
+        }
 
-            consumer.accept(attribute, newModifier);
-        });
+        consumer.accept(attribute, newModifier);
+    }
+
+    private static int getLevel(ItemStack stack) {
+        return AEUtil.getEnchantmentLevel(AEEnchantments.ESSENCE_OF_ENCHANTMENT, stack);
     }
 
     public static int getTotalEnchantmentLevel(ItemStack stack) {

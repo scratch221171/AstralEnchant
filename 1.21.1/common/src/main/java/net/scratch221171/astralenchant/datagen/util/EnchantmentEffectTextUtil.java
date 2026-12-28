@@ -29,11 +29,12 @@ public final class EnchantmentEffectTextUtil {
         if (value instanceof LevelBasedValue.Linear(float base1, float perLevelAboveFirst)) {
             var base = format(base1, isPercent);
             if (perLevelAboveFirst == 0f) return base;
-            return base + "+(" + format(perLevelAboveFirst, isPercent) + ")\\*レベル";
+            // Linearはレベル1のときbaseになる
+            return base + "+(" + format(perLevelAboveFirst, isPercent) + ")\\*(Lv-1)";
         }
         if (value instanceof LevelBasedValue.LevelsSquared(float added1)) {
             var added = format(added1, isPercent);
-            return added + "+(レベル^2)*100%%";
+            return added + "+(Lv^2)*100%%";
         }
 
         // Clamped/Fraction/Lookup等は未対応

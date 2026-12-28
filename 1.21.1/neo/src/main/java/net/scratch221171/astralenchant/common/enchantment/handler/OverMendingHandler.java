@@ -11,18 +11,11 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.registry.AEDataComponents;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 
 public class OverMendingHandler {
-
-    public static void addExtraDurability(PlayerXpEvent.PickupXp event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            event.getOrb().value = repairPlayerItems(player, event.getOrb().value);
-        }
-    }
 
     public static int repairPlayerItems(ServerPlayer player, int value) {
         var optional = getRandomItemWith(player, stack -> {
@@ -40,7 +33,7 @@ public class OverMendingHandler {
             if (j > 0) {
                 int k = value - j * value / i;
                 if (k > 0) {
-                    return repairPlayerItems(player, value);
+                    return repairPlayerItems(player, k);
                 }
             }
 

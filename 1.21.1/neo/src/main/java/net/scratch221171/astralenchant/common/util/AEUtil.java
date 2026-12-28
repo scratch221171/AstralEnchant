@@ -1,6 +1,5 @@
 package net.scratch221171.astralenchant.common.util;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -15,6 +14,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -25,16 +25,16 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public class AEUtil {
+    private static final EquipmentSlot[] EQUIPMENT_SLOTS = EquipmentSlot.values();
+
     private static Optional<RegistryAccess> getRegistryAccess() {
-        Optional<RegistryAccess> access = Optional.empty();
-        switch (FMLEnvironment.dist) {
-            case CLIENT ->
-                access = Optional.ofNullable(Minecraft.getInstance().level).map(Level::registryAccess);
-            case DEDICATED_SERVER ->
-                access = Optional.ofNullable(ServerLifecycleHooks.getCurrentServer())
-                        .map(MinecraftServer::registryAccess);
+        var server = ServerLifecycleHooks.getCurrentServer();
+        // シングルプレイのサーバースレッドではクライアントのlevelがまだnullのことがある(ワールド参加直後など)ので、
+        // サーバー側の処理では必ずサーバーのレジストリを使う
+        if (FMLEnvironment.dist.isDedicatedServer() || (server != null && server.isSameThread())) {
+            return Optional.ofNullable(server).map(MinecraftServer::registryAccess);
         }
-        return access;
+        return Optional.ofNullable(Minecraft.getInstance().level).map(Level::registryAccess);
     }
 
     public static Optional<Holder.Reference<Enchantment>> getEnchantmentHolder(ResourceKey<Enchantment> key) {
@@ -62,6 +62,24 @@ public class AEUtil {
                 .orElse(0);
     }
 
+    /**
+     * {@link EnchantmentHelper#getEnchantmentLevel(Holder, LivingEntity)} が1以上かどうかを調べる。
+     * 毎tickや攻撃のたびに呼ぶ処理のため、何も装備していないエンティティでは何も生成せずに終わるようにしている。
+     */
+    public static boolean isEquippedWith(ResourceKey<Enchantment> key, LivingEntity entity) {
+        Holder<Enchantment> holder = null;
+        for (EquipmentSlot slot : EQUIPMENT_SLOTS) {
+            ItemStack stack = entity.getItemBySlot(slot);
+            if (stack.isEmpty()) continue;
+            if (holder == null) {
+                holder = getEnchantmentHolder(key, entity).orElse(null);
+                if (holder == null) return false;
+            }
+            if (holder.value().matchingSlot(slot) && stack.getEnchantmentLevel(holder) > 0) return true;
+        }
+        return false;
+    }
+
     // ServerLifecycleHooks.getCurrentServerからレジストリを取得し，エンチャントレベルを取得する
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, ItemStack stack) {
         return getRegistryAccess()
@@ -78,22 +96,19 @@ public class AEUtil {
         return getEnchantmentLevel(key, stack, provider.lookupOrThrow(Registries.ENCHANTMENT));
     }
 
-    // ItemStack.getAllEnchantmentsに基づいてエンチャントレベルを取得する
+    // GetEnchantmentLevelEventによる増減も含めたエンチャントレベルを取得する
+    // 全エンチャントの一覧を作らず、調べたいものだけを問い合わせる
     public static int getEnchantmentLevel(
             ResourceKey<Enchantment> key, ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
-        return stack.getAllEnchantments(lookup).entrySet().stream()
-                .filter(entry -> entry.getKey().is(key))
-                .findFirst()
-                .map(Object2IntMap.Entry::getIntValue)
-                .orElse(0);
+        if (stack.isEmpty()) return 0;
+        return lookup.get(key).map(stack::getEnchantmentLevel).orElse(0);
     }
 
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, ItemEnchantments enchantments) {
-        return enchantments.entrySet().stream()
-                .filter(entry -> entry.getKey().is(key))
-                .findFirst()
-                .map(Object2IntMap.Entry::getIntValue)
-                .orElse(0);
+        for (var entry : enchantments.entrySet()) {
+            if (entry.getKey().is(key)) return entry.getIntValue();
+        }
+        return 0;
     }
 
     public static ItemEnchantments getAllEnchantments(ItemStack stack) {

@@ -22,7 +22,7 @@ public class LivingEntityMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     public void forceNoPhysics(CallbackInfo ci) {
         var self = (LivingEntity) (Object) this;
-        if (AEUtil.getEnchantmentLevel(AEEnchantments.CURSE_OF_INTANGIBILITY, self) > 0) {
+        if (AEUtil.isEquippedWith(AEEnchantments.CURSE_OF_INTANGIBILITY, self)) {
             self.noPhysics = true;
             self.setOnGround(false);
             self.setSwimming(false);
@@ -36,7 +36,9 @@ public class LivingEntityMixin {
     @Inject(method = "onAttributeUpdated", at = @At("TAIL"))
     private void handleOverflowedFoodLevel(Holder<Attribute> attribute, CallbackInfo ci) {
         if (attribute.is(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER) && (Object) this instanceof Player player) {
-            ((IFoodDataExtension) player.getFoodData()).astralenchant$update();
+            var foodData = (IFoodDataExtension) player.getFoodData();
+            foodData.astralenchant$setPlayer(player);
+            foodData.astralenchant$update();
         }
     }
 }

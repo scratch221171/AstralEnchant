@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.scratch221171.astralenchant.client.gui.food.NumericFoodDisplayRenderer;
-import net.scratch221171.astralenchant.common.registry.AEAttributes;
 import net.scratch221171.astralenchant.compat.appleskin.FoodPrediction;
 import net.scratch221171.astralenchant.config.ClientConfig;
 import net.scratch221171.astralenchant.mixin.compat.client.appleskin.HUDOverlayHandlerAccessor;
@@ -22,7 +21,7 @@ public final class NumericFoodDisplayClientHandler {
         if (!NumericFoodDisplayRenderer.isEnabled(player)) return;
         event.setCanceled(true);
 
-        int cap = (int) (20 * player.getAttributeValue(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER));
+        int cap = NumericFoodDisplayRenderer.getFoodLevelCap(player);
         int saturationLevel = Math.round(event.saturationLevel);
 
         NumericFoodDisplayRenderer.DisplayText dt = NumericFoodDisplayRenderer.buildDisplayText(saturationLevel, cap);
@@ -64,7 +63,7 @@ public final class NumericFoodDisplayClientHandler {
         event.setCanceled(true);
 
         int foodLevel = event.currentFoodLevel;
-        int cap = (int) (20 * player.getAttributeValue(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER));
+        int cap = NumericFoodDisplayRenderer.getFoodLevelCap(player);
 
         FoodPrediction.Result prediction = FoodPrediction.queryHeldFood(player);
         if (prediction != null) {

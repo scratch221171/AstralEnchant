@@ -21,12 +21,13 @@ public class TransformRecipeHandler {
     private static final int REQUIRED_TIME = 20;
 
     public static void handle(EntityTickEvent event) {
-        if (event.getEntity().level().isClientSide) return;
-        // ae2があればそっちのレシピを使ってもらおう
-        if (ModList.get().isLoaded("ae2")) return;
+        // 全エンティティで毎tick呼ばれるので、対象のアイテム以外を最初に除く
         if (!(event.getEntity() instanceof ItemEntity itemEntity)) return;
         var stack = itemEntity.getItem();
         if (!stack.is(AEItems.LAVAPROOF_ARCANE_QUARTZ)) return;
+        if (itemEntity.level().isClientSide) return;
+        // ae2があればそっちのレシピを使ってもらおう
+        if (ModList.get().isLoaded("ae2")) return;
 
         var fluidState = itemEntity
                 .level()

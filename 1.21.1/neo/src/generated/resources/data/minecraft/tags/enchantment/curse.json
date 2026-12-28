@@ -1,7 +1,16 @@
 {
   "values": [
-    "astralenchant:curse_of_ignorance",
-    "astralenchant:curse_of_enchantment",
-    "astralenchant:curse_of_intangibility"
+    {
+      "id": "astralenchant:curse_of_ignorance",
+      "required": false
+    },
+    {
+      "id": "astralenchant:curse_of_enchantment",
+      "required": false
+    },
+    {
+      "id": "astralenchant:curse_of_intangibility",
+      "required": false
+    }
   ]
 }

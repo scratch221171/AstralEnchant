@@ -1,7 +1,7 @@
 package net.scratch221171.astralenchant.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -46,13 +46,7 @@ public abstract class ItemStackMixin implements IItemStackExtension {
             argsOnly = true)
     private BiConsumer<Holder<Attribute>, AttributeModifier> astralenchant$wrap(
             BiConsumer<Holder<Attribute>, AttributeModifier> original, EquipmentSlot slot) {
-        return (attr, mod) -> {
-            ItemStack self = (ItemStack) (Object) this;
-            int totalLevel = EssenceOfEnchantmentHandler.getTotalEnchantmentLevel(self);
-            EssenceOfEnchantmentHandler.addModifier(
-                    self, totalLevel, attr, original, mod.id(), slot.getSerializedName());
-            original.accept(attr, mod);
-        };
+        return EssenceOfEnchantmentHandler.wrapConsumer((ItemStack) (Object) this, original, slot.getSerializedName());
     }
 
     // Tooltipなど、見た目だけ
@@ -62,47 +56,57 @@ public abstract class ItemStackMixin implements IItemStackExtension {
             argsOnly = true)
     private BiConsumer<Holder<Attribute>, AttributeModifier> astralenchant$wrap(
             BiConsumer<Holder<Attribute>, AttributeModifier> original, EquipmentSlotGroup slotGroup) {
-        return (attr, mod) -> {
-            ItemStack self = (ItemStack) (Object) this;
-            int totalLevel = EssenceOfEnchantmentHandler.getTotalEnchantmentLevel(self);
-            EssenceOfEnchantmentHandler.addModifier(
-                    self, totalLevel, attr, original, mod.id(), slotGroup.getSerializedName());
-            original.accept(attr, mod);
-        };
+        return EssenceOfEnchantmentHandler.wrapConsumer(
+                (ItemStack) (Object) this, original, slotGroup.getSerializedName());
     }
 
+    // setは耐久値の変更などでも頻繁に呼ばれるので、余計なオブジェクトを作らずに値だけを差し替える
     @SuppressWarnings("unchecked")
-    @WrapMethod(method = "set")
-    private <T> T astralenchant$onEnchanted(DataComponentType<? super T> type, T value, Operation<T> original) {
-        if (type != DataComponents.ENCHANTMENTS || !(value instanceof ItemEnchantments enchantments)) {
-            return original.call(type, value);
-        }
+    @ModifyVariable(
+            method = "set(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;",
+            at = @At("HEAD"),
+            argsOnly = true)
+    private <T> T astralenchant$onEnchanted(T value, DataComponentType<? super T> type) {
+        if (type != DataComponents.ENCHANTMENTS || !(value instanceof ItemEnchantments enchantments)) return value;
 
         var self = (ItemStack) (Object) this;
         var event = new ItemSetEnchantmentEvent(self, enchantments);
-
         if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+            // 今の値をそのまま書き直す = 何も変わらない
             return (T) self.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         }
-
-        return original.call(type, event.getEnchantments());
+        return (T) event.getEnchantments();
     }
 
-    @Inject(method = "isCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
-    private void astralenchant$forceCorrectTool(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if (AlmightyHandler.isAlmightyCorrectTool((ItemStack) (Object) this, state)) {
-            cir.setReturnValue(true);
+    // コンポーネントごと消す方法でも、setと同じ条件でエンチャントを守る
+    @Inject(method = "remove", at = @At("HEAD"), cancellable = true)
+    private void astralenchant$onEnchantmentsRemoved(DataComponentType<?> type, CallbackInfoReturnable<Object> cir) {
+        if (type != DataComponents.ENCHANTMENTS) return;
+
+        var self = (ItemStack) (Object) this;
+        if (self.getTagEnchantments().isEmpty()) return;
+        if (NeoForge.EVENT_BUS
+                .post(new ItemSetEnchantmentEvent(self, ItemEnchantments.EMPTY))
+                .isCanceled()) {
+            cir.setReturnValue(null); // 何も取り除けなかった
         }
     }
 
-    @Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
-    private void astralenchant$virtualSpeed(BlockState state, CallbackInfoReturnable<Float> cir) {
-        var self = (ItemStack) (Object) this;
-        if (!(AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, self) > 0
-                && self.getItem() instanceof TieredItem tiered)) return;
+    @ModifyReturnValue(method = "isCorrectToolForDrops", at = @At("RETURN"))
+    private boolean astralenchant$forceCorrectTool(boolean original, BlockState state) {
+        return original || AlmightyHandler.isAlmightyCorrectTool((ItemStack) (Object) this, state);
+    }
 
-        float virtual = AlmightyHandler.getVirtualDestroySpeed(tiered.getTier(), state);
-        cir.setReturnValue(Math.max(cir.getReturnValue(), virtual));
+    @ModifyReturnValue(method = "getDestroySpeed", at = @At("RETURN"))
+    private float astralenchant$virtualSpeed(float original, BlockState state) {
+        var self = (ItemStack) (Object) this;
+        if (!(self.getItem() instanceof TieredItem tiered)) return original;
+
+        var tier = tiered.getTier();
+        // Almightyで出せる速度は最大でもティア本来の速度なので、既に出ているならエンチャントを調べるまでもない
+        if (original >= Math.max(tier.getSpeed(), 1.0F)) return original;
+        if (AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, self) <= 0) return original;
+        return Math.max(original, AlmightyHandler.getVirtualDestroySpeed(tier, state));
     }
 
     @Override

@@ -1,23 +1,25 @@
 package net.scratch221171.astralenchant.common.enchantment.handler;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
-import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
-import net.scratch221171.astralenchant.common.util.AEUtil;
+import net.scratch221171.astralenchant.common.util.ConfigIdList;
 import net.scratch221171.astralenchant.config.ServerConfig;
 
 public class OverloadHandler {
 
     private static final ThreadLocal<Boolean> IS_CALCULATING = ThreadLocal.withInitial(() -> false);
+    private static final ConfigIdList<ResourceLocation> BLACKLIST =
+            new ConfigIdList<>("blacklist for Overload", ServerConfig.EnchantmentSettings.Overload.BLACKLIST, id -> id);
 
     public static void modifyLevels(GetEnchantmentLevelEvent event) {
         if (IS_CALCULATING.get()) return;
+        if (event.getEnchantments().keySet().isEmpty()) return;
 
-        AEUtil.getEnchantmentHolder(AEEnchantments.OVERLOAD).ifPresent(overload -> {
+        event.getHolder(AEEnchantments.OVERLOAD).ifPresent(overload -> {
             int bonus;
             // ApotheosisのEndersurgeGem等に対応するため、overload自身の取得においてもGetEnchantmentLevelEventを発火
             // StackOverFlow防止用のIS_CALCULATING
@@ -28,34 +30,22 @@ public class OverloadHandler {
                 IS_CALCULATING.set(false);
             }
 
+            // Overloadが付いていなければ何も増えない(ほとんどのアイテムはここで終わる)
+            if (bonus <= 0) return;
+
             var enchantments = event.getEnchantments();
-            var blacklist = getOverloadBlacklist();
+            var blacklist = BLACKLIST.get();
             for (var entry : enchantments.keySet()) {
-                if (!entry.is(AEEnchantments.OVERLOAD) && blacklist.stream().noneMatch(entry::is)) {
-                    int current = enchantments.getLevel(entry);
-                    enchantments.upgrade(entry, current + bonus);
-                }
+                if (entry.is(AEEnchantments.OVERLOAD) || isBlacklisted(entry, blacklist)) continue;
+                enchantments.upgrade(entry, enchantments.getLevel(entry) + bonus);
             }
         });
     }
 
-    private static List<ResourceLocation> getOverloadBlacklist() {
-        List<ResourceLocation> enchantments = new ArrayList<>();
-        boolean error = false;
-        for (String entry : ServerConfig.EnchantmentSettings.Overload.BLACKLIST.get()) {
-            try {
-                Optional.of(entry).map(ResourceLocation::tryParse).map(enchantments::add);
-            } catch (Exception e) {
-                Constants.LOGGER.error("Error while loading tags for Overload!", e);
-                Constants.LOGGER.error("using default value instead...");
-                error = true;
-            }
+    private static boolean isBlacklisted(Holder<Enchantment> enchantment, List<ResourceLocation> blacklist) {
+        for (var id : blacklist) {
+            if (enchantment.is(id)) return true;
         }
-        if (error) {
-            for (String entry : ServerConfig.EnchantmentSettings.Overload.BLACKLIST.defaultValue()) {
-                Optional.of(entry).map(ResourceLocation::tryParse).map(enchantments::add);
-            }
-        }
-        return enchantments;
+        return false;
     }
 }

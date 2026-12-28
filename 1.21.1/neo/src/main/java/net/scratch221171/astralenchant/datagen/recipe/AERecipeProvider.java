@@ -448,7 +448,7 @@ public class AERecipeProvider extends RecipeProvider {
                     });
 
             enchantedBookRecipe(
-                    output.withConditions(new ConfigCondition(ConfigID.EXPANSE)),
+                    output.withConditions(new ConfigCondition(ConfigID.EXPANSE), new ModLoadedCondition("curios")),
                     holderLookup,
                     AEEnchantments.EXPANSE,
                     builder -> builder.unlockedBy(getHasName(AEItems.RESONANT_VESSEL), has(AEItems.RESONANT_VESSEL))

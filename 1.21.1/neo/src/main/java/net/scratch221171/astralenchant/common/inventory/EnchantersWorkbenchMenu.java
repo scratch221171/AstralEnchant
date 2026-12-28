@@ -364,6 +364,8 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(stackInSlot, result);
+                // 一部しか入らなかった分は、下のonOutputTakenで出力が消える前に落とす
+                if (!stackInSlot.isEmpty()) player.drop(stackInSlot.copyAndClear(), false);
                 this.onOutputTaken(player);
             } else if (index == INPUT_SLOT || index == FUEL_SLOT) {
                 if (!this.moveItemStackTo(stackInSlot, INV_SLOT_START, USE_ROW_SLOT_END, true)) {

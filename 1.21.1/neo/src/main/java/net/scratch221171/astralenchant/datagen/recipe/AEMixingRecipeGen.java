@@ -14,7 +14,8 @@ public class AEMixingRecipeGen extends MixingRecipeGen {
         super(output, registries, Constants.MODID);
     }
 
-    GeneratedRecipe LAVAPROOF_ARCANE_QUARTZ = create(ID.LAVAPROOF_ARCANE_QUARTZ, b -> b.duration(250)
+    GeneratedRecipe LAVAPROOF_ARCANE_QUARTZ = create(ID.LAVAPROOF_ARCANE_QUARTZ, b -> b.whenModLoaded("create")
+            .duration(250)
             .require(AEItems.LAVAPROOF_ARCANE_QUARTZ)
             .require(Tags.Fluids.LAVA, 250)
             .output(AEItems.LUMINITE));

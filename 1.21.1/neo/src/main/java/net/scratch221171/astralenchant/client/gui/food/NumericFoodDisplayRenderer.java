@@ -33,18 +33,25 @@ public final class NumericFoodDisplayRenderer {
         FoodData foodData = player.getFoodData();
 
         int foodLevel = foodData.getFoodLevel();
-        int cap = (int) (20 * player.getAttributeValue(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER));
+        int cap = getFoodLevelCap(player);
 
         int screenWidth = guiGraphics.guiWidth();
         int screenHeight = guiGraphics.guiHeight();
         int right = screenWidth / 2 + 90;
-        int top = screenHeight - 39;
+        // 元のFOOD_LEVELレイヤーをキャンセルしているので、代わりにrightHeightを進めないと空気の泡と重なる
+        int top = screenHeight - mc.gui.rightHeight;
+        mc.gui.rightHeight += 10;
 
         DisplayText dt = buildDisplayText(foodLevel, cap);
         BlockLayout layout = drawScaledBlock(guiGraphics, dt.value(), dt.suffix(), right, top, null, 0xFFFFFF);
         States.anchorRightX = layout.nextAnchorX();
         States.anchorTopY = top;
         States.normalValueRightEdgeX = layout.valueRightEdgeX();
+    }
+
+    /** 満腹度の上限。割り算に使うため必ず1以上を返す */
+    public static int getFoodLevelCap(Player player) {
+        return Math.max(1, (int) (20 * player.getAttributeValue(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER)));
     }
 
     public static boolean shouldRender(Minecraft mc) {

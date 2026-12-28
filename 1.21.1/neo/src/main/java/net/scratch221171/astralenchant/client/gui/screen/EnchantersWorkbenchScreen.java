@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -45,6 +46,10 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
     private final EnchantmentButton[] rowButtons = new EnchantmentButton[VISIBLE_ROWS];
     private List<DisplayEntry> currentEntries = List.of();
     private int scrollOff;
+    /** 一覧を作ったときのアイテムとスクロール位置。変わっていない間は作り直さない。 */
+    private ItemStack shownItem = ItemStack.EMPTY;
+
+    private int shownScrollOff = -1;
     private boolean isDragging;
     private final Player player;
 
@@ -65,6 +70,7 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
             this.addRenderableWidget(button);
             rowY += ROW_HEIGHT;
         }
+        this.shownScrollOff = -1; // ボタンを作り直したので、次の描画で必ず割り当てる
     }
 
     private void onEnchantmentButtonPressed(Button button) {
@@ -77,28 +83,30 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
                 new ToggleEnchantmentPayload(this.menu.containerId, entry.id().location()));
     }
 
-    /** 毎フレーム、現在の出力(なければ入力)スロットからエンチャント一覧を再取得し、7個のボタンに割り当てる。 */
+    /** 現在の出力(なければ入力)スロットのエンチャント一覧を、7個のボタンに割り当てる。毎フレーム呼ばれる。 */
     private void updateRowButtons() {
-        if (this.minecraft == null || this.minecraft.level == null) {
-            this.currentEntries = List.of();
-        } else {
+        HolderLookup.Provider provider =
+                this.minecraft != null && this.minecraft.level != null ? this.minecraft.level.registryAccess() : null;
+
+        ItemStack reference = ItemStack.EMPTY;
+        if (provider != null) {
             var output = this.menu.getSlot(EnchantersWorkbenchMenu.OUTPUT_SLOT).getItem();
             var input = this.menu.getSlot(EnchantersWorkbenchMenu.INPUT_SLOT).getItem();
-            var reference = output.isEmpty() ? input : output;
+            reference = output.isEmpty() ? input : output;
+        }
 
-            if (reference.isEmpty()) {
-                this.currentEntries = List.of();
-            } else {
-                HolderLookup.Provider provider = this.minecraft.level.registryAccess();
-                this.currentEntries = EnchantersWorkbenchMenu.getEnchantmentList(reference, provider);
-            }
+        boolean itemChanged = !ItemStack.isSameItemSameComponents(reference, this.shownItem);
+        if (itemChanged) {
+            this.shownItem = reference.copy();
+            this.currentEntries =
+                    reference.isEmpty() ? List.of() : EnchantersWorkbenchMenu.getEnchantmentList(reference, provider);
         }
 
         int maxScroll = Math.max(0, this.currentEntries.size() - VISIBLE_ROWS);
         this.scrollOff = Mth.clamp(this.scrollOff, 0, maxScroll);
 
-        HolderLookup.Provider provider =
-                this.minecraft != null && this.minecraft.level != null ? this.minecraft.level.registryAccess() : null;
+        if (!itemChanged && this.scrollOff == this.shownScrollOff) return;
+        this.shownScrollOff = this.scrollOff;
 
         for (int i = 0; i < VISIBLE_ROWS; i++) {
             int dataIndex = i + this.scrollOff;

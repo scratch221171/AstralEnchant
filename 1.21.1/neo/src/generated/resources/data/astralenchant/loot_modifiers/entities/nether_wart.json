@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mystic_remnants"
+    }
+  ],
   "type": "neoforge:add_table",
   "conditions": [
     {
@@ -7,6 +13,16 @@
       "predicate": {
         "type": "minecraft:witch"
       }
+    },
+    {
+      "condition": "minecraft:random_chance_with_enchanted_bonus",
+      "enchanted_chance": {
+        "type": "minecraft:linear",
+        "base": 0.05,
+        "per_level_above_first": 0.05
+      },
+      "enchantment": "astralenchant:mystic_remnants",
+      "unenchanted_chance": 0.0
     }
   ],
   "table": "astralenchant:entities/nether_wart"

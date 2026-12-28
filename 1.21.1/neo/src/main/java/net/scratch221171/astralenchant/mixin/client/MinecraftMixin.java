@@ -1,5 +1,7 @@
 package net.scratch221171.astralenchant.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -17,9 +19,6 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
@@ -33,47 +32,34 @@ public abstract class MinecraftMixin {
     @Shadow
     public ClientLevel level;
 
-    @Unique private HitResult astralenchant$savedHitResult;
-
-    @Unique private boolean astralenchant$redirected;
-
     /**
      * {@link AEEnchantments#DISTORTION} が付いている場合、
      * 「エンティティに当たっていない」攻撃を視線に一番近いmobへ差し替える。
-     * 差し替えは startAttack() の実行中だけに限定し、RETURN時に必ず元へ戻す。
+     * 差し替えは startAttack() の実行中だけに限定し、他modが途中でキャンセルした場合や例外が出た場合も含めて必ず元へ戻す。
      */
-    @Inject(method = "startAttack()Z", at = @At("HEAD"))
-    private void astralenchant$redirectMissAttack(CallbackInfoReturnable<Boolean> cir) {
+    @WrapMethod(method = "startAttack")
+    private boolean astralenchant$redirectMissAttack(Operation<Boolean> original) {
+        Entity target = astralenchant$findRedirectTarget();
+        if (target == null) return original.call();
 
-        astralenchant$redirected = false;
+        HitResult saved = this.hitResult;
+        this.hitResult = new EntityHitResult(target);
+        try {
+            return original.call();
+        } finally {
+            this.hitResult = saved;
+        }
+    }
 
-        if (this.hitResult == null) return;
-        if (!astralenchant$isRedirectable(this.hitResult)) return;
+    @Unique private @Nullable Entity astralenchant$findRedirectTarget() {
+        if (this.hitResult == null || !astralenchant$isRedirectable(this.hitResult)) return null;
 
         int enchLevel = AEUtil.getEnchantmentLevel(AEEnchantments.DISTORTION, player);
-        if (enchLevel <= 0) return;
+        if (enchLevel <= 0) return null;
 
         double radAnglePerLevel =
                 ServerConfig.EnchantmentSettings.Distortion.ANGLE_PER_LEVEL.getAsDouble() * Math.PI / 180;
-        Entity target = astralenchant$findTarget(enchLevel * radAnglePerLevel);
-        if (target == null) return;
-
-        astralenchant$savedHitResult = this.hitResult;
-        astralenchant$redirected = true;
-        this.hitResult = new EntityHitResult(target);
-    }
-
-    /**
-     * vanilla本体の処理(gameMode.attack等)が終わった直後に、
-     * 描画やほかのMod向けにhitResultを元通りに戻す。
-     */
-    @Inject(method = "startAttack()Z", at = @At("RETURN"))
-    private void astralenchant$restoreHitResult(CallbackInfoReturnable<Boolean> cir) {
-        if (astralenchant$redirected) {
-            this.hitResult = astralenchant$savedHitResult;
-            astralenchant$savedHitResult = null;
-            astralenchant$redirected = false;
-        }
+        return astralenchant$findTarget(enchLevel * radAnglePerLevel);
     }
 
     /**
@@ -116,6 +102,7 @@ public abstract class MinecraftMixin {
                         && le.isAlive()
                         && le.isPickable()
                         && le.isAttackable()
+                        && le.getRootVehicle() != player.getRootVehicle() // 自分が乗っているエンティティは除外
                         && player.canAttack(le))) {
 
             Vec3 closestPoint = astralenchant$closestPointOnBoxToRay(eye, look, e.getBoundingBox());
@@ -123,18 +110,17 @@ public abstract class MinecraftMixin {
             // 実距離チェック(AABB探索の対角線誤差対策)
             if (eye.distanceToSqr(closestPoint) > range * range) continue;
 
-            // 壁越しに殴れないよう遮蔽物チェック
+            Vec3 dir = closestPoint.subtract(eye).normalize();
+            double cos = dir.dot(look);
+            if (cos < bestCos) continue;
+
+            // 壁越しに殴れないよう遮蔽物チェック(重いので、角度で候補に残ったものだけ調べる)
             BlockHitResult occlusion = level.clip(
                     new ClipContext(eye, closestPoint, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
             if (occlusion.getType() == HitResult.Type.BLOCK) continue;
 
-            Vec3 dir = closestPoint.subtract(eye).normalize();
-            double cos = dir.dot(look);
-
-            if (cos >= bestCos) {
-                bestCos = cos;
-                best = e;
-            }
+            bestCos = cos;
+            best = e;
         }
 
         return best;

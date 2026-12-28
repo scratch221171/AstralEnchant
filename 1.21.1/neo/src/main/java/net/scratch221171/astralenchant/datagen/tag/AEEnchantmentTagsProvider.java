@@ -17,14 +17,17 @@ public class AEEnchantmentTagsProvider extends EnchantmentTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider provider) {
+        // エンチャントは設定や前提modによって読み込まれないことがある。
+        // 必須エントリが1つでも欠けるとバニラの分も含めてタグ全体が消えるため、必ずaddOptionalを使う
         tag(EnchantmentTags.CURSE)
-                .add(
-                        AEEnchantments.CURSE_OF_IGNORANCE,
-                        AEEnchantments.CURSE_OF_ENCHANTMENT,
-                        AEEnchantments.CURSE_OF_INTANGIBILITY);
-        tag(EnchantmentTags.ON_RANDOM_LOOT).add(AEEnchantments.CURSE_OF_IGNORANCE, AEEnchantments.CURSE_OF_ENCHANTMENT);
+                .addOptional(AEEnchantments.CURSE_OF_IGNORANCE.location())
+                .addOptional(AEEnchantments.CURSE_OF_ENCHANTMENT.location())
+                .addOptional(AEEnchantments.CURSE_OF_INTANGIBILITY.location());
+        tag(EnchantmentTags.ON_RANDOM_LOOT)
+                .addOptional(AEEnchantments.CURSE_OF_IGNORANCE.location())
+                .addOptional(AEEnchantments.CURSE_OF_ENCHANTMENT.location());
         AEEnchantments.getAll().stream()
                 .sorted(Comparator.comparing(key -> key.location().getPath()))
-                .forEach(enchantment -> tag(EnchantmentTags.TREASURE).add(enchantment));
+                .forEach(enchantment -> tag(EnchantmentTags.TREASURE).addOptional(enchantment.location()));
     }
 }

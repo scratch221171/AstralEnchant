@@ -3,6 +3,10 @@
     {
       "type": "astralenchant:config_condition",
       "config_id": "expanse"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "curios"
     }
   ],
   "parent": "minecraft:recipes/root",

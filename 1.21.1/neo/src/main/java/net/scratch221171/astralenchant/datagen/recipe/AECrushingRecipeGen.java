@@ -16,11 +16,13 @@ public class AECrushingRecipeGen extends CrushingRecipeGen {
 
     GeneratedRecipe
             ARCANE_QUARTZ =
-                    create(ID.ARCANE_QUARTZ, b -> b.duration(250)
+                    create(ID.ARCANE_QUARTZ, b -> b.whenModLoaded("create")
+                            .duration(250)
                             .require(AETags.Items.GEMS_ARCANE_QUARTZ)
                             .output(AEItems.ARCANE_QUARTZ_TINY_DUST)),
             GROWN_ARCANE_QUARTZ =
-                    create(ID.GROWN_ARCANE_QUARTZ, b -> b.duration(250)
+                    create(ID.GROWN_ARCANE_QUARTZ, b -> b.whenModLoaded("create")
+                            .duration(250)
                             .require(AEItems.GROWN_ARCANE_QUARTZ)
                             .output(AEItems.ARCANE_QUARTZ_DUST));
 }

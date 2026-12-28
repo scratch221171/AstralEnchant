@@ -53,8 +53,9 @@ public class AlmightyHandler {
     }
 
     public static float modifyDestroySpeed(float hardness, BlockState state, Player player) {
-        if (!ServerConfig.EnchantmentSettings.Almighty.CAN_BREAK_UNBREAKABLE.getAsBoolean()) return hardness;
+        // 採掘中は毎tick呼ばれるので、普通のブロックは真っ先に抜ける
         if (hardness >= 0 || state.getBlock() instanceof GameMasterBlock) return hardness;
+        if (!ServerConfig.EnchantmentSettings.Almighty.CAN_BREAK_UNBREAKABLE.getAsBoolean()) return hardness;
 
         int level = AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, player.getMainHandItem());
         if (level < 4) return hardness; // lv1~3では岩盤は破壊不可

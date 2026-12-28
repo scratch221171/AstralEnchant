@@ -10,13 +10,13 @@ import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.enchantment.handler.*;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
+import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 
 @EventBusSubscriber(modid = Constants.MODID)
 public class EnchantmentEvents {
@@ -53,6 +53,9 @@ public class EnchantmentEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     private static void onInvulnerabilityCheck(EntityInvulnerabilityCheckEvent e) {
+        // starveやwitherなどのDamageSourceはDamageSources内で使い回されるため、
+        // 前回の判定で付けたタグを必ず消してから、今回の攻撃者と被害者に応じて付け直す
+        ((IDamageSourceExtension) e.getSource()).astralenchant$clearTagOverrides();
         NullificationHandler.addDamageTag(e);
         ReactiveArmorHandler.disableDamageTag(e);
     }
@@ -77,10 +80,5 @@ public class EnchantmentEvents {
     private static void onAnvilUpdate(AnvilUpdateEvent e) {
         AffinityHandler.forceUncanceled(e);
         CurseOfEnchantmentHandler.forceCancel(e);
-    }
-
-    @SubscribeEvent
-    private static void onPickupXP(PlayerXpEvent.PickupXp e) {
-        OverMendingHandler.addExtraDurability(e);
     }
 }
