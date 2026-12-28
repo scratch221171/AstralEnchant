@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "curse_of_intangibility"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "astralenchant:vex_wing",
+    "2": "minecraft:ender_eye",
+    "3": "minecraft:phantom_membrane",
+    "4": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:depth_strider": 3
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "5": "astralenchant:resonant_vessel"
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:curse_of_intangibility": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

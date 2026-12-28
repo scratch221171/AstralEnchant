@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "distortion"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:tools/fishing_rod",
+    "2": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:sweeping_edge": 3
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "3": "#c:ender_pearls",
+    "4": "astralenchant:enchantment_vessel"
+  },
+  "pattern": [
+    "121",
+    "232",
+    "141"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:distortion": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

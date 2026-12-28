@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:storage_blocks/arcanium"
+  ],
+  "result": {
+    "count": 9,
+    "id": "astralenchant:arcanium_ingot"
+  }
+}

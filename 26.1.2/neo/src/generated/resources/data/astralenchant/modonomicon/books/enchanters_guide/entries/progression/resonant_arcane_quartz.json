@@ -1,0 +1,25 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "astralenchant:resonant_arcane_quartz"
+  },
+  "id": "astralenchant:progression/resonant_arcane_quartz",
+  "name": "item.astralenchant.resonant_arcane_quartz",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/grown_arcane_quartz"
+    }
+  ],
+  "sort_number": 13,
+  "x": 5,
+  "y": 2
+}

@@ -1,0 +1,25 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "astralenchant:rotten_bone"
+  },
+  "id": "astralenchant:progression/rotten_bone",
+  "name": "item.astralenchant.rotten_bone",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/redirect_mystic_remnants"
+    }
+  ],
+  "sort_number": 14,
+  "x": 5,
+  "y": 0
+}

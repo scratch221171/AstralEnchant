@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "endless_appetite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "minecraft:baked_potato",
+    "2": "minecraft:golden_carrot",
+    "3": "minecraft:glow_berries",
+    "4": "minecraft:golden_apple",
+    "5": "minecraft:glistering_melon_slice",
+    "6": "minecraft:enchanted_golden_apple",
+    "7": "minecraft:rabbit_stew",
+    "8": "astralenchant:resonant_vessel",
+    "9": "minecraft:mushroom_stew"
+  },
+  "pattern": [
+    "123",
+    "456",
+    "789"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:endless_appetite": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

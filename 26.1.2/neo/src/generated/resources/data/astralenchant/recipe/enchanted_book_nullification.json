@@ -1,0 +1,90 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "nullification"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:sharpness": 5
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "2": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:smite": 5
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "3": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:bane_of_arthropods": 5
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "4": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:breach": 4
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "5": "minecraft:end_crystal",
+    "6": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:piercing": 4
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "7": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:density": 5
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "8": "astralenchant:resonant_vessel",
+    "9": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:impaling": 5
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    }
+  },
+  "pattern": [
+    "123",
+    "456",
+    "789"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:nullification": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

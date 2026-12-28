@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.overload.desc",
+  "icon": {
+    "id": "minecraft:nether_star"
+  },
+  "id": "astralenchant:enchantment/overload",
+  "name": "enchantment.astralenchant.overload",
+  "sort_number": 8,
+  "x": 0,
+  "y": 0
+}

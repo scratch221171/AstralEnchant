@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "resilience"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "minecraft:wind_charge",
+    "2": "minecraft:breeze_rod",
+    "3": "#c:ender_pearls",
+    "4": "minecraft:clock",
+    "5": "astralenchant:enchantment_vessel"
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:resilience": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

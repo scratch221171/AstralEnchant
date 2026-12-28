@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:entity",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "entity_id": "minecraft:bogged",
+  "entity_name": "",
+  "id": "entity",
+  "sort_number": 1,
+  "text": "book.astralenchant.enchanters_guide.progression.rotten_bone.entity.text"
+}

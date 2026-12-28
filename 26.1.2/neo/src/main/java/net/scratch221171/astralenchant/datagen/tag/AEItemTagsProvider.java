@@ -1,0 +1,53 @@
+package net.scratch221171.astralenchant.datagen.tag;
+
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.scratch221171.astralenchant.Constants;
+import net.scratch221171.astralenchant.common.init.AETags;
+import net.scratch221171.astralenchant.common.registry.AEArmorMaterials;
+import net.scratch221171.astralenchant.common.registry.AEItems;
+import org.jspecify.annotations.NonNull;
+
+public class AEItemTagsProvider extends BlockTagCopyingItemTagProvider {
+    public AEItemTagsProvider(
+            PackOutput output,
+            CompletableFuture<HolderLookup.Provider> lookupProvider,
+            CompletableFuture<TagLookup<Block>> blockTags) {
+        super(output, lookupProvider, blockTags, Constants.MODID);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.@NonNull Provider provider) {
+        tag(AETags.Items.GEMS_ARCANE_QUARTZ).add(AEItems.ARCANE_QUARTZ.get());
+        tag(Tags.Items.GEMS).addTag(AETags.Items.GEMS_ARCANE_QUARTZ);
+
+        tag(AETags.Items.GEMS_LUMINITE).add(AEItems.LUMINITE.get());
+        tag(Tags.Items.GEMS).addTag(AETags.Items.GEMS_LUMINITE);
+
+        tag(AETags.Items.DUSTS_ARCANE_QUARTZ).add(AEItems.ARCANE_QUARTZ_DUST.get());
+        tag(Tags.Items.DUSTS).addTag(AETags.Items.DUSTS_ARCANE_QUARTZ);
+
+        tag(AETags.Items.TINY_DUSTS_ARCANE_QUARTZ).add(AEItems.ARCANE_QUARTZ_TINY_DUST.get());
+        tag(AETags.Items.TINY_DUSTS).addTag(AETags.Items.TINY_DUSTS_ARCANE_QUARTZ);
+
+        tag(AETags.Items.INGOTS_ARCANIUM).add(AEItems.ARCANIUM_INGOT.get());
+        tag(Tags.Items.INGOTS).addTag(AETags.Items.INGOTS_ARCANIUM);
+
+        tag(Tags.Items.BONES).add(AEItems.ROTTEN_BONE.get());
+
+        copy(AETags.Blocks.STORAGE_BLOCKS_ARCANIUM, AETags.Items.STORAGE_BLOCKS_ARCANIUM);
+        tag(Tags.Items.STORAGE_BLOCKS).addTag(AETags.Items.STORAGE_BLOCKS_ARCANIUM);
+
+        tag(AEArmorMaterials.REPAIRS_ARCANIUM_ARMOR).addTag(AETags.Items.INGOTS_ARCANIUM);
+
+        tag(ItemTags.HEAD_ARMOR).add(AEItems.ARCANIUM_HELMET.get());
+        tag(ItemTags.CHEST_ARMOR).add(AEItems.ARCANIUM_CHESTPLATE.get());
+        tag(ItemTags.LEG_ARMOR).add(AEItems.ARCANIUM_LEGGINGS.get());
+        tag(ItemTags.FOOT_ARMOR).add(AEItems.ARCANIUM_BOOTS.get());
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.nullification.desc",
+  "icon": {
+    "id": "minecraft:end_crystal"
+  },
+  "id": "astralenchant:enchantment/nullification",
+  "name": "enchantment.astralenchant.nullification",
+  "sort_number": 0,
+  "x": 0,
+  "y": 0
+}

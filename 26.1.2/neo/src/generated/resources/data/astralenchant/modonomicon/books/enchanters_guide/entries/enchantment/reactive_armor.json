@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.reactive_armor.desc",
+  "icon": {
+    "id": "minecraft:turtle_helmet"
+  },
+  "id": "astralenchant:enchantment/reactive_armor",
+  "name": "enchantment.astralenchant.reactive_armor",
+  "sort_number": 10,
+  "x": 0,
+  "y": 0
+}

@@ -1,0 +1,13 @@
+{
+  "type": "modonomicon:spotlight",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "desc",
+  "item": {
+    "id": "astralenchant:arcanium_ingot"
+  },
+  "sort_number": 0,
+  "text": "book.astralenchant.enchanters_guide.progression.arcanium_ingot.desc.text",
+  "title": ""
+}

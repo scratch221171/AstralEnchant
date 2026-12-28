@@ -1,0 +1,33 @@
+{
+  "parent": "astralenchant:root",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "astralenchant:enchanters_workbench"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.enchanters_workbench.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "astralenchant:enchanters_workbench"
+    },
+    "title": {
+      "translate": "advancements.astralenchant.enchanters_workbench.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

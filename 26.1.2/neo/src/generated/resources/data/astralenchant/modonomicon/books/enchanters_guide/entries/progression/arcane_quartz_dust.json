@@ -1,0 +1,25 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "astralenchant:arcane_quartz_dust"
+  },
+  "id": "astralenchant:progression/arcane_quartz_dust",
+  "name": "item.astralenchant.arcane_quartz_dust",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/arcane_quartz_tiny_dust"
+    }
+  ],
+  "sort_number": 4,
+  "x": -5,
+  "y": -2
+}

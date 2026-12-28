@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "over_mending"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "minecraft:experience_bottle",
+    "2": "#c:gems/diamond",
+    "3": "minecraft:reinforced_deepslate",
+    "4": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:mending": 1
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "5": "astralenchant:resonant_vessel"
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:over_mending": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

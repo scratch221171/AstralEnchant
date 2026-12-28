@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.dexterity.desc",
+  "icon": {
+    "id": "minecraft:sugar"
+  },
+  "id": "astralenchant:enchantment/dexterity",
+  "name": "enchantment.astralenchant.dexterity",
+  "sort_number": 7,
+  "x": 0,
+  "y": 0
+}

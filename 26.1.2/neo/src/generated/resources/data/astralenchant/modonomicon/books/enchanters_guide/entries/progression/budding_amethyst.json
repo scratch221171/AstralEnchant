@@ -1,0 +1,32 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "minecraft:budding_amethyst"
+  },
+  "id": "astralenchant:progression/budding_amethyst",
+  "name": "block.minecraft.budding_amethyst",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/redirect_feather_touch"
+    },
+    {
+      "entry": "astralenchant:progression/allay_wing"
+    },
+    {
+      "entry": "astralenchant:progression/arcane_quartz",
+      "line_reversed": true
+    }
+  ],
+  "sort_number": 10,
+  "x": -1,
+  "y": 0
+}

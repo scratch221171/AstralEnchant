@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "1": "astralenchant:rotten_bone",
+    "2": "minecraft:deepslate",
+    "3": "minecraft:polished_basalt"
+  },
+  "pattern": [
+    "121",
+    "232",
+    "121"
+  ],
+  "result": {
+    "id": "minecraft:reinforced_deepslate"
+  }
+}

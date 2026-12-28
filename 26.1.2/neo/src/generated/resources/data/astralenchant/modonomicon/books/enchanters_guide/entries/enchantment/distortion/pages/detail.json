@@ -1,0 +1,10 @@
+{
+  "type": "modonomicon:crafting_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "detail",
+  "recipe_id_1": "astralenchant:enchanted_book_distortion",
+  "sort_number": 1,
+  "text": "book.astralenchant.enchanters_guide.enchantment.distortion.detail.text"
+}

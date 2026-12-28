@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "curse_of_enchantment"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:chains",
+    "2": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "astralenchant:curse_of_ignorance": 1
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "3": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:vanishing_curse": 1
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "4": "#c:obsidians/crying",
+    "5": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:binding_curse": 1
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "6": "astralenchant:resonant_vessel"
+  },
+  "pattern": [
+    "121",
+    "345",
+    "161"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:curse_of_enchantment": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

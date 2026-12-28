@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.essence_of_enchantment.desc",
+  "icon": {
+    "id": "minecraft:enchanting_table"
+  },
+  "id": "astralenchant:enchantment/essence_of_enchantment",
+  "name": "enchantment.astralenchant.essence_of_enchantment",
+  "sort_number": 2,
+  "x": 0,
+  "y": 0
+}

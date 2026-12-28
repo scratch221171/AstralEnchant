@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astralenchant:rotten_bone"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:binomial",
+        "n": 3.0,
+        "p": 0.3
+      }
+    }
+  ],
+  "random_sequence": "astralenchant:entities/rotten_bone"
+}

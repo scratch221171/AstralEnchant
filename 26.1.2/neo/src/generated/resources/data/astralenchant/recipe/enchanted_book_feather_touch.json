@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "feather_touch"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:feathers",
+    "2": "minecraft:amethyst_block",
+    "3": "minecraft:deepslate",
+    "4": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:silk_touch": 1
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "5": "minecraft:echo_shard",
+    "6": "astralenchant:enchantment_vessel"
+  },
+  "pattern": [
+    "121",
+    "343",
+    "565"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:feather_touch": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

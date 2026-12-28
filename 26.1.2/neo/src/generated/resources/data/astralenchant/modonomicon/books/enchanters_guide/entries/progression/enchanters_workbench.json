@@ -1,0 +1,25 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "astralenchant:enchanters_workbench"
+  },
+  "id": "astralenchant:progression/enchanters_workbench",
+  "name": "block.astralenchant.enchanters_workbench",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/luminite"
+    }
+  ],
+  "sort_number": 19,
+  "x": -7,
+  "y": -4
+}

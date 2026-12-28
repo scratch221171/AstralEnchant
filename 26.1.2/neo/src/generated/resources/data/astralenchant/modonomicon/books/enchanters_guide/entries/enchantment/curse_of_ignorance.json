@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.curse_of_ignorance.desc",
+  "icon": {
+    "id": "minecraft:ink_sac"
+  },
+  "id": "astralenchant:enchantment/curse_of_ignorance",
+  "name": "enchantment.astralenchant.curse_of_ignorance",
+  "sort_number": 12,
+  "x": 0,
+  "y": 0
+}

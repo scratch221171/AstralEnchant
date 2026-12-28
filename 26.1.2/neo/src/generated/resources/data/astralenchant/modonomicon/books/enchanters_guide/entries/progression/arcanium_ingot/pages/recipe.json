@@ -1,0 +1,9 @@
+{
+  "type": "modonomicon:crafting_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "recipe",
+  "recipe_id_1": "astralenchant:arcanium_ingot_from_arcane_quartz",
+  "sort_number": 1
+}

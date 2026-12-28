@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:lava_bucket",
+    "astralenchant:lavaproof_arcane_quartz",
+    "astralenchant:lavaproof_arcane_quartz",
+    "astralenchant:lavaproof_arcane_quartz",
+    "astralenchant:lavaproof_arcane_quartz"
+  ],
+  "result": {
+    "count": 4,
+    "id": "astralenchant:luminite"
+  }
+}

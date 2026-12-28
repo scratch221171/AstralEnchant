@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "expanse"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "curios"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:chains",
+    "2": "#minecraft:wool",
+    "3": "minecraft:phantom_membrane",
+    "4": "#c:chests/ender",
+    "5": "astralenchant:resonant_vessel"
+  },
+  "pattern": [
+    "123",
+    "242",
+    "351"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:expanse": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

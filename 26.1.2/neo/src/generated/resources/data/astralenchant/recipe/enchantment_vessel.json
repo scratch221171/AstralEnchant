@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "#c:dusts/arcane_quartz",
+    "minecraft:soul_sand",
+    "minecraft:ghast_tear",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "astralenchant:enchantment_vessel"
+  }
+}

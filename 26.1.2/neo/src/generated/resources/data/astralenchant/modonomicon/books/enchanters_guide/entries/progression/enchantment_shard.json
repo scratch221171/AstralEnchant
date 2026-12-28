@@ -1,0 +1,20 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "astralenchant:enchantment_shard"
+  },
+  "id": "astralenchant:progression/enchantment_shard",
+  "name": "item.astralenchant.enchantment_shard",
+  "sort_number": 0,
+  "x": -9,
+  "y": 2
+}

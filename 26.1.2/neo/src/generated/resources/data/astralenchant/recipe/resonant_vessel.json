@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralenchant:enchantment_vessel",
+    "astralenchant:resonant_arcane_quartz",
+    "minecraft:reinforced_deepslate",
+    "minecraft:phantom_membrane",
+    "minecraft:glow_ink_sac"
+  ],
+  "result": {
+    "id": "astralenchant:resonant_vessel"
+  }
+}

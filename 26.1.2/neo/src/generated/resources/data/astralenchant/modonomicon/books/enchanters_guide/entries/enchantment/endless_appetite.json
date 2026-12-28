@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.endless_appetite.desc",
+  "icon": {
+    "id": "minecraft:golden_carrot"
+  },
+  "id": "astralenchant:enchantment/endless_appetite",
+  "name": "enchantment.astralenchant.endless_appetite",
+  "sort_number": 6,
+  "x": 0,
+  "y": 0
+}

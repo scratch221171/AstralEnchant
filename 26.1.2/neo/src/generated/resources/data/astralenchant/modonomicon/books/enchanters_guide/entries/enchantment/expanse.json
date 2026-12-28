@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.expanse.desc",
+  "icon": {
+    "id": "minecraft:ender_chest"
+  },
+  "id": "astralenchant:enchantment/expanse",
+  "name": "enchantment.astralenchant.expanse",
+  "sort_number": 9,
+  "x": 0,
+  "y": 0
+}

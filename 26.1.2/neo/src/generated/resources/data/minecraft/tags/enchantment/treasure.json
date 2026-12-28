@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "astralenchant:affinity",
+      "required": false
+    },
+    {
+      "id": "astralenchant:almighty",
+      "required": false
+    },
+    {
+      "id": "astralenchant:curse_of_enchantment",
+      "required": false
+    },
+    {
+      "id": "astralenchant:curse_of_ignorance",
+      "required": false
+    },
+    {
+      "id": "astralenchant:curse_of_intangibility",
+      "required": false
+    },
+    {
+      "id": "astralenchant:dexterity",
+      "required": false
+    },
+    {
+      "id": "astralenchant:distortion",
+      "required": false
+    },
+    {
+      "id": "astralenchant:endless_appetite",
+      "required": false
+    },
+    {
+      "id": "astralenchant:essence_of_enchantment",
+      "required": false
+    },
+    {
+      "id": "astralenchant:expanse",
+      "required": false
+    },
+    {
+      "id": "astralenchant:feather_touch",
+      "required": false
+    },
+    {
+      "id": "astralenchant:last_stand",
+      "required": false
+    },
+    {
+      "id": "astralenchant:mystic_remnants",
+      "required": false
+    },
+    {
+      "id": "astralenchant:nullification",
+      "required": false
+    },
+    {
+      "id": "astralenchant:over_mending",
+      "required": false
+    },
+    {
+      "id": "astralenchant:overload",
+      "required": false
+    },
+    {
+      "id": "astralenchant:reactive_armor",
+      "required": false
+    },
+    {
+      "id": "astralenchant:resilience",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "allow_open_book_with_invalid_links": true,
+  "creative_tab": "modonomicon:modonomicon",
+  "custom_book_item": "astralenchant:enchanters_guide",
+  "description": "",
+  "display_mode": "node",
+  "font": "modonomicon:default",
+  "generate_book_item": false,
+  "model": "modonomicon:modonomicon_purple",
+  "name": "book.astralenchant.enchanters_guide.name",
+  "page_display_mode": "double_page",
+  "show_recently_unlocked": true,
+  "tooltip": "book.astralenchant.enchanters_guide.tooltip",
+  "turn_page_sound": "modonomicon:turn_page"
+}

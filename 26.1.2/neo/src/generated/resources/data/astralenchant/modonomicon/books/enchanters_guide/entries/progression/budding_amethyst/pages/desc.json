@@ -1,0 +1,13 @@
+{
+  "type": "modonomicon:spotlight",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "desc",
+  "item": {
+    "id": "minecraft:budding_amethyst"
+  },
+  "sort_number": 0,
+  "text": "book.astralenchant.enchanters_guide.progression.budding_amethyst.desc.text",
+  "title": ""
+}

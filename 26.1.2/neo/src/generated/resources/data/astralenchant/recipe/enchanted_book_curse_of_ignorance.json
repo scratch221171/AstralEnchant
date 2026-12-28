@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "curse_of_ignorance"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:dyed/black",
+    "2": "minecraft:ink_sac",
+    "3": "#c:dyes/black",
+    "4": "astralenchant:resonant_vessel"
+  },
+  "pattern": [
+    "121",
+    "232",
+    "141"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:curse_of_ignorance": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

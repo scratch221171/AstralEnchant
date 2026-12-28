@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "minecraft:sculk",
+    "2": "astralenchant:grown_arcane_quartz"
+  },
+  "pattern": [
+    "111",
+    "121",
+    "111"
+  ],
+  "result": {
+    "id": "astralenchant:resonant_arcane_quartz"
+  }
+}

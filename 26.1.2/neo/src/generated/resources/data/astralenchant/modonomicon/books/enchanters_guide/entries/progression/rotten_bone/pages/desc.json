@@ -1,0 +1,13 @@
+{
+  "type": "modonomicon:spotlight",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "desc",
+  "item": {
+    "id": "astralenchant:rotten_bone"
+  },
+  "sort_number": 0,
+  "text": "book.astralenchant.enchanters_guide.progression.rotten_bone.desc.text",
+  "title": ""
+}

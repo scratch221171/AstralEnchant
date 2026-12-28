@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": "#c:ingots/arcanium",
+    "2": "minecraft:quartz"
+  },
+  "pattern": [
+    "1 1",
+    "2 2"
+  ],
+  "result": {
+    "id": "astralenchant:arcanium_boots"
+  }
+}

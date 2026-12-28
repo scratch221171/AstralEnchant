@@ -1,0 +1,10 @@
+{
+  "type": "modonomicon:crafting_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "detail",
+  "recipe_id_1": "astralenchant:enchanted_book_over_mending",
+  "sort_number": 1,
+  "text": "book.astralenchant.enchanters_guide.enchantment.over_mending.detail.text"
+}

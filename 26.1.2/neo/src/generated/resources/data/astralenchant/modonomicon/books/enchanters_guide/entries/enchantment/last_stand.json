@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.last_stand.desc",
+  "icon": {
+    "id": "minecraft:totem_of_undying"
+  },
+  "id": "astralenchant:enchantment/last_stand",
+  "name": "enchantment.astralenchant.last_stand",
+  "sort_number": 1,
+  "x": 0,
+  "y": 0
+}

@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "astralenchant:arcanium"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "astralenchant:arcanium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "astralenchant:arcanium"
+      }
+    ]
+  }
+}

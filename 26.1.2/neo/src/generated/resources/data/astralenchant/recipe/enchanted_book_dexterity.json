@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "dexterity"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "minecraft:sugar",
+    "2": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_swiftness"
+        }
+      },
+      "items": "minecraft:potion"
+    },
+    "3": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:swift_sneak": 3
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "4": "astralenchant:enchantment_vessel"
+  },
+  "pattern": [
+    "121",
+    "232",
+    "141"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:dexterity": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

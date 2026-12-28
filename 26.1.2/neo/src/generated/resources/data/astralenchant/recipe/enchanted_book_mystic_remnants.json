@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mystic_remnants"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#minecraft:candles",
+    "2": "#c:drinks/ominous",
+    "3": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:looting": 3
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "4": "astralenchant:enchantment_vessel"
+  },
+  "pattern": [
+    " 1 ",
+    "232",
+    "141"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:mystic_remnants": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

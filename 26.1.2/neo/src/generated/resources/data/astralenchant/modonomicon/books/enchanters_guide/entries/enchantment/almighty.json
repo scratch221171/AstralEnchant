@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.almighty.desc",
+  "icon": {
+    "id": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "id": "astralenchant:enchantment/almighty",
+  "name": "enchantment.astralenchant.almighty",
+  "sort_number": 16,
+  "x": 0,
+  "y": 0
+}

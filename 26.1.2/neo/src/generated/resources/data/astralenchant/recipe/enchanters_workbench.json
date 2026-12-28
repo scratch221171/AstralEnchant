@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:gems/luminite",
+    "2": "minecraft:purple_carpet",
+    "3": "#c:obsidians",
+    "4": "minecraft:enchanting_table",
+    "5": "#c:bookshelves"
+  },
+  "pattern": [
+    "121",
+    "343",
+    "555"
+  ],
+  "result": {
+    "id": "astralenchant:enchanters_workbench"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "astralenchant:enchantment_shard"
+  ],
+  "result": {
+    "id": "astralenchant:enchanters_guide"
+  }
+}

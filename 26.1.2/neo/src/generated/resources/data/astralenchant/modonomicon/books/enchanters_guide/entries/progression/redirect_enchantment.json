@@ -1,0 +1,30 @@
+{
+  "type": "modonomicon:category_link",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "category_to_open": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "minecraft:enchanting_table"
+  },
+  "id": "astralenchant:progression/redirect_enchantment",
+  "name": "book.astralenchant.enchanters_guide.progression.redirect_enchantment.name",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/enchantment_vessel"
+    },
+    {
+      "entry": "astralenchant:progression/resonant_vessel",
+      "line_reversed": true
+    }
+  ],
+  "sort_number": 6,
+  "x": 3,
+  "y": -2
+}

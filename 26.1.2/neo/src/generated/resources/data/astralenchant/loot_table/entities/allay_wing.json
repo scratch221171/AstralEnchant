@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astralenchant:allay_wing"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:binomial",
+        "n": 2.0,
+        "p": 0.5
+      }
+    }
+  ],
+  "random_sequence": "astralenchant:entities/allay_wing"
+}

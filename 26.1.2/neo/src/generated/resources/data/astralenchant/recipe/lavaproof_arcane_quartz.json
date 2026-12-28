@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:magma_cream",
+    "#c:gems/arcane_quartz",
+    "#c:gems/arcane_quartz",
+    "#c:gems/arcane_quartz",
+    "#c:gems/arcane_quartz"
+  ],
+  "result": {
+    "count": 4,
+    "id": "astralenchant:lavaproof_arcane_quartz"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.resilience.desc",
+  "icon": {
+    "id": "minecraft:clock"
+  },
+  "id": "astralenchant:enchantment/resilience",
+  "name": "enchantment.astralenchant.resilience",
+  "sort_number": 3,
+  "x": 0,
+  "y": 0
+}

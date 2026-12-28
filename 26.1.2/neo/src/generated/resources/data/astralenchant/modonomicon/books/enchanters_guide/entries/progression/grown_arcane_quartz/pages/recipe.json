@@ -1,0 +1,13 @@
+{
+  "type": "modonomicon:spotlight",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "recipe",
+  "item": {
+    "id": "minecraft:brewing_stand"
+  },
+  "sort_number": 1,
+  "text": "book.astralenchant.enchanters_guide.progression.grown_arcane_quartz.recipe.text",
+  "title": "item.astralenchant.grown_arcane_quartz"
+}

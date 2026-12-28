@@ -1,0 +1,72 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "reactive_armor"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:protection": 4
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "2": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:turtle_master"
+        }
+      },
+      "items": "minecraft:potion"
+    },
+    "3": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:projectile_protection": 4
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "4": "minecraft:turtle_helmet",
+    "5": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:blast_protection": 4
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    },
+    "6": "astralenchant:enchantment_vessel",
+    "7": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:fire_protection": 4
+        }
+      },
+      "items": "minecraft:enchanted_book"
+    }
+  },
+  "pattern": [
+    "123",
+    "242",
+    "567"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:reactive_armor": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

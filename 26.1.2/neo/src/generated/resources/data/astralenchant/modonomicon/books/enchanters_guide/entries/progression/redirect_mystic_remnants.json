@@ -1,0 +1,26 @@
+{
+  "type": "modonomicon:entry_link",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "entry_to_open": "astralenchant:enchantment/mystic_remnants",
+  "icon": {
+    "id": "minecraft:enchanted_book"
+  },
+  "id": "astralenchant:progression/redirect_mystic_remnants",
+  "name": "book.astralenchant.enchanters_guide.progression.redirect_mystic_remnants.name",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/redirect_enchantment"
+    }
+  ],
+  "sort_number": 8,
+  "x": 3,
+  "y": 0
+}
