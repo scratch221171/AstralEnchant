@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:budding_amethyst"
+    },
+    "2": {
+      "tag": "forge:ingots/arcanium"
+    },
+    "3": {
+      "tag": "forge:gems/arcane_quartz"
+    },
+    "4": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "324",
+    "212",
+    "423"
+  ],
+  "result": {
+    "count": 4,
+    "item": "astralenchant:budding_arcanium_ingot",
+    "nbt": "{astralenchant:{processing_progress:0.0f}}"
+  },
+  "show_notification": true
+}

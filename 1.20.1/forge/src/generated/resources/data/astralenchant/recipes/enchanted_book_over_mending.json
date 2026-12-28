@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "over_mending"
+    }
+  ],
+  "key": {
+    "1": {
+      "item": "minecraft:experience_bottle"
+    },
+    "2": {
+      "tag": "forge:gems/diamond"
+    },
+    "3": {
+      "item": "minecraft:reinforced_deepslate"
+    },
+    "4": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:mending\",lvl:1s}]}"
+    },
+    "5": {
+      "item": "astralenchant:resonant_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:over_mending\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

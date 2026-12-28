@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "curse_of_intangibility"
+    }
+  ],
+  "key": {
+    "1": {
+      "item": "astralenchant:vex_wing"
+    },
+    "2": {
+      "item": "minecraft:ender_eye"
+    },
+    "3": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "4": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:depth_strider\",lvl:3s}]}"
+    },
+    "5": {
+      "item": "astralenchant:resonant_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:curse_of_intangibility\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

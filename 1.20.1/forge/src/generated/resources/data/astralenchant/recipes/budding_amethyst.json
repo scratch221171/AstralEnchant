@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "2": {
+      "item": "minecraft:amethyst_block"
+    },
+    "3": {
+      "item": "astralenchant:arcane_quartz"
+    },
+    "4": {
+      "item": "astralenchant:allay_wing"
+    }
+  },
+  "pattern": [
+    "123",
+    "242",
+    "321"
+  ],
+  "result": {
+    "item": "minecraft:budding_amethyst"
+  },
+  "show_notification": true
+}

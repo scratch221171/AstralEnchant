@@ -1,0 +1,48 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "astralenchant:progression",
+  "description": "",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "astralenchant:grown_arcane_quartz"
+  },
+  "name": "item.astralenchant.grown_arcane_quartz",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "astralenchant:grown_arcane_quartz"
+      },
+      "text": "book.astralenchant.enchanters_guide.progression.grown_arcane_quartz.desc.text",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "minecraft:brewing_stand"
+      },
+      "text": "book.astralenchant.enchanters_guide.progression.grown_arcane_quartz.recipe.text",
+      "title": "item.astralenchant.grown_arcane_quartz"
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "astralenchant:progression/budding_arcanium_ingot",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "x": 3,
+  "y": 2
+}

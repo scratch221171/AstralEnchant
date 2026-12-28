@@ -1,13 +1,77 @@
-import net.meatwo310.mdk.build.req
+import net.scratch221171.mdk.build.req
+import net.scratch221171.mdk.build.platformArtifacts
 
 plugins {
     id("lexforge-legacy-mod-conventions")
     id("lexforge-legacy-config-conventions")
+    id("com.diffplug.spotless") version "8.7.0"
 }
 
-val configuredVersion = project.property("configuredVersion").toString()
+val mixinextrasVersion: String by project
+
+val ae2Version: String by project
+val guidemeVersion: String by project
+val mekanismVersion: String by project
+val createVersion: String by project
+
+val curiosVersion: String by project
+val modonomiconVersion: String by project
+val clumpsVersion: String by project
+val appleskinVersion: String by project
 
 // Mod Dependencies
 dependencies {
-    modRuntimeOnly(libs.configured, req(configuredVersion))
+    // Forge 1.20.1にはMixinExtrasが入っていないので同梱する
+    compileOnly("io.github.llamalad7:mixinextras-common:$mixinextrasVersion")
+    annotationProcessor("io.github.llamalad7:mixinextras-common:$mixinextrasVersion")
+    implementation("io.github.llamalad7:mixinextras-forge:$mixinextrasVersion")
+    jarJar("io.github.llamalad7:mixinextras-forge:$mixinextrasVersion")
+
+    modImplementation(libs.ae2, req(ae2Version))
+    ciRuntimeMods(libs.ae2, req(ae2Version))
+
+    // AE2の前提mod
+    modImplementation(libs.guideme, req(guidemeVersion))
+    ciRuntimeMods(libs.guideme, req(guidemeVersion))
+
+    modImplementation(libs.mekanism, req(mekanismVersion))
+    ciRuntimeMods(libs.mekanism, req(mekanismVersion))
+
+    modImplementation(libs.create, req(createVersion))
+    ciRuntimeMods(libs.create, req(createVersion))
+
+    modImplementation(libs.curios.forge, req(curiosVersion))
+    ciRuntimeMods(libs.curios.forge, req(curiosVersion))
+
+    modImplementation(libs.modonomicon.mc1201.forge, req(modonomiconVersion))
+    ciRuntimeMods(libs.modonomicon.mc1201.forge, req(modonomiconVersion))
+
+    modImplementation(libs.clumps, req(clumpsVersion))
+    ciRuntimeMods(libs.clumps, req(clumpsVersion))
+
+    modImplementation(libs.appleskin.forge, req(appleskinVersion))
+    ciRuntimeMods(libs.appleskin.forge, req(appleskinVersion))
+}
+
+platformArtifacts {
+    publishingDependencies {
+        required("modonomicon")
+        optional("enchantment-descriptions")
+        optional("curios")
+        optional("clumps")
+        optional("appleskin")
+    }
+}
+
+spotless {
+    java {
+        target("src/main/**/*.java")
+        palantirJavaFormat()
+
+        formatAnnotations()
+        importOrder()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
 }

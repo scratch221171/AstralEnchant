@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astralenchant:arcane_quartz"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "background": "minecraft:textures/block/obsidian.png",
+    "description": {
+      "translate": "advancements.astralenchant.root.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "astralenchant:arcane_quartz"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "input": {
+    "ingredient": {
+      "tag": "forge:gems/arcane_quartz"
+    }
+  },
+  "output": {
+    "item": "astralenchant:arcane_quartz_tiny_dust"
+  }
+}

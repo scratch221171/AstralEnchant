@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "astralenchant:arcane_quartz_tiny_dust"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    }
+  ],
+  "result": {
+    "item": "astralenchant:arcane_quartz_dust"
+  }
+}

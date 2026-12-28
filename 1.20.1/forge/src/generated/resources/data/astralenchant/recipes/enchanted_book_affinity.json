@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "affinity"
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "forge:gems/luminite"
+    },
+    "2": {
+      "item": "minecraft:anvil"
+    },
+    "3": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "4": {
+      "item": "astralenchant:resonant_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "232",
+    "141"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:affinity\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mystic_remnants"
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "minecraft:candles"
+    },
+    "2": {
+      "item": "minecraft:soul_lantern"
+    },
+    "3": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:looting\",lvl:3s}]}"
+    },
+    "4": {
+      "item": "astralenchant:enchantment_vessel"
+    }
+  },
+  "pattern": [
+    " 1 ",
+    "232",
+    "141"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:mystic_remnants\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

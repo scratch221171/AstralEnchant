@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": {
+      "tag": "forge:ingots/arcanium"
+    },
+    "2": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "111",
+    "2 2",
+    "1 1"
+  ],
+  "result": {
+    "item": "astralenchant:arcanium_leggings"
+  },
+  "show_notification": true
+}

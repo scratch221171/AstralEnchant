@@ -1,0 +1,11 @@
+{
+  "entries": [
+    "astralenchant:entities/allay_wing",
+    "astralenchant:entities/echo_shard",
+    "astralenchant:entities/nether_wart",
+    "astralenchant:entities/rotten_bone",
+    "astralenchant:entities/wither_skeleton_skull",
+    "astralenchant:entities/vex_wing"
+  ],
+  "replace": false
+}

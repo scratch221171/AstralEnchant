@@ -1,0 +1,50 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "astralenchant:progression",
+  "description": "",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "astralenchant:rotten_bone"
+  },
+  "name": "item.astralenchant.rotten_bone",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "item": "astralenchant:rotten_bone"
+      },
+      "text": "book.astralenchant.enchanters_guide.progression.rotten_bone.desc.text",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:entity",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "default_rotation": -45.0,
+      "entity_id": "minecraft:stray",
+      "name": "",
+      "offset": 0.0,
+      "rotate": true,
+      "scale": 1.0,
+      "text": "book.astralenchant.enchanters_guide.progression.rotten_bone.entity.text"
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "astralenchant:progression/redirect_mystic_remnants",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "x": 5,
+  "y": 0
+}

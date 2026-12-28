@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "essence_of_enchantment"
+    }
+  ],
+  "key": {
+    "1": {
+      "item": "minecraft:bookshelf"
+    },
+    "2": {
+      "item": "minecraft:enchanting_table"
+    },
+    "3": {
+      "tag": "forge:enchanting_fuels"
+    },
+    "4": {
+      "item": "astralenchant:resonant_vessel"
+    }
+  },
+  "pattern": [
+    "111",
+    "121",
+    "343"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:essence_of_enchantment\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

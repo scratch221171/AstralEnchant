@@ -8,7 +8,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="${mod_display_url}"
-#logoFile="${mod_id}.png"
+logoFile="${mod_id}.png"
 credits="${mod_credits}"
 authors="${mod_authors}"
 description='''${mod_description}'''
@@ -28,4 +28,18 @@ modId="minecraft"
 mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies."${mod_id}"]]
+modId="modonomicon"
+mandatory=true
+versionRange="[1.79.3,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies."${mod_id}"]]
+modId="curios"
+mandatory=false
+versionRange="[5.14.1,)"
+ordering="AFTER"
 side="BOTH"

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "distortion"
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "forge:tools/fishing_rods"
+    },
+    "2": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:sweeping\",lvl:3s}]}"
+    },
+    "3": {
+      "tag": "forge:ender_pearls"
+    },
+    "4": {
+      "item": "astralenchant:enchantment_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "232",
+    "141"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:distortion\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

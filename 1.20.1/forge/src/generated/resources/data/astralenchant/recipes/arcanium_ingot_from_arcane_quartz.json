@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "tag": "forge:tiny_dusts/arcane_quartz"
+    }
+  ],
+  "result": {
+    "item": "astralenchant:arcanium_ingot"
+  }
+}

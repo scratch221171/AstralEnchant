@@ -1,0 +1,21 @@
+{
+  "type": "ae2:transform",
+  "circumstance": {
+    "type": "fluid",
+    "tag": "minecraft:lava"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "astralenchant:lavaproof_arcane_quartz"
+    }
+  ],
+  "result": {
+    "item": "astralenchant:luminite"
+  }
+}

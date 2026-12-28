@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "almighty"
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "minecraft:pickaxes"
+    },
+    "2": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:enchanted_book",
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:efficiency\",lvl:5s}]}"
+    },
+    "3": {
+      "tag": "minecraft:axes"
+    },
+    "4": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    },
+    "5": {
+      "tag": "minecraft:shovels"
+    },
+    "6": {
+      "item": "astralenchant:enchantment_vessel"
+    },
+    "7": {
+      "tag": "minecraft:hoes"
+    }
+  },
+  "pattern": [
+    "123",
+    "242",
+    "567"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:almighty\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

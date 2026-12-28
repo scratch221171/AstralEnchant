@@ -1,0 +1,56 @@
+package net.scratch221171.astralenchant.datagen.entity;
+
+import java.util.function.BiConsumer;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.providers.number.BinomialDistributionGenerator;
+import net.scratch221171.astralenchant.common.init.AELootTables;
+import net.scratch221171.astralenchant.common.registry.AEItems;
+
+public class AEEntityLootTableProvider implements LootTableSubProvider {
+
+    @Override
+    public void generate(BiConsumer<ResourceLocation, LootTable.Builder> output) {
+        // 神秘の残滓の条件と確率はAELootModifierProvider側で付ける
+        output.accept(
+                AELootTables.NETHER_WART,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(4, 0.5F))
+                                .add(LootItem.lootTableItem(Items.NETHER_WART))));
+        output.accept(
+                AELootTables.WITHER_SKELETON_SKULL,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(2, 0.2F))
+                                .add(LootItem.lootTableItem(Items.WITHER_SKELETON_SKULL))));
+        output.accept(
+                AELootTables.ECHO_SHARD,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
+                                .add(LootItem.lootTableItem(Items.ECHO_SHARD))));
+        output.accept(
+                AELootTables.ROTTEN_BONE,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(3, 0.3F))
+                                .add(LootItem.lootTableItem(AEItems.ROTTEN_BONE.get()))));
+        output.accept(
+                AELootTables.ALLAY_WING,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
+                                .add(LootItem.lootTableItem(AEItems.ALLAY_WING.get()))));
+        output.accept(
+                AELootTables.VEX_WING,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
+                                .add(LootItem.lootTableItem(AEItems.VEX_WING.get()))));
+    }
+}

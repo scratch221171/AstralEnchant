@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "astralenchant:lavaproof_arcane_quartz"
+    },
+    {
+      "amount": 250,
+      "fluidTag": "minecraft:lava"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "astralenchant:luminite"
+    }
+  ]
+}

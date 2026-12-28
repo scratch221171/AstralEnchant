@@ -1,0 +1,14 @@
+{
+  "type": "astralenchant:mystic_remnants_loot_modifier",
+  "chance_per_level": 0.05,
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "minecraft:witch"
+      }
+    }
+  ],
+  "table": "astralenchant:entities/nether_wart"
+}

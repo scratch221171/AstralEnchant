@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "curse_of_ignorance"
+    }
+  ],
+  "key": {
+    "1": [
+      {
+        "item": "minecraft:black_wool"
+      },
+      {
+        "item": "minecraft:black_carpet"
+      },
+      {
+        "item": "minecraft:black_bed"
+      },
+      {
+        "item": "minecraft:black_banner"
+      },
+      {
+        "item": "minecraft:black_concrete"
+      },
+      {
+        "item": "minecraft:black_concrete_powder"
+      },
+      {
+        "item": "minecraft:black_terracotta"
+      },
+      {
+        "item": "minecraft:black_glazed_terracotta"
+      },
+      {
+        "item": "minecraft:black_stained_glass"
+      },
+      {
+        "item": "minecraft:black_stained_glass_pane"
+      },
+      {
+        "item": "minecraft:black_candle"
+      },
+      {
+        "item": "minecraft:black_shulker_box"
+      }
+    ],
+    "2": {
+      "item": "minecraft:ink_sac"
+    },
+    "3": {
+      "tag": "forge:dyes/black"
+    },
+    "4": {
+      "item": "astralenchant:resonant_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "232",
+    "141"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:curse_of_ignorance\",lvl:1s}]}"
+  },
+  "show_notification": true
+}
