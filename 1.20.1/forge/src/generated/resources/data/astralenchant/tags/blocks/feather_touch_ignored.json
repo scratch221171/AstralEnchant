@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "immersiveengineering:alu_post",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:blastfurnace_preheater",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:circuit_table",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:cloche",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:current_transformer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluid_pump",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sample_drill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:steel_post",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:tesla_coil",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:transformer",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:transformer_hv",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:treated_post",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:turret_chem",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:turret_gun",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:watermill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:workbench",
+      "required": false
+    }
+  ]
+}

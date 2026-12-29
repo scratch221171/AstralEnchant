@@ -18,6 +18,8 @@ public final class AETags {
     // Block
     public static final class Blocks {
         public static final TagKey<Block> STORAGE_BLOCKS_ARCANIUM = createBlock(commonId("storage_blocks/arcanium"));
+        /** フェザータッチで壊しても、データを保存せずに通常どおりドロップするブロック */
+        public static final TagKey<Block> FEATHER_TOUCH_IGNORED = createBlock(ModUtils.loc("feather_touch_ignored"));
     }
 
     // Item

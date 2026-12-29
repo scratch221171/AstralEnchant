@@ -37,6 +37,15 @@ public class BlockMixin {
         if (FeatherTouchHandler.replaceDrop(state, level, pos, blockEntity, entity, tool)) ci.cancel();
     }
 
+    @Inject(
+            method =
+                    "dropResources(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;Z)V",
+            at = @At("RETURN"),
+            remap = false)
+    private static void astralenchant$finishDrop(CallbackInfo ci) {
+        FeatherTouchHandler.finishDrop();
+    }
+
     @ModifyReturnValue(
             method =
                     "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;",
