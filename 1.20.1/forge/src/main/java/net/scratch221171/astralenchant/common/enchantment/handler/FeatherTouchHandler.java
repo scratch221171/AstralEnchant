@@ -64,8 +64,10 @@ public class FeatherTouchHandler {
             // アイテムを持たないブロックは通常のドロップに任せる(ItemStack.EMPTYは共有なので書き込んではいけない)
             if (stack.isEmpty()) return;
             saveBlockEntity(stack, be, state, level, pos, player);
+            var saved = be.saveWithoutMetadata();
             // setRemoved()だけでは、ゲームイベントの受信登録が残ってしまう(回収したスカルクカタリストが復活するなど)
             level.removeBlockEntity(pos);
+            removeUpperHalf(state, level, pos, saved);
             hasData = true;
             hasBlockEntity = true;
             spawnParticles(level, pos, ParticleTypes.SMALL_FLAME);
@@ -89,6 +91,29 @@ public class FeatherTouchHandler {
         CACHE.put(
                 new Key(level.dimension(), pos.immutable()),
                 new CachedDrop(state.getBlock(), stack, hasData, hasBlockEntity, new ArrayList<>()));
+    }
+
+    /**
+     * 上下2段のブロックには、両方の段がブロックエンティティを持つものがある。
+     * 上段だけ残すと、それが壊れるときに本体の登録まで消されてしまう(Waystonesのウェイストーンなど)ので、一緒に取り除く。
+     * ただし、下段にない中身を上段が持っている場合は、消滅させないように残しておく
+     */
+    private static void removeUpperHalf(BlockState state, ServerLevel level, BlockPos pos, CompoundTag lower) {
+        if (!checkBlockState(state, BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)) return;
+        var upperPos = pos.above();
+        var upperState = level.getBlockState(upperPos);
+        var upper = level.getBlockEntity(upperPos);
+        if (upper == null || !upperState.is(state.getBlock())) return;
+
+        var data = upper.saveWithoutMetadata();
+        data.getAllKeys().removeIf(key -> data.get(key).equals(lower.get(key)));
+        if (!data.isEmpty()) {
+            var empty = upper.getType().create(upperPos, upperState);
+            if (empty == null) return;
+            var emptyData = empty.saveWithoutMetadata();
+            data.getAllKeys().removeIf(key -> data.get(key).equals(emptyData.get(key)));
+        }
+        if (data.isEmpty()) level.removeBlockEntity(upperPos);
     }
 
     /**

@@ -12,6 +12,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -75,8 +76,10 @@ public class FeatherTouchHandler {
                 if (stack.isEmpty()) return;
                 saveBlockEntity(stack, be, state, level, pos, player);
                 keepUnrestoredData(stack, be, state, level);
+                var saved = be.saveCustomOnly(level.registryAccess());
                 // setRemoved()だけでは、ゲームイベントの受信登録が残ってしまう(回収したスカルクカタリストが復活するなど)
                 level.removeBlockEntity(pos);
+                removeUpperHalf(state, level, pos, saved);
                 hasData = true;
                 hasBlockEntity = true;
 
@@ -210,6 +213,29 @@ public class FeatherTouchHandler {
         if (missing.isEmpty()) return;
         missing.getAllKeys().forEach(key -> saved.put(key, missing.get(key)));
         BlockItem.setBlockEntityData(stack, be.getType(), saved);
+    }
+
+    /**
+     * 上下2段のブロックには、両方の段がブロックエンティティを持つものがある。
+     * 上段だけ残すと、それが壊れるときに本体の登録まで消されてしまう(Waystonesのウェイストーンなど)ので、一緒に取り除く。
+     * ただし、下段にない中身を上段が持っている場合は、消滅させないように残しておく
+     */
+    private static void removeUpperHalf(BlockState state, ServerLevel level, BlockPos pos, CompoundTag lower) {
+        if (!checkBlockState(state, BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)) return;
+        var upperPos = pos.above();
+        var upperState = level.getBlockState(upperPos);
+        var upper = level.getBlockEntity(upperPos);
+        if (upper == null || !upperState.is(state.getBlock())) return;
+
+        var data = upper.saveCustomOnly(level.registryAccess());
+        data.getAllKeys().removeIf(key -> data.get(key).equals(lower.get(key)));
+        if (!data.isEmpty()) {
+            var empty = upper.getType().create(upperPos, upperState);
+            if (empty == null) return;
+            var emptyData = empty.saveCustomOnly(level.registryAccess());
+            data.getAllKeys().removeIf(key -> data.get(key).equals(emptyData.get(key)));
+        }
+        if (data.isEmpty()) level.removeBlockEntity(upperPos);
     }
 
     /** ブロックと同じmodが登録したコンポーネントかどうか。バニラのものは含めない */
