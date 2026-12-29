@@ -1,10 +1,14 @@
 package net.scratch221171.astralenchant.common.enchantment.handler;
 
+import java.util.List;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.Tiers;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GameMasterBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.TierSortingRegistry;
@@ -13,11 +17,16 @@ import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.config.ServerConfig;
 
 public class AlmightyHandler {
+    // ツールの種類ごとの代表的なブロック
+    private static final List<Block> SAMPLE_BLOCKS =
+            List.of(Blocks.STONE, Blocks.DIRT, Blocks.OAK_LOG, Blocks.HAY_BLOCK);
+
     // Almightyによる適正判定のエントリポイント
     // lv4は万能、lv1~3はティアのみ引き上げ
     public static boolean isAlmightyCorrectTool(ItemStack tool, BlockState state) {
         int level = AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, tool);
         if (level <= 0) return false;
+        if (isBrokenToolSpeed(tool.getItem().getDestroySpeed(tool, state))) return false;
         if (level >= 4) return true;
 
         var virtualTier = virtualTierForLevel(level);
@@ -42,9 +51,32 @@ public class AlmightyHandler {
         };
     }
 
+    /**
+     * 壊れて使えなくなったツールの採掘速度かどうか。
+     * 壊れても無くならないツールは、壊れている間は素手より遅くなる。0は別の意味で使うmodがあるので除く。
+     */
+    public static boolean isBrokenToolSpeed(float speed) {
+        return speed > 0 && speed < 1.0F;
+    }
+
+    /**
+     * そのツール自身の採掘速度。
+     * <p>
+     * ティアを持たないツールや、素材ごとに速度を変えているツールもあるため、
+     * 種類ごとの代表的なブロックを掘る速さからも求める。
+     */
+    private static float getOwnSpeed(ItemStack tool) {
+        float speed =
+                tool.getItem() instanceof TieredItem tiered ? tiered.getTier().getSpeed() : 1.0F;
+        for (var block : SAMPLE_BLOCKS) {
+            speed = Math.max(speed, tool.getItem().getDestroySpeed(tool, block.defaultBlockState()));
+        }
+        return speed;
+    }
+
     // 破壊速度はツール自体の素材依存
-    public static float getVirtualDestroySpeed(Tier tier, BlockState state) {
-        return isMineable(state) ? tier.getSpeed() : 1.0F;
+    public static float getVirtualDestroySpeed(ItemStack tool, BlockState state) {
+        return isMineable(state) ? getOwnSpeed(tool) : 1.0F;
     }
 
     public static float modifyDestroySpeed(float hardness, BlockState state, Player player) {

@@ -96,6 +96,8 @@ public class AEEnchantment extends Enchantment {
     @Override
     public boolean canEnchant(@NotNull ItemStack stack) {
         if (!EnchantmentToggles.isEnabled(key)) return false;
+        // エンチャントを一切受け付けないアイテムにも、親和だけは付けられるようにする
+        if (key == AEEnchantments.AFFINITY) return true;
         // 1.20.1のWEAPONは剣だけなので、1.21と同じく斧にも付けられるようにする
         if (definition.target() == AEEnchantments.Target.WEAPON && stack.getItem() instanceof AxeItem) return true;
         return super.canEnchant(stack);

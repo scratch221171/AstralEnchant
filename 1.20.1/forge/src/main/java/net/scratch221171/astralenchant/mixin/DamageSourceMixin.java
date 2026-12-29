@@ -37,6 +37,7 @@ import java.util.Set;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import org.spongepowered.asm.mixin.Mixin;
@@ -50,14 +51,29 @@ public class DamageSourceMixin implements IDamageSourceExtension {
 
     @Unique private Set<TagKey<DamageType>> astralenchant$disabledTags;
 
+    @Unique private boolean astralenchant$weaponChecked;
+
     /**
      * {@link AEEnchantments#NULLIFICATION} または {@link AEEnchantments#REACTIVE_ARMOR} によるタグ編集を反映する。
      */
     @ModifyReturnValue(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("RETURN"))
     private boolean astralenchant$isExtraTag(boolean original, TagKey<DamageType> tag) {
-        if (this.astralenchant$extraTags != null && this.astralenchant$extraTags.contains(tag)) return true;
-        if (this.astralenchant$disabledTags != null && this.astralenchant$disabledTags.contains(tag)) return false;
-        return original;
+        return astralenchant$hasExtraTag(tag) || original && !astralenchant$isTagDisabled(tag);
+    }
+
+    @Override
+    public boolean astralenchant$isTagDisabled(TagKey<DamageType> tag) {
+        return this.astralenchant$disabledTags != null
+                && this.astralenchant$disabledTags.contains(tag)
+                && !astralenchant$hasExtraTag(tag);
+    }
+
+    @Unique private boolean astralenchant$hasExtraTag(TagKey<DamageType> tag) {
+        if (!this.astralenchant$weaponChecked) {
+            this.astralenchant$weaponChecked = true;
+            NullificationHandler.addDamageTag((DamageSource) (Object) this);
+        }
+        return this.astralenchant$extraTags != null && this.astralenchant$extraTags.contains(tag);
     }
 
     @Override
@@ -94,5 +110,6 @@ public class DamageSourceMixin implements IDamageSourceExtension {
     public void astralenchant$clearTagOverrides() {
         this.astralenchant$extraTags = null;
         this.astralenchant$disabledTags = null;
+        this.astralenchant$weaponChecked = false;
     }
 }

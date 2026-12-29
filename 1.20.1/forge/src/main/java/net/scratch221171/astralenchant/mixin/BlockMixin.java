@@ -1,6 +1,9 @@
 package net.scratch221171.astralenchant.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -32,5 +35,20 @@ public class BlockMixin {
             boolean dropXp,
             CallbackInfo ci) {
         if (FeatherTouchHandler.replaceDrop(state, level, pos, blockEntity, entity, tool)) ci.cancel();
+    }
+
+    @ModifyReturnValue(
+            method =
+                    "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;",
+            at = @At("RETURN"))
+    private static List<ItemStack> astralenchant$modifyDrops(
+            List<ItemStack> drops,
+            BlockState state,
+            ServerLevel level,
+            BlockPos pos,
+            BlockEntity blockEntity,
+            Entity entity,
+            ItemStack tool) {
+        return FeatherTouchHandler.modifyDrops(drops, state, entity, tool);
     }
 }

@@ -61,6 +61,7 @@ public class EnchantmentEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         NullificationHandler.markProjectile(e);
+        FeatherTouchHandler.recordOwnDrop(e);
     }
 
     @SubscribeEvent

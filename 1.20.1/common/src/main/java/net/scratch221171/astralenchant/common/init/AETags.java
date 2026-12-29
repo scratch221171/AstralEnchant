@@ -3,8 +3,10 @@ package net.scratch221171.astralenchant.common.init;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.scratch221171.astralenchant.ModUtils;
 
 public final class AETags {
     // 1.20.1では共通タグの名前空間はforge
@@ -28,6 +30,13 @@ public final class AETags {
         public static final TagKey<Item> TINY_DUSTS_ARCANE_QUARTZ = createItem(commonId("tiny_dusts/arcane_quartz"));
         public static final TagKey<Item> INGOTS_ARCANIUM = createItem(commonId("ingots/arcanium"));
         public static final TagKey<Item> STORAGE_BLOCKS_ARCANIUM = createItem(commonId("storage_blocks/arcanium"));
+    }
+
+    // Entity
+    public static final class Entities {
+        /** 手に持った武器から撃ち出され、その武器による攻撃として扱う飛び道具 */
+        public static final TagKey<EntityType<?>> WEAPON_PROJECTILES =
+                TagKey.create(Registries.ENTITY_TYPE, ModUtils.loc("weapon_projectiles"));
     }
 
     private static TagKey<Block> createBlock(final ResourceLocation name) {

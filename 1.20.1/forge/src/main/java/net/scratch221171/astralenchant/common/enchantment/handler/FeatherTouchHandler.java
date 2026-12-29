@@ -1,6 +1,9 @@
 package net.scratch221171.astralenchant.common.enchantment.handler;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +18,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SolidBucketItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
@@ -35,6 +40,7 @@ import org.jetbrains.annotations.Nullable;
 public class FeatherTouchHandler {
     private static final String ITEMS_KEY = "Items";
     private static final String FORGE_CAPS_KEY = "ForgeCaps";
+    private static final double OWN_DROP_RANGE = 1.5;
     private static final Map<Key, CachedDrop> CACHE = new HashMap<>();
 
     public static void createStack(BlockEvent.BreakEvent event) {
@@ -44,24 +50,24 @@ public class FeatherTouchHandler {
 
         var pos = event.getPos();
         var state = event.getState();
-        // 複数ブロックのもの(ドアやベッド)を除外する
-        if (checkBlockState(state, BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER)
-                || checkBlockState(state, BlockStateProperties.BED_PART, BedPart.FOOT)) return;
+        if (!isWholeBlock(state)) return;
         // クリエイティブや適正ツールでない場合はドロップの処理まで進まない。
         // ここで止めないと、下のsetRemoved()によって中身ごと消滅する
         if (player.getAbilities().instabuild || !state.canHarvestBlock(level, pos, player)) return;
 
         ItemStack stack;
         boolean hasData = false;
+        boolean hasBlockEntity = false;
         BlockEntity be = level.getBlockEntity(pos);
         if (be != null && ServerConfig.EnchantmentSettings.FeatherTouch.SAVE_BLOCK_ENTITY.getAsBoolean()) {
-            var hitResult = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-            stack = state.getCloneItemStack(hitResult, level, pos, player);
+            stack = getBlockStack(state, level, pos, player);
             // アイテムを持たないブロックは通常のドロップに任せる(ItemStack.EMPTYは共有なので書き込んではいけない)
             if (stack.isEmpty()) return;
             saveBlockEntity(stack, be, state, level, pos, player);
-            be.setRemoved();
+            // setRemoved()だけでは、ゲームイベントの受信登録が残ってしまう(回収したスカルクカタリストが復活するなど)
+            level.removeBlockEntity(pos);
             hasData = true;
+            hasBlockEntity = true;
             spawnParticles(level, pos, ParticleTypes.SMALL_FLAME);
         } else {
             stack = new ItemStack(state.getBlock());
@@ -80,7 +86,37 @@ public class FeatherTouchHandler {
         }
         // 1.20.1の経験値はドロップとは別に、このイベントの値で決まる
         event.setExpToDrop(0);
-        CACHE.put(new Key(level.dimension(), pos.immutable()), new CachedDrop(stack, hasData));
+        CACHE.put(
+                new Key(level.dimension(), pos.immutable()),
+                new CachedDrop(state.getBlock(), stack, hasData, hasBlockEntity, new ArrayList<>()));
+    }
+
+    /**
+     * 通常のドロップとは別に、壊れるときに自分でアイテムを落とすブロックがある。
+     * 二重に落とさないように、回収中のブロックがあった場所に出たそのブロックのアイテムを覚えておく。
+     */
+    public static void recordOwnDrop(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide || CACHE.isEmpty()) return;
+        if (!(event.getEntity() instanceof ItemEntity drop)) return;
+        CACHE.entrySet().stream()
+                .filter(entry -> entry.getKey().level().equals(event.getLevel().dimension())
+                        && isItemOf(drop.getItem(), entry.getValue().block())
+                        && entry.getKey().pos().closerToCenterThan(drop.position(), OWN_DROP_RANGE))
+                .min(Comparator.comparingDouble(entry -> entry.getKey().pos().distToCenterSqr(drop.position())))
+                .ifPresent(entry -> entry.getValue().ownDrops().add(drop));
+    }
+
+    /** ブロックを表すアイテム。上に置かれた品物などを返すブロックもあるので、その場合はブロック自身のアイテムを使う */
+    private static ItemStack getBlockStack(BlockState state, ServerLevel level, BlockPos pos, Player player) {
+        var hitResult = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        var picked = state.getCloneItemStack(hitResult, level, pos, player);
+        var block = state.getBlock();
+        if (picked.isEmpty() || isItemOf(picked, block) || block.asItem() == Items.AIR) return picked;
+        return new ItemStack(block);
+    }
+
+    private static boolean isItemOf(ItemStack stack, Block block) {
+        return stack.is(block.asItem()) || stack.getItem() instanceof BlockItem item && item.getBlock() == block;
     }
 
     private static void spawnParticles(ServerLevel level, BlockPos pos, ParticleOptions particle) {
@@ -116,7 +152,15 @@ public class FeatherTouchHandler {
                 && data.getList(ITEMS_KEY, Tag.TAG_COMPOUND).isEmpty()) data.remove(ITEMS_KEY);
         if (data.contains(FORGE_CAPS_KEY, Tag.TAG_COMPOUND)
                 && data.getCompound(FORGE_CAPS_KEY).isEmpty()) data.remove(FORGE_CAPS_KEY);
+        // 他modが追加したデータが初期値のまま残っているだけなら、それも保存しない
+        if (data.size() == 1 && data.contains(FORGE_CAPS_KEY) && isInitialCaps(data, be)) data.remove(FORGE_CAPS_KEY);
         BlockItem.setBlockEntityData(stack, be.getType(), data);
+    }
+
+    private static boolean isInitialCaps(CompoundTag data, BlockEntity be) {
+        var initial = be.getType().create(be.getBlockPos(), be.getBlockState());
+        return initial != null
+                && data.get(FORGE_CAPS_KEY).equals(initial.saveWithoutMetadata().get(FORGE_CAPS_KEY));
     }
 
     /**
@@ -135,6 +179,13 @@ public class FeatherTouchHandler {
         var cached = CACHE.remove(new Key(level.dimension(), pos));
         if (cached == null) return false;
 
+        // ブロックが自分で落とした分は空の状態のものなので、中身を保存したアイテムに置き換える
+        if (cached.hasBlockEntity()) {
+            cached.ownDrops().forEach(ItemEntity::discard);
+        } else if (!cached.ownDrops().isEmpty()) {
+            return false;
+        }
+
         // 保存するデータがなく、通常のドロップにブロック自身が含まれているならそのまま使う
         // (二重ハーフブロックや複数本のろうそくが1個に減るのを防ぐ)
         if (!cached.hasData()
@@ -147,6 +198,19 @@ public class FeatherTouchHandler {
         return true;
     }
 
+    /**
+     * まとめて採掘する道具など、ブロックを壊すイベントを出さずにドロップだけを計算するmodのための処理。
+     * ブロックエンティティの中身は既に散らばっているかもしれないので、それを持たないブロックだけを対象にする。
+     */
+    public static List<ItemStack> modifyDrops(
+            List<ItemStack> drops, BlockState state, @Nullable Entity entity, ItemStack tool) {
+        if (!(entity instanceof Player) || state.hasBlockEntity() || !isWholeBlock(state)) return drops;
+        if (AEUtil.getEnchantmentLevel(AEEnchantments.FEATHER_TOUCH, tool) <= 0) return drops;
+        var stack = new ItemStack(state.getBlock());
+        if (stack.isEmpty() || stack.getItem() instanceof SolidBucketItem) return drops;
+        return drops.stream().anyMatch(drop -> drop.is(stack.getItem())) ? drops : List.of(stack);
+    }
+
     // 何らかの理由でドロップの処理まで進まなかった場合の保険(メモリリーク防止)
     public static void clearCache() {
         CACHE.clear();
@@ -156,12 +220,23 @@ public class FeatherTouchHandler {
         return property.getName(state.getValue(property));
     }
 
+    // 複数ブロックのもの(ドアやベッド)は、片方だけを対象にする
+    private static boolean isWholeBlock(BlockState state) {
+        return !checkBlockState(state, BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER)
+                && !checkBlockState(state, BlockStateProperties.BED_PART, BedPart.FOOT);
+    }
+
     static <T extends Comparable<T>> boolean checkBlockState(BlockState state, Property<T> property, T value) {
         return state.hasProperty(property) && state.getValue(property) == value;
     }
 
     record Key(ResourceKey<Level> level, BlockPos pos) {}
 
-    /** hasData: ブロックエンティティかブロック状態を保存しているか */
-    record CachedDrop(ItemStack stack, boolean hasData) {}
+    /**
+     * @param hasData ブロックエンティティかブロック状態を保存しているか
+     * @param hasBlockEntity ブロックエンティティを保存しているか
+     * @param ownDrops ブロックが自分で落としたアイテム
+     */
+    record CachedDrop(
+            Block block, ItemStack stack, boolean hasData, boolean hasBlockEntity, List<ItemEntity> ownDrops) {}
 }

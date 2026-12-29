@@ -53,6 +53,15 @@ dependencies {
     ciRuntimeMods(libs.appleskin.forge, req(appleskinVersion))
 }
 
+// 他modのクラスへのmixin。相手のmodの更新で合わなくなっても、起動できなくならないように分けている
+val modId = property("modId").toString()
+mixin {
+    config("$modId.compat.mixins.json")
+}
+tasks.jar {
+    manifest.attributes(mapOf("MixinConfigs" to "$modId.mixins.json,$modId.compat.mixins.json"))
+}
+
 platformArtifacts {
     publishingDependencies {
         required("modonomicon")

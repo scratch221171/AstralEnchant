@@ -8,6 +8,7 @@ import net.neoforged.neoforge.event.GrindstoneEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -42,6 +43,12 @@ public class EnchantmentEvents {
     }
 
     @SubscribeEvent
+    public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
+        NullificationHandler.markProjectile(e);
+        FeatherTouchHandler.recordOwnDrop(e);
+    }
+
+    @SubscribeEvent
     private static void onTickPost(ServerTickEvent.Post e) {
         FeatherTouchHandler.clearCache(e);
     }
@@ -56,7 +63,7 @@ public class EnchantmentEvents {
         // starveやwitherなどのDamageSourceはDamageSources内で使い回されるため、
         // 前回の判定で付けたタグを必ず消してから、今回の攻撃者と被害者に応じて付け直す
         ((IDamageSourceExtension) e.getSource()).astralenchant$clearTagOverrides();
-        NullificationHandler.addDamageTag(e);
+        NullificationHandler.recheckInvulnerability(e);
         ReactiveArmorHandler.disableDamageTag(e);
     }
 

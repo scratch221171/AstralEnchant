@@ -8,6 +8,7 @@
     "minVersion": "0.5.4"
   },
   "mixins": [
+    "AbstractArrowAccessor",
     "AnvilBlockMixin",
     "AnvilMenuMixin",
     "BlockBehaviourMixin",
@@ -22,8 +23,7 @@
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
-    "PlayerMixin",
-    "ThrownTridentAccessor"
+    "PlayerMixin"
   ],
   "client": [
     "client.LocalPlayerMixin",

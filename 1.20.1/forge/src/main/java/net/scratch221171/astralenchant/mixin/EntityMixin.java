@@ -2,7 +2,6 @@ package net.scratch221171.astralenchant.mixin;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.ReactiveArmorHandler;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +17,6 @@ public class EntityMixin {
     private void astralenchant$editDamageTags(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
         var self = (Entity) (Object) this;
         ((IDamageSourceExtension) source).astralenchant$clearTagOverrides();
-        NullificationHandler.addDamageTag(self, source);
         ReactiveArmorHandler.disableDamageTag(self, source);
     }
 }

@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "immersiveengineering:railgun_shot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_shot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_shot_homing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_shot_wolfpack",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sawblade",
+      "required": false
+    },
+    {
+      "id": "mekanism:flame",
+      "required": false
+    },
+    {
+      "id": "tacz:bullet",
+      "required": false
+    },
+    {
+      "id": "tconstruct:thrown_shuriken",
+      "required": false
+    }
+  ]
+}

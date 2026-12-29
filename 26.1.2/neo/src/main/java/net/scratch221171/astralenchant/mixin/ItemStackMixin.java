@@ -103,12 +103,11 @@ public abstract class ItemStackMixin implements IItemStackExtension {
     private float astralenchant$virtualSpeed(float original, BlockState state) {
         var self = (ItemStack) (Object) this;
         float materialSpeed = AlmightyHandler.getMaterialSpeed(self);
-        if (materialSpeed <= 0) return original;
-
-        // Almightyで出せる速度は最大でも素材本来の速度なので、既に出ているならエンチャントを調べるまでもない
-        if (original >= Math.max(materialSpeed, 1.0F)) return original;
+        // 普通のツールで既に素材本来の速度が出ているときや、エンチャントの無いアイテムでは、レベルを調べるまでもない
+        if (materialSpeed > 1.0F ? original >= materialSpeed : !self.isEnchanted()) return original;
+        if (AlmightyHandler.isBrokenToolSpeed(original)) return original;
         if (AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, self) <= 0) return original;
-        return Math.max(original, AlmightyHandler.getVirtualDestroySpeed(materialSpeed, state));
+        return Math.max(original, AlmightyHandler.getVirtualDestroySpeed(self, state));
     }
 
     @Override

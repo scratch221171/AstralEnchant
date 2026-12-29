@@ -21,6 +21,7 @@ import net.scratch221171.astralenchant.datagen.recipe.AECrushingRecipeGen;
 import net.scratch221171.astralenchant.datagen.recipe.AEMixingRecipeGen;
 import net.scratch221171.astralenchant.datagen.recipe.AERecipeProvider;
 import net.scratch221171.astralenchant.datagen.tag.AEBlockTagsProvider;
+import net.scratch221171.astralenchant.datagen.tag.AEEntityTypeTagsProvider;
 import net.scratch221171.astralenchant.datagen.tag.AEItemTagsProvider;
 
 @Mod.EventBusSubscriber(modid = Constants.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -54,6 +55,7 @@ public final class DataGenerators {
         generator.addProvider(server, new AEAdvancementProvider(output, lookup, fileHelper));
         var blockTags = generator.addProvider(server, new AEBlockTagsProvider(output, lookup, fileHelper));
         generator.addProvider(server, new AEItemTagsProvider(output, lookup, blockTags.contentsGetter(), fileHelper));
+        generator.addProvider(server, new AEEntityTypeTagsProvider(output, lookup, fileHelper));
 
         // Modonomicon
         var enUs = new AEEnglishLangProvider(output);

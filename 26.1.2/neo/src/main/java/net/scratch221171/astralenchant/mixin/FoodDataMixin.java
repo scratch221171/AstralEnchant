@@ -1,8 +1,11 @@
 package net.scratch221171.astralenchant.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.scratch221171.astralenchant.common.registry.AEAttributes;
@@ -23,7 +26,16 @@ public abstract class FoodDataMixin implements IFoodDataExtension {
         throw new AssertionError();
     }
 
+    @Shadow
+    private int foodLevel;
+
+    @Shadow
+    private float saturationLevel;
+
     @Unique private Player astralenchant$player;
+
+    /** addの上限値の差し替えが実際に働いたかどうか */
+    @Unique private boolean astralenchant$capApplied;
 
     @Override
     public void astralenchant$setPlayer(Player player) {
@@ -46,12 +58,34 @@ public abstract class FoodDataMixin implements IFoodDataExtension {
         this.astralenchant$player = player;
     }
 
+    /**
+     * 他modがaddを丸ごと置き換えていると、下の上限値の差し替えが効かず、満腹度が20で止まる(Saturation+など)。
+     * その場合は、引き上げた分だけ満腹度を低く見せてもう一度計算させ、終わってから元に戻す。
+     */
+    @WrapMethod(method = "add(IF)V")
+    private void astralenchant$keepRaisedCap(int foodLevel, float saturationLevel, Operation<Void> original) {
+        int cap = astralenchant$applyCapMultiplier(20);
+        int oldFood = this.foodLevel;
+        float oldSaturation = this.saturationLevel;
+        this.astralenchant$capApplied = false;
+        original.call(foodLevel, saturationLevel);
+        if (cap == 20 || this.astralenchant$capApplied) return;
+
+        this.foodLevel = oldFood - (cap - 20);
+        this.saturationLevel = oldSaturation;
+        original.call(foodLevel, saturationLevel);
+        this.foodLevel = Mth.clamp(oldFood + foodLevel, 0, cap);
+        this.saturationLevel =
+                Math.max(this.saturationLevel, Math.min(oldSaturation + saturationLevel, (float) this.foodLevel));
+    }
+
     // 他modが同じ箇所を変更していても共存できるように、上限値だけを差し替える
     @ModifyArg(
             method = "add(IF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(III)I"),
             index = 2)
     private int astralenchant$modifyFoodCap(int max) {
+        this.astralenchant$capApplied = true;
         return astralenchant$applyCapMultiplier(max);
     }
 

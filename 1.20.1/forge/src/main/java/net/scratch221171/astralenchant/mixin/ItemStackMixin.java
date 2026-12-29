@@ -100,12 +100,14 @@ public abstract class ItemStackMixin implements IForgeItemStack {
     @ModifyReturnValue(method = "getDestroySpeed", at = @At("RETURN"))
     private float astralenchant$virtualSpeed(float original, BlockState state) {
         var self = (ItemStack) (Object) this;
-        if (!(self.getItem() instanceof TieredItem tiered)) return original;
-        var tier = tiered.getTier();
-        // Almightyで出せる速度は最大でもティア本来の速度なので、既に出ているならエンチャントを調べるまでもない
-        if (original >= Math.max(tier.getSpeed(), 1.0F)) return original;
+        // 普通のツールで既にティア本来の速度が出ているときや、エンチャントの無いアイテムでは、レベルを調べるまでもない
+        // ティアの速度が1以下なのは、速度をティアではなく独自に決めているツール
+        float tierSpeed =
+                self.getItem() instanceof TieredItem tiered ? tiered.getTier().getSpeed() : 0;
+        if (tierSpeed > 1.0F ? original >= tierSpeed : !self.isEnchanted()) return original;
+        if (AlmightyHandler.isBrokenToolSpeed(original)) return original;
         if (AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, self) <= 0) return original;
-        return Math.max(original, AlmightyHandler.getVirtualDestroySpeed(tier, state));
+        return Math.max(original, AlmightyHandler.getVirtualDestroySpeed(self, state));
     }
 
     @WrapOperation(

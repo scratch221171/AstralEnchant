@@ -26,6 +26,7 @@ import net.scratch221171.astralenchant.datagen.recipe.AEMixingRecipeGen;
 import net.scratch221171.astralenchant.datagen.recipe.AERecipeProvider;
 import net.scratch221171.astralenchant.datagen.tag.AEBlockTagsProvider;
 import net.scratch221171.astralenchant.datagen.tag.AEEnchantmentTagsProvider;
+import net.scratch221171.astralenchant.datagen.tag.AEEntityTypeTagsProvider;
 import net.scratch221171.astralenchant.datagen.tag.AEItemTagsProvider;
 
 @EventBusSubscriber(modid = Constants.MODID)
@@ -59,6 +60,7 @@ public final class DataGenerators {
         event.createProvider((output, future) -> new AEAdvancementProvider(output, future, fileHelper));
 
         event.createProvider(AEEnchantmentTagsProvider::new);
+        event.createProvider(AEEntityTypeTagsProvider::new);
         event.createBlockAndItemTags(AEBlockTagsProvider::new, AEItemTagsProvider::new);
 
         // Modonomicon

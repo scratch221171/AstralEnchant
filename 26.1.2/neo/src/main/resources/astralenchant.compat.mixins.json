@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.scratch221171.astralenchant.mixin.compat",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
+  "client": [
+    "client.bettercombat.TargetFinderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

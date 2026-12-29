@@ -1,6 +1,9 @@
 package net.scratch221171.astralenchant.common.enchantment.handler;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
@@ -8,6 +11,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -16,8 +20,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SolidBucketItem;
 import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,7 +32,9 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -37,6 +45,7 @@ import net.scratch221171.astralenchant.config.ServerConfig;
 
 public class FeatherTouchHandler {
 
+    private static final double OWN_DROP_RANGE = 1.5;
     private static final Map<Key, CachedDrop> CACHE = new HashMap<>();
 
     public static void createStack(BreakBlockEvent event) {
@@ -58,15 +67,19 @@ public class FeatherTouchHandler {
 
             ItemStack stack;
             boolean hasData = false;
+            boolean hasBlockEntity = false;
             BlockEntity be = level.getBlockEntity(pos);
             boolean saveBlockEntity = ServerConfig.EnchantmentSettings.FeatherTouch.SAVE_BLOCK_ENTITY.getAsBoolean();
             if (be != null && saveBlockEntity) {
-                stack = state.getCloneItemStack(pos, level, true, player);
+                stack = getBlockStack(state, level, pos, player);
                 // アイテムを持たないブロックは通常のドロップに任せる(ItemStack.EMPTYは共有なので書き込んではいけない)
                 if (stack.isEmpty()) return;
                 saveBlockEntity(stack, be, state, level, pos, player);
-                be.setRemoved();
+                keepUnrestoredData(stack, be, state, level);
+                // setRemoved()だけでは、ゲームイベントの受信登録が残ってしまう(回収したスカルクカタリストが復活するなど)
+                level.removeBlockEntity(pos);
                 hasData = true;
+                hasBlockEntity = true;
 
                 level.sendParticles(
                         ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER,
@@ -105,8 +118,37 @@ public class FeatherTouchHandler {
                         0);
             }
 
-            CACHE.put(new Key(level.dimension(), pos), new CachedDrop(stack, hasData));
+            CACHE.put(
+                    new Key(level.dimension(), pos),
+                    new CachedDrop(state.getBlock(), stack, hasData, hasBlockEntity, new ArrayList<>()));
         });
+    }
+
+    /**
+     * 通常のドロップとは別に、壊れるときに自分でアイテムを落とすブロックがある。
+     * 二重に落とさないように、回収中のブロックがあった場所に出たそのブロックのアイテムを覚えておく。
+     */
+    public static void recordOwnDrop(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || CACHE.isEmpty()) return;
+        if (!(event.getEntity() instanceof ItemEntity drop)) return;
+        CACHE.entrySet().stream()
+                .filter(entry -> entry.getKey().level().equals(event.getLevel().dimension())
+                        && isItemOf(drop.getItem(), entry.getValue().block())
+                        && entry.getKey().pos().closerToCenterThan(drop.position(), OWN_DROP_RANGE))
+                .min(Comparator.comparingDouble(entry -> entry.getKey().pos().distToCenterSqr(drop.position())))
+                .ifPresent(entry -> entry.getValue().ownDrops().add(drop));
+    }
+
+    /** ブロックを表すアイテム。上に置かれた品物などを返すブロックもあるので、その場合はブロック自身のアイテムを使う */
+    private static ItemStack getBlockStack(BlockState state, ServerLevel level, BlockPos pos, Player player) {
+        var picked = state.getCloneItemStack(pos, level, true, player);
+        var block = state.getBlock();
+        if (picked.isEmpty() || isItemOf(picked, block) || block.asItem() == Items.AIR) return picked;
+        return new ItemStack(block);
+    }
+
+    private static boolean isItemOf(ItemStack stack, Block block) {
+        return stack.is(block.asItem()) || stack.getItem() instanceof BlockItem item && item.getBlock() == block;
     }
 
     /**
@@ -147,6 +189,36 @@ public class FeatherTouchHandler {
                 .ifPresent(drop -> stack.applyComponents(drop.getComponents().filter(own::has)));
     }
 
+    /**
+     * コンポーネントに移された値の中には、設置しても元に戻らないものがある(コンポーネントから中身を受け取れない容器など)。
+     * 実際に復元してみて、戻らなかった値だけを元の形のまま残す
+     */
+    private static void keepUnrestoredData(ItemStack stack, BlockEntity be, BlockState state, ServerLevel level) {
+        var registries = level.registryAccess();
+        var saved = stack.has(DataComponents.BLOCK_ENTITY_DATA)
+                ? stack.get(DataComponents.BLOCK_ENTITY_DATA).copyTagWithoutId()
+                : new CompoundTag();
+        var missing = be.saveCustomOnly(registries);
+        missing.keySet().removeIf(key -> missing.get(key).equals(saved.get(key)));
+        if (missing.isEmpty()) return;
+
+        try (var reporter = new ProblemReporter.ScopedCollector(be.problemPath(), Constants.LOGGER)) {
+            var copy = be.getType().create(be.getBlockPos(), state);
+            if (copy == null) return;
+            copy.loadCustomOnly(TagValueInput.create(reporter, registries, saved));
+            copy.applyComponentsFromItemStack(stack);
+            var restored = copy.saveCustomOnly(registries);
+            missing.keySet().removeIf(key -> missing.get(key).equals(restored.get(key)));
+        } catch (RuntimeException e) {
+            // ワールドに置かれていないと動かないブロックは確かめようがないので、本来の保存方法に任せる
+            Constants.LOGGER.debug("Could not verify the saved data of {}", state, e);
+            return;
+        }
+        if (missing.isEmpty()) return;
+        missing.keySet().forEach(key -> saved.put(key, missing.get(key)));
+        stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(be.getType(), saved));
+    }
+
     /** ブロックと同じmodが登録したコンポーネントかどうか。バニラのものは含めない */
     private static boolean isOwnComponent(DataComponentType<?> type, BlockState state) {
         var id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type);
@@ -158,6 +230,13 @@ public class FeatherTouchHandler {
     public static void setDrop(BlockDropsEvent event) {
         var cached = CACHE.remove(new Key(event.getLevel().dimension(), event.getPos()));
         if (cached == null) return;
+
+        // ブロックが自分で落とした分は空の状態のものなので、中身を保存したアイテムに置き換える
+        if (cached.hasBlockEntity()) {
+            cached.ownDrops().forEach(ItemEntity::discard);
+        } else if (!cached.ownDrops().isEmpty()) {
+            return;
+        }
 
         // 保存するデータがなく、通常のドロップにブロック自身が含まれているならそのまま使う
         // (二重ハーフブロックや複数本のろうそくが1個に減るのを防ぐ)
@@ -187,6 +266,11 @@ public class FeatherTouchHandler {
 
     record Key(ResourceKey<Level> level, BlockPos pos) {}
 
-    /** hasData: ブロックエンティティかブロック状態を保存しているか */
-    record CachedDrop(ItemStack stack, boolean hasData) {}
+    /**
+     * @param hasData ブロックエンティティかブロック状態を保存しているか
+     * @param hasBlockEntity ブロックエンティティを保存しているか
+     * @param ownDrops ブロックが自分で落としたアイテム
+     */
+    record CachedDrop(
+            Block block, ItemStack stack, boolean hasData, boolean hasBlockEntity, List<ItemEntity> ownDrops) {}
 }

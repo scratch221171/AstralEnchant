@@ -17,6 +17,8 @@ import net.scratch221171.astralenchant.common.util.AEUtil;
 public class OverMendingHandler {
     public static int repairPlayerItems(ServerPlayer player, int value) {
         var optional = getRandomItemWith(player, stack -> {
+            // 耐久値の無いアイテムでは使い道が無いので、経験値を無駄にしない
+            if (!stack.isDamageableItem()) return false;
             int level = AEUtil.getEnchantmentLevel(AEEnchantments.OVER_MENDING, stack);
             return level > 0 && AEItemData.getExtraDurability(stack) < maxExtra(level);
         });
