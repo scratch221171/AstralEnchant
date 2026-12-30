@@ -41,7 +41,6 @@ public abstract class ItemStackMixin implements IForgeItemStack {
     @Shadow
     public abstract Item getItem();
 
-    // エンチャントレベルの取得。NBTに書かれた値に、過負荷や設定による増減を反映する
     // 「IForgeItemStack.super」はMixinが正しく変換できないため、本来の処理と同じくアイテムのメソッドを直接呼ぶ
     @Override
     public int getEnchantmentLevel(Enchantment enchantment) {
@@ -64,7 +63,6 @@ public abstract class ItemStackMixin implements IForgeItemStack {
         return getItem().isBookEnchantable((ItemStack) (Object) this, book);
     }
 
-    // エンチャントを書き換える3つの経路
     @WrapMethod(method = "enchant")
     private void astralenchant$onEnchant(Enchantment enchantment, int level, Operation<Void> original) {
         var enchantments = EnchantmentHelper.deserializeEnchantments(getEnchantmentTags());

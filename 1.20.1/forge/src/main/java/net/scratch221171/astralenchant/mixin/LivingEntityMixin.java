@@ -4,7 +4,9 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
@@ -17,20 +19,39 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
-    @Unique private boolean astralenchant$curseControlsPhysics = false;
+    @Unique private boolean astralenchant$intangible = false;
+
+    /** 呪いが無かった場合の{@code noPhysics} */
+    @Unique private boolean astralenchant$ownNoPhysics = false;
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void astralenchant$forceNoPhysics(CallbackInfo ci) {
         var self = (LivingEntity) (Object) this;
-        if (AEUtil.isEquippedWith(AEEnchantments.CURSE_OF_INTANGIBILITY, self)) {
-            self.noPhysics = true;
-            self.setOnGround(false);
-            self.setSwimming(false);
-            astralenchant$curseControlsPhysics = true;
-        } else if (astralenchant$curseControlsPhysics) {
-            self.noPhysics = false;
-            astralenchant$curseControlsPhysics = false;
-        }
+        astralenchant$intangible = AEUtil.isEquippedWith(AEEnchantments.CURSE_OF_INTANGIBILITY, self);
+        if (!astralenchant$intangible) return;
+
+        astralenchant$ownNoPhysics = self.noPhysics;
+        self.noPhysics = true;
+        self.setOnGround(false);
+        self.setSwimming(false);
+    }
+
+    /**
+     * もともとすり抜けるモブや、他modがすり抜けさせているモブを、呪いが外れたときに止めてしまわないよう、毎tick元に戻しておく。
+     * プレイヤーのものは、毎tickの初めに必ず決め直されるので戻さなくてよい(tickの外でも移動の検証などに使われる)。
+     */
+    @Inject(method = "tick", at = @At("RETURN"))
+    private void astralenchant$restoreNoPhysics(CallbackInfo ci) {
+        var self = (LivingEntity) (Object) this;
+        if (!astralenchant$intangible || self instanceof Player) return;
+        // tickの間に他からfalseにされていた場合は、それに従う
+        if (self.noPhysics) self.noPhysics = astralenchant$ownNoPhysics;
+    }
+
+    /** 他のエンティティのtickで押されるときには、{@code noPhysics}が元に戻っている */
+    @Inject(method = "push(Lnet/minecraft/world/entity/Entity;)V", at = @At("HEAD"), cancellable = true)
+    private void astralenchant$preventPush(Entity entity, CallbackInfo ci) {
+        if (astralenchant$intangible) ci.cancel();
     }
 
     /**

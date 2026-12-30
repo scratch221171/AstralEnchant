@@ -29,23 +29,16 @@ public class ExtraDurabilityBarDecorator implements IItemDecorator {
         if (extra > 0) {
             guiGraphics.flush();
 
-            // Calculate positions based on whether the power bar is visible
-            int BarY = stack.isBarVisible()
-                    ? yOffset + 11
-                    : yOffset + 13; // Adjust Y position based on power bar visibility
+            int BarY = stack.isBarVisible() ? yOffset + 11 : yOffset + 13;
             int BarWidth = (int) Math.ceil(extra
                     / (float) Math.max(
                             extra,
                             OverMendingHandler.maxExtra(AEUtil.getEnchantmentLevel(AEEnchantments.OVER_MENDING, stack)))
-                    * 13f); // fluidContainingItem.getFluidBarWidth(stack);
+                    * 13f);
 
             long time = System.currentTimeMillis();
-            int XPBarColor = Mth.color(
-                    0.4f,
-                    (float) (0.8f + 0.1f * Math.sin(time * 2 * Math.PI / 2048f)),
-                    1); // fluidContainingItem.getFluidBarColor(stack);
+            int XPBarColor = Mth.color(0.4f, (float) (0.8f + 0.1f * Math.sin(time * 2 * Math.PI / 2048f)), 1);
 
-            // Render fluid bar
             renderBar(guiGraphics, xOffset + 2, BarY, BarWidth, XPBarColor);
 
             return true;
@@ -54,10 +47,8 @@ public class ExtraDurabilityBarDecorator implements IItemDecorator {
     }
 
     private void renderBar(GuiGraphics guiGraphics, int x, int y, int width, int color) {
-        // Render the background of the bar (black)
         guiGraphics.fill(RenderType.guiOverlay(), x, y, x + 13, y + 2, 0xFF303030);
 
-        // Render the fluid bar with the calculated width and color
         guiGraphics.fill(RenderType.guiOverlay(), x, y, x + width, y + 1, color | 0xFF000000);
     }
 }

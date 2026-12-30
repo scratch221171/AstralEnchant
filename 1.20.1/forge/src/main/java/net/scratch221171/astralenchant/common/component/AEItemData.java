@@ -5,10 +5,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.scratch221171.astralenchant.Constants;
 
-/**
- * このmodがアイテムに持たせるデータ。1.21以降のデータコンポーネントに相当する。
- * NBTの「astralenchant」の中にまとめ、空になったら丸ごと取り除く(同じアイテム同士がスタックできるように)。
- */
+/** 1.21以降のデータコンポーネントの代わり。同じアイテム同士がスタックできるように、空になったら丸ごと取り除く */
 public final class AEItemData {
     public static final String ROOT = Constants.MODID;
     public static final String PROCESSING_PROGRESS = "processing_progress";
@@ -17,7 +14,6 @@ public final class AEItemData {
 
     private AEItemData() {}
 
-    // 芽生えたアルカニウムインゴットの加工の進み具合(0~1)
     public static float getProcessingProgress(ItemStack stack, float defaultValue) {
         var data = stack.getTagElement(ROOT);
         return data != null && data.contains(PROCESSING_PROGRESS, Tag.TAG_ANY_NUMERIC)
@@ -29,7 +25,6 @@ public final class AEItemData {
         stack.getOrCreateTagElement(ROOT).putFloat(PROCESSING_PROGRESS, progress);
     }
 
-    /** 加工の進み具合だけが入ったNBT。レシピの条件に使う */
     public static CompoundTag processingProgressTag(float progress) {
         var data = new CompoundTag();
         data.putFloat(PROCESSING_PROGRESS, progress);
@@ -38,7 +33,6 @@ public final class AEItemData {
         return tag;
     }
 
-    // 過修繕で増えた分の耐久
     public static boolean hasExtraDurability(ItemStack stack) {
         var data = stack.getTagElement(ROOT);
         return data != null && data.contains(EXTRA_DURABILITY, Tag.TAG_ANY_NUMERIC);
@@ -57,7 +51,6 @@ public final class AEItemData {
         }
     }
 
-    // エンチャンターの作業台で無効化されたエンチャント(ID+レベル)
     public static DisabledEnchantments getDisabledEnchantments(ItemStack stack) {
         var data = stack.getTagElement(ROOT);
         if (data == null || !data.contains(DISABLED_ENCHANTMENTS, Tag.TAG_LIST)) return DisabledEnchantments.EMPTY;

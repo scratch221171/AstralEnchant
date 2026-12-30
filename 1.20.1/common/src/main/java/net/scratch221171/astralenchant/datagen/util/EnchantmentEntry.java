@@ -29,7 +29,6 @@ public abstract class EnchantmentEntry extends AEEntryProvider {
         return "<t>" + CommonUtil.getLangKey(key) + "<t>";
     }
 
-    /** バニラのエンチャント用 */
     protected String translatedName(Enchantment enchantment) {
         return "<t>" + enchantment.getDescriptionId() + "<t>";
     }

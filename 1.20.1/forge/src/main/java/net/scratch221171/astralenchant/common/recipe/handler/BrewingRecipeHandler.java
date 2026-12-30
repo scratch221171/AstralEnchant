@@ -24,7 +24,6 @@ public class BrewingRecipeHandler {
                 potion(Potions.STRONG_STRENGTH),
                 new ItemStack(AEItems.GROWN_ARCANE_QUARTZ.get()));
 
-        // アレイの羽: 奇妙なポーションは再生に、水入り瓶はありふれたポーションになる(バニラの醸造素材と同じ)
         BrewingRecipeRegistry.addRecipe(
                 new PotionMixRecipe(Potions.AWKWARD, AEItems.ALLAY_WING.get(), Potions.REGENERATION));
         BrewingRecipeRegistry.addRecipe(new PotionMixRecipe(Potions.WATER, AEItems.ALLAY_WING.get(), Potions.MUNDANE));

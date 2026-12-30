@@ -28,8 +28,7 @@ import net.minecraft.world.phys.Vec3;
  * ドアやベッドのように、同じブロックがいくつか組み合わさって一つのものになっているときの、すべての部品。
  * 部品の区別に使うプロパティはmodごとに違うので、「隣が消えたら自分も消えるか」をブロック自身に答えさせて調べる。
  *
- * @param states 部品の位置と状態。1ブロックだけのものなら、そのブロックだけが入る
- * @param main アイテムから置かれる部品の位置。残りの部品はこれを基準に置かれるので、アイテムのデータもここに戻る
+ * @param main アイテムから置かれる部品の位置。残りの部品はこれを基準に置かれる
  */
 record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
     private static final int MAX_PARTS = 64;
@@ -64,7 +63,7 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
         return new BlockParts(states, findMain(states, roles, level, pos, player));
     }
 
-    /** 同じブロックで状態の違うものが、隣り合ってつながっている範囲。別々に置かれたものも含む */
+    /** 別々に置かれたものも含む */
     static Map<BlockPos, BlockState> findConnected(BlockState state, ServerLevel level, BlockPos pos) {
         var states = new LinkedHashMap<BlockPos, BlockState>();
         states.put(pos, state);
@@ -83,7 +82,6 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
         return states;
     }
 
-    /** 部品だと分かっているものを見比べて、部品の区別に使われているプロパティを探す */
     static List<Property<?>> findRoles(Collection<BlockState> states) {
         var first = states.iterator().next();
         return first.getProperties().stream()
@@ -93,7 +91,7 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
                 .toList();
     }
 
-    /** アイテムから置かれる部品の位置。見分けられなければ、壊された部品の位置を返す */
+    /** 見分けられなければ、壊された部品の位置を返す */
     static BlockPos findMain(
             Map<BlockPos, BlockState> states,
             Collection<Property<?>> roles,
@@ -109,9 +107,8 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
                 .orElse(pos);
     }
 
-    /** アイテムから置いたときの状態を、ブロック自身に答えさせる */
     private static BlockState getPlacedState(Block block, ServerLevel level, BlockPos pos, Player player) {
-        // すべての部品を並べる場所がないと置けないブロックが多いので、何もない上空に置くつもりで調べる
+        // すべての部品を並べる場所がないと置けないブロックが多いので、上空に置くつもりで調べる
         var sky = ChunkPos.containing(pos).getMiddleBlockPosition(level.getMaxY() - SKY_MARGIN);
         var hitResult = new BlockHitResult(Vec3.atCenterOf(sky), Direction.UP, sky, false);
         var placed = block.getStateForPlacement(
@@ -119,7 +116,7 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
         return placed != null && placed.is(block) ? placed : block.defaultBlockState();
     }
 
-    /** 上下2段のブロックには、下のareLinkedでは分からない独自の方法で連動するものもあるので、プロパティで見分ける */
+    /** 上下2段のブロックには、areLinkedでは分からない独自の方法で連動するものもある */
     private static boolean isOtherHalf(BlockState state, BlockState neighbor, Direction direction) {
         var property = BlockStateProperties.DOUBLE_BLOCK_HALF;
         if (!state.hasProperty(property)) return false;
@@ -128,7 +125,7 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
                 && direction == (half == DoubleBlockHalf.LOWER ? Direction.UP : Direction.DOWN);
     }
 
-    /** 片方が消えたらもう片方も消えるかどうか。吊り看板のように一方がぶら下がっているだけのものを除くため、両方向で確かめる */
+    /** 吊り看板のように一方がぶら下がっているだけのものを除くため、両方向で確かめる */
     private static boolean areLinked(
             BlockState state,
             BlockState neighbor,
@@ -141,14 +138,13 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
                 && breaksNextTo(air, state, level, pos, direction);
     }
 
-    /** 隣がneighborになったとき、このブロックが壊れるかどうか */
     private static boolean breaksNextTo(
             BlockState neighbor, BlockState state, ServerLevel level, BlockPos pos, Direction direction) {
         return state.updateShape(level, level, pos, direction, pos.relative(direction), neighbor, level.getRandom())
                 .isAir();
     }
 
-    /** 部品の区別に使われているプロパティ(上下など)を探す。水没状態のように、たまたま違うだけのものは含めない */
+    /** 水没状態のように、たまたま違うだけのプロパティは含めない */
     private static void addRoles(
             Set<Property<?>> roles,
             BlockState state,

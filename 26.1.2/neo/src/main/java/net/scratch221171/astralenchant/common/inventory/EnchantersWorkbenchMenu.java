@@ -44,6 +44,10 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
 
     private static final int FUEL_PER_TOGGLE = 1;
 
+    private static final Comparator<ResourceKey<Enchantment>> LIST_ORDER = Comparator.comparing(
+                    (ResourceKey<Enchantment> key) -> key.identifier().getPath())
+            .thenComparing(ResourceKey::identifier);
+
     private final ContainerLevelAccess access;
     private final boolean serverSide;
     private final DataSlot cost = DataSlot.standalone();
@@ -61,20 +65,17 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         }
     };
 
-    /** 保留中のトグル状態。入力アイテムを置き直す(別アイテムに変わる)とリセットされる。 */
     private final Set<ResourceKey<Enchantment>> pendingToggles = new LinkedHashSet<>();
 
     private ItemStack lastInputSnapshot = ItemStack.EMPTY;
 
-    /** 出力スロットへの書き込みが自分自身のリスナーを再度呼んでしまう再帰を防ぐガード */
+    /** 出力スロットへの書き込みが、自分自身のリスナーを再び呼んでしまうのを防ぐ */
     private boolean updatingResult = false;
 
-    /** クライアント側コンストラクタ(MenuTypeのファクトリから呼ばれる)。 */
     public EnchantersWorkbenchMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, ContainerLevelAccess.NULL);
     }
 
-    /** サーバー側コンストラクタ(ブロックのMenuProviderから呼ばれる)。 */
     public EnchantersWorkbenchMenu(int containerId, Inventory playerInventory, ContainerLevelAccess access) {
         super(AEMenuTypes.ENCHANTERS_WORKBENCH.get(), containerId);
         this.access = access;
@@ -119,7 +120,7 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
     @Override
     public void slotsChanged(@NonNull Container container) {
         super.slotsChanged(container);
-        if (updatingResult) return; // 出力スロットへの書き込みによる再入を無視する
+        if (updatingResult) return;
         if (!this.serverSide) return;
 
         ItemStack input = this.inputSlots.getItem(INPUT_SLOT);
@@ -155,10 +156,6 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         }
     }
 
-    /**
-     * 保留中トグルを適用した予測アイテムを生成する。破壊的操作は行わず、コピー上で計算する。
-     * エンチャ本(ENCHANTED_BOOK)の場合は STORED_ENCHANTMENTS を、それ以外は ENCHANTMENTS を対象にする。
-     */
     public static ItemStack applyToggles(
             ItemStack input, Set<ResourceKey<Enchantment>> toggles, HolderLookup.Provider provider) {
         ItemStack preview = input.copy();
@@ -171,12 +168,7 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(current);
         var lookup = provider.lookupOrThrow(Registries.ENCHANTMENT);
 
-        // 【重要・バグ修正】互換性(競合)チェックはここでは一切行わない。
-        // pendingToggles は handleToggleRequest 内の resolveConflicts() によって、
-        // ここに来る前に既に「AFFINITYが無い限り競合は起きない」状態へ確定調整済みという前提。
-        // ここで改めて mutable の途中経過に対して互換性判定を行うと、同一ループ内での処理順序
-        // (このキーを処理する時点で、まだ他のキーの分がmutableに反映されていない)に結果が
-        // 左右されてしまう(実際に発生していた不具合の原因)。適用は常に機械的に行うだけにする。
+        // 競合はresolveConflicts()で解消済み。ここで途中経過に対して調べると、処理する順番で結果が変わってしまう
         for (ResourceKey<Enchantment> key : toggles) {
             var holderOpt = lookup.get(key);
             if (holderOpt.isEmpty()) continue;
@@ -217,17 +209,16 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         var holderOpt = provider.lookupOrThrow(Registries.ENCHANTMENT).get(key);
         if (holderOpt.isEmpty() || holderOpt.get().is(EnchantmentTags.CURSE)) return;
 
-        // affinityがpending中でも正しく動作させるために、copyしてapply
+        // 親和のトグルが保留中でも正しく動くように、適用した結果から調べる
         boolean present = getEnchantmentList(applyToggles(input, pendingToggles, provider), provider).stream()
-                .anyMatch(e -> e.id().equals(key));
+                .anyMatch(e -> e.id().equals(key) && !e.blockedByConflict());
         if (!present) return;
 
         if (!pendingToggles.remove(key)) {
             pendingToggles.add(key);
         }
 
-        // 【追加】AFFINITYが無い状態での競合を解消する。負けた側は pendingToggles 自体を書き換えて
-        // OFF状態を確定させる(これにより、後の無関係な操作で勝手に復活することがなくなる)。
+        // 負けた側のトグルも確定させておかないと、後の無関係な操作で復活してしまう
         resolveConflicts(input, provider);
 
         updateResult();
@@ -240,26 +231,27 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
 
         boolean affinityOriginallyEnabled = AEUtil.getEnchantmentLevel(AEEnchantments.AFFINITY, original) > 0;
         boolean affinityDesired = affinityOriginallyEnabled ^ pendingToggles.contains(AEEnchantments.AFFINITY);
-        if (affinityDesired) return; // AFFINITY有効なら制約なし、何もしない
+        if (affinityDesired) return;
 
-        // 優先度付き候補リストを構築する
         List<ResourceKey<Enchantment>> candidates = new ArrayList<>();
 
-        for (var entry : original.entrySet()) {
-            entry.getKey().unwrapKey().ifPresent(key -> {
+        for (var holder : original.keySet()) {
+            holder.unwrapKey().ifPresent(key -> {
                 if (key.equals(AEEnchantments.AFFINITY)) return;
-                if (entry.getKey().is(EnchantmentTags.CURSE)) return;
+                if (holder.is(EnchantmentTags.CURSE)) return;
                 if (!pendingToggles.contains(key)) {
-                    candidates.add(key); // 元々有効・未操作 = 現在も有効
+                    candidates.add(key);
                 }
             });
         }
+        // アイテム内での並びは起動するたびに変わり得るので、残る側が毎回同じになるようにする
+        candidates.sort(LIST_ORDER);
         for (ResourceKey<Enchantment> key : pendingToggles) {
             if (key.equals(AEEnchantments.AFFINITY)) continue;
-            if (AEUtil.getEnchantmentLevel(key, original) > 0) continue; // 元々有効なものは上のループで処理済み
+            if (AEUtil.getEnchantmentLevel(key, original) > 0) continue;
             var holderOpt = lookup.get(key);
             if (holderOpt.isEmpty() || holderOpt.get().is(EnchantmentTags.CURSE)) continue;
-            candidates.add(key); // 元々無効 → クリックでON化されたもの
+            candidates.add(key);
         }
 
         Set<Holder<Enchantment>> keptHolders = new HashSet<>();
@@ -277,9 +269,9 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
 
         for (ResourceKey<Enchantment> key : forcedOff) {
             if (AEUtil.getEnchantmentLevel(key, original) > 0) {
-                pendingToggles.add(key); // 元ONだったものを強制的にOFF側へ倒す
+                pendingToggles.add(key);
             } else {
-                pendingToggles.remove(key); // 元OFF(ユーザーがONにした)を強制的にOFF側へ戻す
+                pendingToggles.remove(key);
             }
         }
     }
@@ -305,7 +297,6 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         this.lastInputSnapshot = ItemStack.EMPTY;
     }
 
-    /** GUI描画用に、現在のエンチャント一覧(有効/無効/呪い判定込み)を取得する。クライアント側からも呼ばれる。 */
     public static List<DisplayEntry> getEnchantmentList(ItemStack stack, HolderLookup.Provider provider) {
         List<DisplayEntry> result = new ArrayList<>();
         if (stack.isEmpty()) return result;
@@ -333,7 +324,7 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
                 result.add(new DisplayEntry(e.id(), e.level(), false, curse, blocked));
             });
         }
-        result.sort(Comparator.comparing(e -> e.id.identifier().getPath()));
+        result.sort(Comparator.comparing(DisplayEntry::id, LIST_ORDER));
         return result;
     }
 
@@ -395,7 +386,6 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         this.access.execute((level, pos) -> this.clearContainer(player, this.inputSlots));
     }
 
-    /** 出力スロットから取り出し可能か(=燃料が足りているか)を判定する */
     private boolean canTakeOutput(Player player) {
         if (this.cost.get() <= 0) return false;
         if (player.hasInfiniteMaterials()) return true;
@@ -403,7 +393,6 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         return this.inputSlots.getItem(FUEL_SLOT).getCount() >= this.cost.get();
     }
 
-    /** AFFINITYが無い状態で、holderを現在の有効エンチャント群に追加しても競合しないかを判定する。 */
     private static boolean isCompatibleWithCurrent(Holder<Enchantment> holder, ItemEnchantments current) {
         for (var entry : current.entrySet()) {
             Holder<Enchantment> existing = entry.getKey();

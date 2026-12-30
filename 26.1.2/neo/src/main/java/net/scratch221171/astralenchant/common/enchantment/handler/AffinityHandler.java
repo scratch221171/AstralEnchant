@@ -19,7 +19,6 @@ public class AffinityHandler {
                         > 0
                 || (AEUtil.getEnchantmentLevel(AEEnchantments.AFFINITY, event.getLeft()) > 0
                         && event.getRight().has(DataComponents.STORED_ENCHANTMENTS))) {
-            // バニラの計算結果に戻す
             var vanilla = event.getVanillaResult();
             event.setOutput(vanilla.output());
             event.setXpCost(vanilla.xpCost());

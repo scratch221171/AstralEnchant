@@ -11,7 +11,7 @@ public class CuriosEssenceOfEnchantmentHandler {
         if (!ServerConfig.EnchantmentSettings.EssenceOfEnchantment.CURIOS_COMPAT.getAsBoolean()) return;
         ItemStack stack = event.getItemStack();
         int totalLevel = EssenceOfEnchantmentHandler.getTotalEnchantmentLevel(stack);
-        String slotId = event.getSlotContext().identifier(); // ※要確認、下記注記参照
+        String slotId = event.getSlotContext().identifier();
 
         for (var entry : event.getOriginalModifiers().entries()) {
             EssenceOfEnchantmentHandler.addModifier(

@@ -21,10 +21,8 @@ import net.scratch221171.astralenchant.common.registry.AEItems;
 import org.jspecify.annotations.NonNull;
 
 /**
- * 他modの機械で使うレシピ。
- * <p>
  * 26.1.2では連携先がまだベータ版なので、コンパイル時に依存せずJSONを直接書き出す。
- * MekanismとCreateは26.1.2版が出ていないため、まだ用意していない。
+ * MekanismとCreateは26.1.2版が出ていない
  */
 public class AECompatRecipeProvider implements DataProvider {
 
@@ -100,7 +98,6 @@ public class AECompatRecipeProvider implements DataProvider {
         return recipe;
     }
 
-    /** 指定したmodがあるときだけ読み込まれるレシピ */
     private static JsonObject recipe(String modId, String type) {
         var condition = new JsonObject();
         condition.addProperty("type", "neoforge:mod_loaded");

@@ -29,8 +29,7 @@ public class AEUtil {
 
     private static Optional<RegistryAccess> getRegistryAccess() {
         var server = ServerLifecycleHooks.getCurrentServer();
-        // シングルプレイのサーバースレッドではクライアントのlevelがまだnullのことがある(ワールド参加直後など)ので、
-        // サーバー側の処理では必ずサーバーのレジストリを使う
+        // シングルプレイのサーバースレッドでは、クライアントのlevelがまだnullのことがある(ワールド参加直後など)
         if (FMLEnvironment.getDist().isDedicatedServer() || (server != null && server.isSameThread())) {
             return Optional.ofNullable(server).map(MinecraftServer::registryAccess);
         }
@@ -62,10 +61,7 @@ public class AEUtil {
                 .orElse(0);
     }
 
-    /**
-     * {@link EnchantmentHelper#getEnchantmentLevel(Holder, LivingEntity)} が1以上かどうかを調べる。
-     * 毎tickや攻撃のたびに呼ぶ処理のため、何も装備していないエンティティでは何も生成せずに終わるようにしている。
-     */
+    /** 毎tickや攻撃のたびに呼ばれるので、何も装備していないエンティティでは何も生成しない */
     public static boolean isEquippedWith(ResourceKey<Enchantment> key, LivingEntity entity) {
         Holder<Enchantment> holder = null;
         for (EquipmentSlot slot : EQUIPMENT_SLOTS) {
@@ -80,7 +76,6 @@ public class AEUtil {
         return false;
     }
 
-    // ServerLifecycleHooks.getCurrentServerからレジストリを取得し，エンチャントレベルを取得する
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, ItemStack stack) {
         return getRegistryAccess()
                 .map(access -> getEnchantmentLevel(key, stack, access))
@@ -96,8 +91,7 @@ public class AEUtil {
         return getEnchantmentLevel(key, stack, provider.lookupOrThrow(Registries.ENCHANTMENT));
     }
 
-    // GetEnchantmentLevelEventによる増減も含めたエンチャントレベルを取得する
-    // 全エンチャントの一覧を作らず、調べたいものだけを問い合わせる
+    // GetEnchantmentLevelEventによる増減も含める。全エンチャントの一覧は作らず、調べたいものだけを問い合わせる
     public static int getEnchantmentLevel(
             ResourceKey<Enchantment> key, ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
         if (stack.isEmpty()) return 0;

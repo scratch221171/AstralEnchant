@@ -1,7 +1,11 @@
 package net.scratch221171.astralenchant.common.enchantment.handler;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.camel.Camel;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
@@ -9,22 +13,19 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.config.ServerConfig;
 import org.jspecify.annotations.Nullable;
 
-/**
- * {@link AEEnchantments#DISTORTION} による、外れた攻撃の差し替え先を探す。
- * バニラの攻撃はクライアントで、Epic Fightの攻撃はサーバーで当たり判定が行われるため、両方から呼ばれる。
- */
+/** バニラの攻撃はクライアントで、Epic Fightの攻撃はサーバーで当たり判定が行われるため、両方から呼ばれる */
 public class DistortionHandler {
+    /** 下付きのハーフブロックは薄いブロックに含めない */
+    private static final double THIN_BLOCK_HEIGHT = 0.5;
 
-    /**
-     * 「エンティティに当たっていない」攻撃の差し替え先を返す。差し替えない場合はnull。
-     *
-     * @param hitResult プレイヤーの視線の先にあるもの
-     */
+    private static final double FEET_CLEARANCE = 0.25;
+
     public static @Nullable Entity findRedirectTarget(Player player, @Nullable HitResult hitResult) {
         if (hitResult == null || !isRedirectable(player, hitResult)) return null;
 
@@ -36,28 +37,24 @@ public class DistortionHandler {
         return findTarget(player, enchLevel * radAnglePerLevel);
     }
 
-    /** 独自の当たり判定で攻撃するmod用。判定が誰にも当たらなかったことは、呼び出し側で確認しておく */
+    /** 独自の当たり判定で攻撃するmod用。誰にも当たらなかったことは、呼び出し側で確認しておく */
     public static @Nullable Entity findRedirectTarget(Player player) {
-        // 毎tick呼ばれることがあるので、エンチャントが無ければ視線を調べる前に終える
+        // 毎tick呼ばれることがあるので、視線を調べる前に終える
         if (AEUtil.getEnchantmentLevel(AEEnchantments.DISTORTION, player) <= 0) return null;
         return findRedirectTarget(player, player.pick(player.entityInteractionRange(), 1.0F, false));
     }
 
-    /**
-     * リダイレクト対象にしてよいhitResultか判定する。
-     * - MISS: 対象なし → リダイレクト可
-     * - BLOCK: 当たり判定(衝突形状)を持たない装飾ブロック(草など)のみリダイレクト可。
-     *          採掘対象になりうる実体のあるブロックはリダイレクトしない(誤爆防止)。
-     * - ENTITY: すでに当たっているので対象外
-     */
+    /** 普通のブロックは採掘しようとしているかもしれないので、採掘用の道具を持っていないときだけ対象にする */
     private static boolean isRedirectable(Player player, HitResult result) {
         return switch (result.getType()) {
             case MISS -> true;
             case BLOCK -> {
                 BlockHitResult blockHit = (BlockHitResult) result;
                 BlockState state = player.level().getBlockState(blockHit.getBlockPos());
-                yield state.getCollisionShape(player.level(), blockHit.getBlockPos())
-                        .isEmpty();
+                VoxelShape shape = state.getCollisionShape(player.level(), blockHit.getBlockPos());
+                yield shape.isEmpty()
+                        || shape.max(Direction.Axis.Y) < THIN_BLOCK_HEIGHT
+                        || !AlmightyHandler.isMiningTool(player.getMainHandItem());
             }
             default -> false;
         };
@@ -83,29 +80,51 @@ public class DistortionHandler {
                                 && le.isAlive()
                                 && le.isPickable()
                                 && le.isAttackable()
-                                && le.getRootVehicle() != player.getRootVehicle() // 自分が乗っているエンティティは除外
-                                && player.canAttack(le))) {
+                                && le.getRootVehicle() != player.getRootVehicle()
+                                && player.canAttack(le)
+                                && !isFriendly(player, le))) {
 
             Vec3 closestPoint = closestPointOnBoxToRay(eye, look, e.getBoundingBox());
 
-            // 実距離チェック(AABB探索の対角線誤差対策)
             if (eye.distanceToSqr(closestPoint) > range * range) continue;
 
             Vec3 dir = closestPoint.subtract(eye).normalize();
             double cos = dir.dot(look);
             if (cos < bestCos) continue;
 
-            // 壁越しに殴れないよう遮蔽物チェック(重いので、角度で候補に残ったものだけ調べる)
-            BlockHitResult occlusion = player.level()
-                    .clip(new ClipContext(
-                            eye, closestPoint, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-            if (occlusion.getType() == HitResult.Type.BLOCK) continue;
+            // 重いので、角度で候補に残ったものだけ調べる
+            if (!canReach(player, eye, closestPoint) && !canReach(player, eye, aboveFeet(closestPoint, e))) continue;
 
             bestCos = cos;
             best = e;
         }
 
         return best;
+    }
+
+    private static boolean isFriendly(Player player, LivingEntity entity) {
+        // 味方のペットも含まれる
+        if (player.isAlliedTo(entity) || entity.isAlliedTo(player)) return true;
+        // 馬の持ち主はクライアントに届かない。ラクダは野生でも懐いている扱いになる
+        if (entity instanceof AbstractHorse horse) {
+            return horse instanceof Camel ? horse.isSaddled() : horse.isTamed();
+        }
+        return entity instanceof OwnableEntity pet
+                && pet.getOwnerReference() != null
+                && player.getUUID().equals(pet.getOwnerReference().getUUID());
+    }
+
+    private static boolean canReach(Player player, Vec3 eye, Vec3 point) {
+        return player.level()
+                        .clip(new ClipContext(eye, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                        .getType()
+                != HitResult.Type.BLOCK;
+    }
+
+    /** 足元の床や段差に遮られてしまうことがあるので、少し上も調べる */
+    private static Vec3 aboveFeet(Vec3 point, Entity entity) {
+        double minY = entity.getY() + Math.min(FEET_CLEARANCE, entity.getBbHeight() / 2);
+        return point.y >= minY ? point : new Vec3(point.x, minY, point.z);
     }
 
     private static Vec3 closestPointOnBoxToRay(Vec3 rayOrigin, Vec3 rayDir, AABB box) {

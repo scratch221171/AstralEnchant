@@ -3,6 +3,10 @@
     {
       "type": "astralenchant:config_condition",
       "config_id": "curse_of_enchantment"
+    },
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "curse_of_ignorance"
     }
   ],
   "parent": "minecraft:recipes/root",

@@ -21,6 +21,6 @@ public class BlockBehaviourMixin {
                                     "Lnet/minecraft/world/level/block/state/BlockState;getDestroySpeed(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F"))
     private float astralenchant$modifyDestroySpeed(
             float hardness, BlockState state, Player player, BlockGetter getter, BlockPos pos) {
-        return AlmightyHandler.modifyDestroySpeed(hardness, state, player);
+        return AlmightyHandler.modifyDestroySpeed(hardness, state, player.getMainHandItem());
     }
 }

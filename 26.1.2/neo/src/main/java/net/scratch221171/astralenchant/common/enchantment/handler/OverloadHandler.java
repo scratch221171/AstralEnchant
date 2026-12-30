@@ -21,8 +21,7 @@ public class OverloadHandler {
 
         event.getHolder(AEEnchantments.OVERLOAD).ifPresent(overload -> {
             int bonus;
-            // ApotheosisのEndersurgeGem等に対応するため、overload自身の取得においてもGetEnchantmentLevelEventを発火
-            // StackOverFlow防止用のIS_CALCULATING
+            // ApotheosisのEndersurgeGemなどに対応するため、過負荷自身のレベルを調べるときもGetEnchantmentLevelEventを発火させる
             IS_CALCULATING.set(true);
             try {
                 bonus = event.getStack().getEnchantmentLevel(overload);
@@ -30,7 +29,6 @@ public class OverloadHandler {
                 IS_CALCULATING.set(false);
             }
 
-            // Overloadが付いていなければ何も増えない(ほとんどのアイテムはここで終わる)
             if (bonus <= 0) return;
 
             var enchantments = event.getEnchantments();

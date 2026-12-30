@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ender_hand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "astralenchant:ender_hand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "astralenchant:end_portal_frame"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ender_hand"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "astralenchant:end_portal_frame"
+    ]
+  }
+}

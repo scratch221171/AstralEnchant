@@ -24,6 +24,7 @@ public final class ID {
             ROTTEN_BONE = "rotten_bone",
             ALLAY_WING = "allay_wing",
             VEX_WING = "vex_wing",
+            ENDER_HAND = "ender_hand",
             ENCHANTMENT_SEEDS = "enchantment_seeds",
 
             // Blocks
@@ -49,6 +50,8 @@ public final class ID {
             ALMIGHTY = "almighty",
             CURSE_OF_INTANGIBILITY = "curse_of_intangibility",
             OVER_MENDING = "over_mending",
+            MIMICRY = "mimicry",
+            RENOWN = "renown",
 
             // Attribute
             COOLDOWN_DURATION = "cooldown_duration",
@@ -63,5 +66,6 @@ public final class ID {
             ENTITIES_ECHO_SHARD = "entities/echo_shard",
             ENTITIES_ROTTEN_BONE = "entities/rotten_bone",
             ENTITIES_ALLAY_WING = "entities/allay_wing",
-            ENTITIES_VEX_WING = "entities/vex_wing";
+            ENTITIES_VEX_WING = "entities/vex_wing",
+            ENTITIES_ENDER_HAND = "entities/ender_hand";
 }

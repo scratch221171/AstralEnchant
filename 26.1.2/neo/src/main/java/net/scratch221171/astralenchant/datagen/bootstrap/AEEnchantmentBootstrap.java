@@ -39,8 +39,9 @@ public class AEEnchantmentBootstrap {
         consumer.accept(AEEnchantments.OVER_MENDING, new ConfigCondition(ConfigID.OVER_MENDING));
         consumer.accept(AEEnchantments.ALMIGHTY, new ConfigCondition(ConfigID.ALMIGHTY));
         consumer.accept(AEEnchantments.CURSE_OF_INTANGIBILITY, new ConfigCondition(ConfigID.CURSE_OF_INTANGIBILITY));
+        consumer.accept(AEEnchantments.MIMICRY, new ConfigCondition(ConfigID.MIMICRY));
+        consumer.accept(AEEnchantments.RENOWN, new ConfigCondition(ConfigID.RENOWN));
 
-        // Compat
         consumer.accept(
                 AEEnchantments.EXPANSE,
                 new AndCondition(List.of(new ModLoadedCondition("curios"), new ConfigCondition(ConfigID.EXPANSE))));

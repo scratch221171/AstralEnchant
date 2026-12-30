@@ -11,7 +11,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.registry.AEAttributes;
 
-/** このmodの属性を、エンティティに持たせて実際に効かせる。 */
 public final class AttributeEvents {
     private AttributeEvents() {}
 

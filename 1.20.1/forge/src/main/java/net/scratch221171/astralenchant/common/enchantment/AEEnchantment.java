@@ -12,7 +12,6 @@ import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import org.jetbrains.annotations.NotNull;
 
-/** このmodのエンチャントの実体。違いはすべて{@link AEEnchantments.Definition}に書かれている。 */
 public class AEEnchantment extends Enchantment {
     private static final EnchantmentCategory ANY_ITEM = EnchantmentCategory.create("ASTRALENCHANT_ANY", item -> true);
 
@@ -21,7 +20,7 @@ public class AEEnchantment extends Enchantment {
     private final EquipmentSlot[] slots;
 
     public AEEnchantment(ResourceKey<Enchantment> key, AEEnchantments.Definition definition) {
-        // 金床のコストはAnvilMenuMixinでDefinition#anvilCostに合わせる。VERY_RAREが前提なので変えないこと
+        // AnvilMenuMixinのコスト計算がVERY_RAREを前提にしているので、変えないこと
         super(
                 Rarity.VERY_RARE,
                 category(definition.target()),
@@ -38,6 +37,7 @@ public class AEEnchantment extends Enchantment {
             case MINING_TOOL -> EnchantmentCategory.DIGGER;
             case DURABILITY -> EnchantmentCategory.BREAKABLE;
             case ARMOR -> EnchantmentCategory.ARMOR;
+            case HEAD_ARMOR -> EnchantmentCategory.ARMOR_HEAD;
             case CHEST_ARMOR -> EnchantmentCategory.ARMOR_CHEST;
             case LEG_ARMOR -> EnchantmentCategory.ARMOR_LEGS;
             case FOOT_ARMOR -> EnchantmentCategory.ARMOR_FEET;
@@ -52,7 +52,7 @@ public class AEEnchantment extends Enchantment {
         return definition;
     }
 
-    /** 効果が発揮されるスロット。毎tick使うので配列をそのまま返す(書き換えないこと) */
+    /** 毎tick使うので配列をそのまま返す(書き換えないこと) */
     public EquipmentSlot[] activeSlots() {
         return slots;
     }
@@ -77,7 +77,6 @@ public class AEEnchantment extends Enchantment {
         return definition.curse();
     }
 
-    // エンチャントテーブルや村人からは手に入らない
     @Override
     public boolean isTreasureOnly() {
         return true;
@@ -96,7 +95,7 @@ public class AEEnchantment extends Enchantment {
     @Override
     public boolean canEnchant(@NotNull ItemStack stack) {
         if (!EnchantmentToggles.isEnabled(key)) return false;
-        // エンチャントを一切受け付けないアイテムにも、親和だけは付けられるようにする
+        // エンチャントを一切受け付けないアイテムにも付けられるようにする
         if (key == AEEnchantments.AFFINITY) return true;
         // 1.20.1のWEAPONは剣だけなので、1.21と同じく斧にも付けられるようにする
         if (definition.target() == AEEnchantments.Target.WEAPON && stack.getItem() instanceof AxeItem) return true;

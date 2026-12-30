@@ -17,9 +17,7 @@ public class OverloadHandler {
     private static final ConfigIdList<ResourceLocation> BLACKLIST =
             new ConfigIdList<>("blacklist for Overload", ServerConfig.EnchantmentSettings.Overload.BLACKLIST, id -> id);
 
-    /** 過負荷による増加と、設定による無効化を反映したレベルを返す */
     public static int modifyLevel(ItemStack stack, Enchantment enchantment, int level) {
-        // 付いていないエンチャントは増えない(ほとんどのアイテムはここで終わる)
         if (level <= 0) return level;
         if (!EnchantmentToggles.isEnabled(enchantment)) return 0;
         var overload = AEEnchantmentRegistry.get(AEEnchantments.OVERLOAD);
@@ -30,7 +28,7 @@ public class OverloadHandler {
         return bonus <= 0 || isBlacklisted(enchantment) ? level : level + bonus;
     }
 
-    // レベルの取得は全エンチャントのIDを解析するので重い。付いているかどうかだけを文字列の比較で先に調べる
+    // レベルの取得は全エンチャントのIDを解析するので重い
     private static boolean hasOverloadTag(ItemStack stack) {
         var enchantments = stack.getEnchantmentTags();
         for (int i = 0; i < enchantments.size(); i++) {
@@ -39,7 +37,6 @@ public class OverloadHandler {
         return false;
     }
 
-    /** {@link #modifyLevel}を、アイテムに付いているすべてのエンチャントに対して行う */
     public static Map<Enchantment, Integer> modifyLevels(ItemStack stack, Map<Enchantment, Integer> levels) {
         if (levels.isEmpty()) return levels;
         Map<Enchantment, Integer> result = new LinkedHashMap<>();

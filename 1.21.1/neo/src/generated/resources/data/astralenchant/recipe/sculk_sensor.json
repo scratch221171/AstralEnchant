@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": {
+      "item": "astralenchant:allay_wing"
+    },
+    "2": {
+      "item": "minecraft:sculk"
+    },
+    "3": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "131",
+    "222"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:sculk_sensor"
+  }
+}

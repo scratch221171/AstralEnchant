@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import squeek.appleskin.client.HUDOverlayHandler;
 
-@Pseudo // AppleSkinは任意なので、無くても警告を出さない
+@Pseudo
 @Mixin(value = HUDOverlayHandler.class, remap = false)
 public interface HUDOverlayHandlerAccessor {
     @Accessor("flashAlpha")

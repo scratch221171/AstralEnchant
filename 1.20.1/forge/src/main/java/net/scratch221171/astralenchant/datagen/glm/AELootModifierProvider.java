@@ -14,6 +14,8 @@ import net.scratch221171.astralenchant.common.init.AELootTables;
 import net.scratch221171.astralenchant.common.loot.MysticRemnantsLootModifier;
 
 public class AELootModifierProvider extends GlobalLootModifierProvider {
+    private static final float CHANCE_PER_LEVEL = 0.05F;
+
     public AELootModifierProvider(PackOutput output) {
         super(output, Constants.MODID);
     }
@@ -23,17 +25,29 @@ public class AELootModifierProvider extends GlobalLootModifierProvider {
         addMysticRemnantsDrop(ID.ENTITIES_NETHER_WART, EntityType.WITCH, AELootTables.NETHER_WART);
         addMysticRemnantsDrop(ID.ENTITIES_WITHER_SKELETON_SKULL, EntityType.WITHER, AELootTables.WITHER_SKELETON_SKULL);
         addMysticRemnantsDrop(ID.ENTITIES_ECHO_SHARD, EntityType.WARDEN, AELootTables.ECHO_SHARD);
-        // 1.21ではボグドが落とす。1.20.1にはいないので、同じくスケルトンの亜種であるストレイで代用する
-        addMysticRemnantsDrop(ID.ENTITIES_ROTTEN_BONE, EntityType.STRAY, AELootTables.ROTTEN_BONE);
-        addMysticRemnantsDrop(ID.ENTITIES_ALLAY_WING, EntityType.ALLAY, AELootTables.ALLAY_WING);
-        addMysticRemnantsDrop(ID.ENTITIES_VEX_WING, EntityType.VEX, AELootTables.VEX_WING);
+        // 1.21ではボグドが落とすが、1.20.1にはいない
+        addMaterialDrop(ID.ENTITIES_ROTTEN_BONE, EntityType.STRAY, AELootTables.ROTTEN_BONE);
+        addMaterialDrop(ID.ENTITIES_ALLAY_WING, EntityType.ALLAY, AELootTables.ALLAY_WING);
+        addMaterialDrop(ID.ENTITIES_VEX_WING, EntityType.VEX, AELootTables.VEX_WING);
+        addMaterialDrop(ID.ENTITIES_ENDER_HAND, EntityType.ENDERMAN, AELootTables.ENDER_HAND);
+    }
+
+    private void addMaterialDrop(String name, EntityType<?> type, ResourceLocation table) {
+        addDrop(name, type, table, CHANCE_PER_LEVEL);
     }
 
     private void addMysticRemnantsDrop(String name, EntityType<?> type, ResourceLocation table) {
+        addDrop(name, type, table, 0F);
+    }
+
+    private void addDrop(String name, EntityType<?> type, ResourceLocation table, float chanceWhenDisabled) {
         var isTarget = LootItemEntityPropertyCondition.hasProperties(
                         LootContext.EntityTarget.THIS,
                         EntityPredicate.Builder.entity().of(type))
                 .build();
-        add(name, new MysticRemnantsLootModifier(new LootItemCondition[] {isTarget}, table, 0.05F));
+        add(
+                name,
+                new MysticRemnantsLootModifier(
+                        new LootItemCondition[] {isTarget}, table, CHANCE_PER_LEVEL, chanceWhenDisabled));
     }
 }

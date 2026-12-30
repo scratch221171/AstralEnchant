@@ -10,7 +10,7 @@ import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.ID;
 
 public class AEAttributes {
-    /** 1.21以降のバニラにある属性。1.20.1には無いので、このmodで用意する。 */
+    /** 1.21以降のバニラにある属性 */
     public static final String BLOCK_BREAK_SPEED_ID = "block_break_speed", SAFE_FALL_DISTANCE_ID = "safe_fall_distance";
 
     public static final DeferredRegister<Attribute> ATTRIBUTES =

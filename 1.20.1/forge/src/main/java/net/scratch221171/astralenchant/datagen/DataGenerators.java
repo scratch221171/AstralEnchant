@@ -37,7 +37,6 @@ public final class DataGenerators {
         boolean server = event.includeServer();
         boolean client = event.includeClient();
 
-        // Server
         generator.addProvider(
                 server,
                 new LootTableProvider(
@@ -57,12 +56,10 @@ public final class DataGenerators {
         generator.addProvider(server, new AEItemTagsProvider(output, lookup, blockTags.contentsGetter(), fileHelper));
         generator.addProvider(server, new AEEntityTypeTagsProvider(output, lookup, fileHelper));
 
-        // Modonomicon
         var enUs = new AEEnglishLangProvider(output);
         var jaJp = new AEJapaneseLangProvider(output);
         generator.addProvider(server, new EnchantersGuideBook(output, enUs, jaJp));
 
-        // Client
         generator.addProvider(client, new AEBlockStateProvider(output, fileHelper));
         generator.addProvider(client, new AEItemModelProvider(output, fileHelper));
         // ガイドの文章が追加された後に書き出す必要があるので、必ず最後にする

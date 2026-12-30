@@ -15,7 +15,7 @@ public class CurseOfEnchantmentHandler {
     }
 
     public static void clearXp(GrindstoneEvent.OnTakeItem event) {
-        // 下段だけに置いた場合もエンチャントは残るので、両方のスロットを見ないと経験値を無限に取り出せてしまう
+        // 下段だけに置いた場合もエンチャントは残るので、両方を見ないと経験値を無限に取り出せてしまう
         if (AEUtil.getEnchantmentLevel(AEEnchantments.CURSE_OF_ENCHANTMENT, event.getTopItem()) > 0
                 || AEUtil.getEnchantmentLevel(AEEnchantments.CURSE_OF_ENCHANTMENT, event.getBottomItem()) > 0) {
             event.setXp(0);

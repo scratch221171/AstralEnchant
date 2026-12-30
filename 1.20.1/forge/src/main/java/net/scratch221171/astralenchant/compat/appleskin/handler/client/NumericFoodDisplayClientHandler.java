@@ -20,7 +20,7 @@ public final class NumericFoodDisplayClientHandler {
 
     private static final HUDOverlayHandler APPLE_SKIN = new HUDOverlayHandler();
 
-    /** AppleSkinは元の満腹度が描かれた後(Post)に表示を追加する。元の満腹度を隠すとPostが発生しないので、代わりに呼び出す */
+    /** AppleSkinはPostに表示を追加するが、元の満腹度を隠すとPostが発生しない */
     public static void renderAppleSkinOverlay(RenderGuiOverlayEvent.Pre event) {
         APPLE_SKIN.onRenderGuiOverlayPost(new RenderGuiOverlayEvent.Post(
                 event.getWindow(), event.getGuiGraphics(), event.getPartialTick(), event.getOverlay()));

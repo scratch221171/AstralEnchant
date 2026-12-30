@@ -10,7 +10,6 @@ import net.scratch221171.astralenchant.mdk.config.ConfigEntryBuilder;
 public class CommonConfig {
     private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
 
-    /** ConfigCondition が configId -> 実体 を引くための一覧 */
     private static final Map<String, ConfigEntry.BooleanEntry> CONDITION_ENTRIES = new LinkedHashMap<>();
 
     public static Map<String, ConfigEntry.BooleanEntry> getConditionEntries() {
@@ -40,7 +39,9 @@ public class CommonConfig {
                 DISTORTION = defineToggle(ConfigID.DISTORTION),
                 OVER_MENDING = defineToggle(ConfigID.OVER_MENDING),
                 ALMIGHTY = defineToggle(ConfigID.ALMIGHTY),
-                CURSE_OF_INTANGIBILITY = defineToggle(ConfigID.CURSE_OF_INTANGIBILITY);
+                CURSE_OF_INTANGIBILITY = defineToggle(ConfigID.CURSE_OF_INTANGIBILITY),
+                MIMICRY = defineToggle(ConfigID.MIMICRY),
+                RENOWN = defineToggle(ConfigID.RENOWN);
 
         private static ConfigEntry.BooleanEntry defineToggle(String configId) {
             ConfigEntry.BooleanEntry entry = BUILDER.worldRestart().define(configId, true);

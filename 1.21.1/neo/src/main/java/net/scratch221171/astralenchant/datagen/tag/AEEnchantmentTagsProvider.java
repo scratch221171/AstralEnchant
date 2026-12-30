@@ -17,8 +17,7 @@ public class AEEnchantmentTagsProvider extends EnchantmentTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider provider) {
-        // エンチャントは設定や前提modによって読み込まれないことがある。
-        // 必須エントリが1つでも欠けるとバニラの分も含めてタグ全体が消えるため、必ずaddOptionalを使う
+        // 設定や前提modによって読み込まれないものが1つでもあると、バニラの分も含めてタグ全体が消えるため、必ずaddOptionalを使う
         tag(EnchantmentTags.CURSE)
                 .addOptional(AEEnchantments.CURSE_OF_IGNORANCE.location())
                 .addOptional(AEEnchantments.CURSE_OF_ENCHANTMENT.location())

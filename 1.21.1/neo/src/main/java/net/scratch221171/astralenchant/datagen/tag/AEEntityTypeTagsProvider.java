@@ -11,7 +11,6 @@ import net.scratch221171.astralenchant.common.init.AETags;
 import org.jspecify.annotations.NonNull;
 
 public class AEEntityTypeTagsProvider extends EntityTypeTagsProvider {
-    // 銃の弾など、手に持った武器から撃ち出されるもの。無いmodの分は無視される
     private static final List<String> WEAPON_PROJECTILES = List.of(
             "immersiveengineering:railgun_shot",
             "immersiveengineering:revolver_shot",

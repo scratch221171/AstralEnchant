@@ -18,8 +18,8 @@ public class EnchantmentCategory extends AECategoryProvider {
 
     @Override
     protected String[] generateEntryMap() {
-        // この版のModonomiconには索引表示が無いため、格子状に並べる
-        return new String[] {"a_b_c_d_e_f", "", "g_h_i_j_k_l", "", "m_n_o_p_q_r"};
+        // この版のModonomiconには索引表示が無い
+        return new String[] {"a_b_c_d_e_f", "", "g_h_i_j_k_l", "", "m_n_o_p_q_r", "", "s_t"};
     }
 
     @Override
@@ -42,6 +42,8 @@ public class EnchantmentCategory extends AECategoryProvider {
         add(new OverMendingEntry(this).generate('p'));
         add(new AlmightyEntry(this).generate('q'));
         add(new CurseOfIntangibilityEntry(this).generate('r'));
+        add(new MimicryEntry(this).generate('s'));
+        add(new RenownEntry(this).generate('t'));
     }
 
     @Override

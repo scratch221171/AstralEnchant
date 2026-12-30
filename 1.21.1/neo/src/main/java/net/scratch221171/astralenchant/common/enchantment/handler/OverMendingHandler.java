@@ -19,7 +19,6 @@ public class OverMendingHandler {
 
     public static int repairPlayerItems(ServerPlayer player, int value) {
         var optional = getRandomItemWith(player, stack -> {
-            // 耐久値の無いアイテムでは使い道が無いので、経験値を無駄にしない
             if (!stack.isDamageableItem()) return false;
             int level = AEUtil.getEnchantmentLevel(AEEnchantments.OVER_MENDING, stack);
             return level > 0 && stack.getOrDefault(AEDataComponents.EXTRA_DURABILITY, 0) < maxExtra(level);
@@ -33,7 +32,7 @@ public class OverMendingHandler {
             int j = Math.min(i, maxExtra(level) - currentExtra);
             stack.set(AEDataComponents.EXTRA_DURABILITY, currentExtra + j);
             if (j > 0) {
-                int k = value - j * value / i;
+                int k = value - (int) ((long) j * value / i); // まとまった大量の経験値では、intだと桁があふれる
                 if (k > 0) {
                     return repairPlayerItems(player, k);
                 }

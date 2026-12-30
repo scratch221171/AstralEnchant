@@ -3,6 +3,14 @@
     {
       "type": "astralenchant:config_condition",
       "config_id": "overload"
+    },
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "affinity"
+    },
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "essence_of_enchantment"
     }
   ],
   "type": "minecraft:crafting_shaped",

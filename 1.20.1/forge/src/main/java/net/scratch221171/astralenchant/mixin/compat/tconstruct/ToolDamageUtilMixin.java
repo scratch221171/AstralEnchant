@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-/** Tinkers' Constructのツールは{@link ItemStack#hurt}を通らずに耐久値が減るため、過修繕の追加の耐久値をここで使う */
+/** Tinkers' Constructのツールは{@link ItemStack#hurt}を通らずに耐久値が減る */
 @Pseudo
 @Mixin(targets = "slimeknights.tconstruct.library.tools.helper.ToolDamageUtil", remap = false)
 public class ToolDamageUtilMixin {
@@ -20,7 +20,6 @@ public class ToolDamageUtilMixin {
             int amount,
             @Local(argsOnly = true) @Nullable LivingEntity entity,
             @Local(argsOnly = true) @Nullable ItemStack stack) {
-        // クリエイティブモードでは耐久値が減らない
         if (stack == null || entity instanceof Player player && player.getAbilities().instabuild) return amount;
         return OverMendingHandler.consumeExtraDurability(stack, amount);
     }

@@ -13,13 +13,10 @@ import org.jetbrains.annotations.Nullable;
 
 @Mod.EventBusSubscriber(modid = Constants.MODID, value = Dist.CLIENT)
 public final class NumericFoodDisplayClientEvents {
-    /**
-     * 元の満腹度の代わりに数値を描いた後に呼ばれる処理。
-     * 1.20.1ではPreをキャンセルするとPostも発生しなくなるため、Postで描画する他のmodにここで描く機会を作る。
-     */
+    /** 1.20.1ではPreをキャンセルするとPostも発生しないため、Postで描く他のmodのために呼ぶ */
     public static @Nullable Consumer<RenderGuiOverlayEvent.Pre> afterRender = null;
 
-    // 他のmodがPreで行う準備(AppleSkinの表示位置の計算など)を妨げないように、最後に置き換える
+    // 他のmodがPreで行う準備を妨げないように、最後に置き換える
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRenderGuiOverlayPre(RenderGuiOverlayEvent.Pre event) {
         if (!event.getOverlay().id().equals(VanillaGuiOverlay.FOOD_LEVEL.id())) return;

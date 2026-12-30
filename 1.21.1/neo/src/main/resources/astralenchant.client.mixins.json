@@ -4,6 +4,9 @@
   "package": "net.scratch221171.astralenchant.mixin.client",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ClientTextTooltipAccessor",
+    "FontMixin",
+    "GuiGraphicsMixin",
     "MinecraftMixin"
   ],
   "injectors": {

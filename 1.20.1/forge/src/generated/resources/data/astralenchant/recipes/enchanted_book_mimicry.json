@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mimicry"
+    }
+  ],
+  "key": {
+    "1": {
+      "item": "minecraft:cactus"
+    },
+    "2": {
+      "item": "minecraft:lightning_rod"
+    },
+    "3": {
+      "item": "minecraft:sweet_berries"
+    },
+    "4": {
+      "item": "minecraft:magma_block"
+    },
+    "5": {
+      "item": "minecraft:dragon_breath"
+    },
+    "6": {
+      "item": "minecraft:powder_snow_bucket"
+    },
+    "7": {
+      "item": "minecraft:wither_rose"
+    },
+    "8": {
+      "item": "astralenchant:resonant_vessel"
+    },
+    "9": {
+      "item": "minecraft:pointed_dripstone"
+    }
+  },
+  "pattern": [
+    "123",
+    "456",
+    "789"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:mimicry\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

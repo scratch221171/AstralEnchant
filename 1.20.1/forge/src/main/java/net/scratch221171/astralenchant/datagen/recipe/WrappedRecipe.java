@@ -12,7 +12,6 @@ import net.minecraftforge.common.crafting.conditions.ICondition;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/** 他のビルダーが作ったレシピに、読み込む条件と完成品のNBTを書き足す。 */
 record WrappedRecipe(
         FinishedRecipe original,
         List<ICondition> conditions,

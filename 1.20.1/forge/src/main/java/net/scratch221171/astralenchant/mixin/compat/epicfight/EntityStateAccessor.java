@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(targets = "yesman.epicfight.api.animation.types.EntityState", remap = false)
 public interface EntityStateAccessor {
 
-    /** 今、攻撃判定が出ているか */
     @Invoker("attacking")
     boolean astralenchant$attacking();
 }

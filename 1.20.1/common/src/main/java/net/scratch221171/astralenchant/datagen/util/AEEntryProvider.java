@@ -22,18 +22,16 @@ public abstract class AEEntryProvider extends EntryProvider {
         lang.add(key, macro(value));
     }
 
-    /** en_us と ja_jp に同時に登録する */
     protected void add(String key, String enUs, String jaJp) {
         addTo(lang(), key, enUs);
         addTo(lang(JA_JP), key, jaJp);
     }
 
-    /** MessageFormatパターン版 */
     protected void add(String key, String enUsPattern, String jaJpPattern, Object... args) {
         add(key, format(enUsPattern, args), format(jaJpPattern, args));
     }
 
-    /** ショートハンド：キーを自動採番して登録し、そのままwithTitle()等に渡せるキーを返す */
+    /** 自動採番したキーで登録し、そのキーを返す */
     protected String pageTitle(String enUs, String jaJp) {
         String key = context().pageTitle();
         add(key, enUs, jaJp);
@@ -65,7 +63,7 @@ public abstract class AEEntryProvider extends EntryProvider {
         return entryDescription();
     }
 
-    /** 既存の翻訳キーをエントリ名として再利用する。wrappedAdditionalSetup()内で呼んでください。 */
+    /** wrappedAdditionalSetup()内で呼んでください */
     protected void useExistingNameKey(String key) {
         existingNameKey = key;
     }
@@ -90,7 +88,7 @@ public abstract class AEEntryProvider extends EntryProvider {
         return result;
     }
 
-    /** additionalSetup() の代わり (en/ja自動処理を上書きしないようfinalに) */
+    /** en/ja自動処理を上書きしないよう、additionalSetup()の代わりに使う */
     protected BookEntryModel wrappedAdditionalSetup(BookEntryModel entry) {
         return entry;
     }
@@ -100,11 +98,7 @@ public abstract class AEEntryProvider extends EntryProvider {
         return EntryBackground.DEFAULT;
     }
 
-    /**
-     * NBT付きのアイテムへのリンク。
-     *
-     * @param nbt 文字列は'で囲む。空白を入れるとリンクとして解釈されなくなる
-     */
+    /** @param nbt 文字列は'で囲む。空白を入れるとリンクとして解釈されなくなる */
     protected String itemLink(String text, ItemLike item, String nbt) {
         var rl = BuiltInRegistries.ITEM.getKey(item.asItem());
         return "[" + text + "](item://" + rl + nbt + ")";

@@ -3,12 +3,14 @@ package net.scratch221171.astralenchant.datagen.model;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Blocks;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
@@ -16,6 +18,19 @@ import net.scratch221171.astralenchant.common.registry.AEItems;
 import org.jspecify.annotations.NonNull;
 
 public class AEModelProvider extends ModelProvider {
+    // 平らなアイテムは、裏返すと左右が反転して見える。位置と大きさは、右手に持ったとき(minecraft:item/generated)と同じ
+    private static final ModelTemplate MIRRORED_IN_LEFT_HAND = ModelTemplates.FLAT_ITEM
+            .extend()
+            .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND, transform -> transform
+                    .rotation(0, 90, -25)
+                    .translation(1.13f, 3.2f, 1.13f)
+                    .scale(0.68f))
+            .transform(
+                    ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+                    transform ->
+                            transform.rotation(0, 180, 0).translation(0, 3, 1).scale(0.55f))
+            .build();
+
     public AEModelProvider(PackOutput output) {
         super(output, Constants.MODID);
     }
@@ -33,7 +48,9 @@ public class AEModelProvider extends ModelProvider {
                         ModelTemplates.CUBE_BOTTOM_TOP));
 
         AEItems.REGISTER.getEntries().forEach(entry -> {
-            if (!(entry.get() instanceof BlockItem)) itemModels.generateFlatItem(entry.get(), ModelTemplates.FLAT_ITEM);
+            if (entry.get() instanceof BlockItem) return;
+            itemModels.generateFlatItem(
+                    entry.get(), entry == AEItems.ENDER_HAND ? MIRRORED_IN_LEFT_HAND : ModelTemplates.FLAT_ITEM);
         });
     }
 }

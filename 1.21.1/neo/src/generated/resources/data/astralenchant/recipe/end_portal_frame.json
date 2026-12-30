@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:green_dye"
+    },
+    "2": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "3": {
+      "item": "astralenchant:ender_hand"
+    },
+    "4": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    "141",
+    "232",
+    "222"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:end_portal_frame"
+  }
+}

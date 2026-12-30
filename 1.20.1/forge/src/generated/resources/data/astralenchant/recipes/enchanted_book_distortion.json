@@ -17,7 +17,7 @@
       "nbt": "{StoredEnchantments:[{id:\"minecraft:sweeping\",lvl:3s}]}"
     },
     "3": {
-      "tag": "forge:ender_pearls"
+      "item": "astralenchant:ender_hand"
     },
     "4": {
       "item": "astralenchant:enchantment_vessel"

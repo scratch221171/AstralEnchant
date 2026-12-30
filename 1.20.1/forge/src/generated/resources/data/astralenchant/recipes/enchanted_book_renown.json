@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "renown"
+    }
+  ],
+  "key": {
+    "1": {
+      "tag": "forge:storage_blocks/emerald"
+    },
+    "2": {
+      "item": "minecraft:golden_helmet"
+    },
+    "3": {
+      "tag": "minecraft:banners"
+    },
+    "4": {
+      "item": "minecraft:goat_horn"
+    },
+    "5": {
+      "item": "astralenchant:enchantment_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": "{StoredEnchantments:[{id:\"astralenchant:renown\",lvl:1s}]}"
+  },
+  "show_notification": true
+}

@@ -19,7 +19,6 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
     @Override
     protected void addTranslations() {
         add("modmenu.descriptionTranslation.astralenchant", "In search of enchantments yet to be discovered...");
-        // アイテム
         addItem(AEItems.ENCHANTMENT_SHARD, "Enchantment Shard");
         addItemWithDesc(AEItems.ARCANE_QUARTZ, "Arcane Quartz", "Probably not quartz.");
         addItemWithDesc(AEItems.GROWN_ARCANE_QUARTZ, "Grown Arcane Quartz", "Not quartz, to be precise.");
@@ -36,6 +35,11 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
         addItemWithDesc(AEItems.ALLAY_WING, "Allay Wing", "How inhumane!");
         addItem(AEItems.VEX_WING, "Vex Wing");
         addItemWithDesc(AEItems.ENCHANTMENT_SEEDS, "Enchantment Seeds", "Resets the player's enchantment seed.");
+        addItemWithDesc(
+                AEItems.ENDER_HAND,
+                "Ender Hand",
+                "Teleports you to where you look at the cost of hunger. Sneak to pass through walls.");
+        add("item." + Constants.MODID + ".ender_hand.too_hungry", "You're too hungry to go that far!");
 
         addItem(AEItems.ARCANIUM_HELMET, "Arcanium Helmet");
         addItem(AEItems.ARCANIUM_CHESTPLATE, "Arcanium Chestplate");
@@ -45,7 +49,6 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "armorMaterial." + Constants.MODID + ".arcanium.desc",
                 "When the item breaks, its enchantments are dropped as enchanted books.");
 
-        // ブロック
         addBlock(AEBlocks.ARCANIUM_BLOCK, "Arcanium Block");
         addBlock(AEBlocks.ENCHANTERS_WORKBENCH, "Enchanter's Workbench");
         add("container." + Constants.MODID + ".enchanters_workbench", "Switch Enchantments");
@@ -53,7 +56,6 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
         add("gui." + Constants.MODID + ".enchanters_workbench.locked_conflict", "Conflicts with another enchantment!");
         add("container.enchanters_workbench.cost", "Switching Cost: %1$s");
 
-        // エンチャント
         addEnchantmentWithDesc(AEEnchantments.NULLIFICATION, "Nullification", "Makes attacks deal true damage.");
         addEnchantmentWithDesc(AEEnchantments.LAST_STAND, "Last Stand", "Consumes experience points to avoid death.");
         addEnchantmentWithDesc(
@@ -99,8 +101,15 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "Makes the player pass through blocks.");
         addEnchantmentWithDesc(
                 AEEnchantments.OVER_MENDING, "Over Mending", "Converts experience orbs into extra durability.");
+        addEnchantmentWithDesc(
+                AEEnchantments.MIMICRY,
+                "Mimicry",
+                "Adds follow-up hits that mimic the types of damage you have taken.");
+        addEnchantmentWithDesc(
+                AEEnchantments.RENOWN,
+                "Renown",
+                "Keeps weaker mobs from attacking you, based on the number of advancements you have made.");
 
-        // attribute
         addAttributeWithDesc(
                 AEAttributes.COOLDOWN_DURATION,
                 "Cooldown Duration",
@@ -108,15 +117,12 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
         addAttributeWithDesc(
                 AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER, "Food Level Cap", "Multiplier for the Food Level Cap");
 
-        // データコンポーネント
         add("item.disabled_enchantments", "disabled enchantment(s): %s");
         add("item.extra_durability", "Extra Durability: ");
 
-        // クリエタブ
         add("itemGroup." + Constants.MODID + ".main", "Astral Enchant");
         add("itemGroup." + Constants.MODID + ".enchantment", "Astral Enchant - Enchantment");
 
-        // 進捗
         addAdvancementWithDesc(ID.ROOT, "Astral Enchant", "You're an enchanter starting today!");
         addAdvancementWithDesc(
                 ID.ENCHANTMENT_VESSEL,
@@ -135,8 +141,6 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "Just What I Needed!",
                 "Craft an Enchanter's Workbench. Swap your enchantments at will!");
 
-        // 設定
-        // Server
         addConfig("enchantment_settings", "Enchantment Settings");
         addConfigWithDesc(
                 ConfigID.EXTRA_TAG,
@@ -188,9 +192,9 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "Converts blocks into items while preserving their block state, such as orientation.");
         addConfigWithDesc(ConfigID.BLACKLIST, "Blacklist", "Exclude from overload targets.");
         addConfigWithDesc(
-                ConfigID.BASE_SLOTS_ONLY,
-                "Works only in base slots",
-                "By disabling this, slots can be expanded indefinitely by nesting items.");
+                ConfigID.STACKABLE,
+                "Can be stacked",
+                "When off, only the highest level in each type of slot takes effect. When on, you can increase the number of slots indefinitely by nesting them.");
         addConfigWithDesc(
                 ConfigID.DISABLED_TAG,
                 "Removed Damage Tags",
@@ -216,10 +220,31 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "Unbreakable Block Hardness",
                 "The hardness value applied when mining unbreakable blocks, such as bedrock.");
 
-        // Common
+        addConfigWithDesc(
+                ConfigID.DAMAGE_RATIO,
+                "Follow-up Damage Ratio",
+                "The damage of each follow-up hit, relative to the damage of the original attack.");
+        addConfigWithDesc(
+                ConfigID.TYPES_PER_LEVEL,
+                "Damage Types per Level",
+                "At level n, follow-up hits use up to n * (types) of the most recently taken damage types.");
+        addConfigWithDesc(
+                ConfigID.HEALTH_DIVISOR,
+                "Maximum Health Divisor",
+                "At level n, mobs stop attacking you if their maximum health is at or below: n * (advancements)^2 / (divisor)");
+        addConfig("item_settings", "Item Settings");
+        addConfig(ConfigID.ENDER_HAND, "Ender Hand");
+        addConfigWithDesc(
+                ConfigID.BLOCKS_PER_FOOD,
+                "Blocks per Hunger",
+                "How many blocks you can travel for 1 hunger. Fractions are rounded up.");
+        addConfigWithDesc(
+                ConfigID.COOLDOWN_TICKS,
+                "Cooldown (ticks)",
+                "The time before the item can be used again. 20 ticks is 1 second.");
+
         addConfigWithDesc("enchantment_toggling", "Enchantment Toggling", "REQUIRES A SERVER RESTART!");
 
-        // Client
         addConfigWithDesc("food_level_display", "Food Level Display", "Compatible with appleskin!");
         addConfigWithDesc(
                 ConfigID.DISPLAY_CONDITION,

@@ -4,8 +4,13 @@
     "astralenchant:entities/wither_skeleton_skull",
     "astralenchant:entities/echo_shard",
     "astralenchant:entities/rotten_bone",
+    "astralenchant:entities/rotten_bone_without_mystic_remnants",
     "astralenchant:entities/allay_wing",
-    "astralenchant:entities/vex_wing"
+    "astralenchant:entities/allay_wing_without_mystic_remnants",
+    "astralenchant:entities/vex_wing",
+    "astralenchant:entities/vex_wing_without_mystic_remnants",
+    "astralenchant:entities/ender_hand",
+    "astralenchant:entities/ender_hand_without_mystic_remnants"
   ],
   "replace": false
 }

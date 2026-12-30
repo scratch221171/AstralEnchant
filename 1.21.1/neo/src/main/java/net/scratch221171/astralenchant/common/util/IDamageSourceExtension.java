@@ -12,9 +12,8 @@ public interface IDamageSourceExtension {
 
     void astralenchant$removeDisabledTag(TagKey<DamageType> tag);
 
-    /** 元々持っているかどうかにかかわらず、タグが無効化されているか。追加と無効化の両方がある場合は追加を優先する */
+    /** 追加と無効化の両方がある場合は追加を優先する */
     boolean astralenchant$isTagDisabled(TagKey<DamageType> tag);
 
-    /** このmodが付与したタグの編集をすべて取り消す */
     void astralenchant$clearTagOverrides();
 }

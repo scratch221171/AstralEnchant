@@ -46,13 +46,12 @@ public class FeatherTouchHandler {
     private static final String FORGE_CAPS_KEY = "ForgeCaps";
     private static final double OWN_DROP_RANGE = 1.5;
     private static final int MACHINE_RANGE = 5;
-    /** 回収中のブロック。複数の部品でできている場合は、すべての部品の位置に同じものを入れる */
+    /** 複数の部品でできている場合は、すべての部品の位置に同じものを入れる */
     private static final Map<Key, CachedDrop> CACHE = new HashMap<>();
-    /** このtickにフェザータッチで壊されたブロック */
+
     private static final List<Broken> BROKEN = new ArrayList<>();
-    /** このtickにドロップの処理が行われた位置 */
     private static final Set<Key> DROPPED = new HashSet<>();
-    /** 通常のドロップの処理中かどうか。ブロックが自分で落としたアイテムと区別するために覚えておく */
+    /** ブロックが自分で落としたアイテムと区別するために覚えておく */
     private static boolean isDroppingNormally;
 
     public static void createStack(BlockEvent.BreakEvent event) {
@@ -63,11 +62,10 @@ public class FeatherTouchHandler {
         var pos = event.getPos().immutable();
         var state = event.getState();
         if (state.is(AETags.Blocks.FEATHER_TOUCH_IGNORED)) return;
-        // クリエイティブや適正ツールでない場合はドロップの処理まで進まない。
-        // ここで止めないと、下のsetRemoved()によって中身ごと消滅する
+        // ドロップの処理まで進まないので、ここで止めないと、下のsetRemoved()によって中身ごと消滅する
         if (player.getAbilities().instabuild || !state.canHarvestBlock(level, pos, player)) return;
 
-        // まとめて壊すmodなどで同じものに二度イベントが来ても、取り出した後の空のデータで上書きしない
+        // 同じものに二度イベントが来ても、取り出した後の空のデータで上書きしない
         var saved = CACHE.get(new Key(level.dimension(), pos));
         if (saved != null && saved.hasBlockEntity() && saved.dropped().isFalse() && state.is(saved.block())) {
             // まだ壊れていないので、ここまでに出たアイテムは周りの別のブロックのもの
@@ -77,16 +75,12 @@ public class FeatherTouchHandler {
 
         var machine = findMachine(state, level, pos, player);
         BROKEN.add(new Broken(level.dimension(), pos, machine == null ? state.getBlock() : machine, player));
-        // 補助ブロックには触れず、本体が一緒に壊れてドロップするときに保存する
+        // 補助ブロックは、本体が一緒に壊れてドロップするときに保存する
         // 1.20.1の経験値はドロップとは別に、このイベントの値で決まる
         if (machine == null && saveDrop(state, level, pos, player)) event.setExpToDrop(0);
     }
 
-    /**
-     * ブロックをアイテムに保存する。複数の部品でできたものは、どこを壊しても、アイテムから置かれる部品を保存する
-     *
-     * @return 保存できたかどうか
-     */
+    /** 複数の部品でできたものは、どこを壊しても、アイテムから置かれる部品を保存する */
     private static boolean saveDrop(BlockState brokenState, ServerLevel level, BlockPos brokenPos, Player player) {
         var parts = BlockParts.find(brokenState, level, brokenPos, player);
         var pos = parts.main();
@@ -98,7 +92,7 @@ public class FeatherTouchHandler {
         BlockEntity be = level.getBlockEntity(pos);
         if (be != null && ServerConfig.EnchantmentSettings.FeatherTouch.SAVE_BLOCK_ENTITY.getAsBoolean()) {
             stack = getBlockStack(state, level, pos, player);
-            // アイテムを持たないブロックは通常のドロップに任せる(ItemStack.EMPTYは共有なので書き込んではいけない)
+            // ItemStack.EMPTYは共有なので書き込んではいけない
             if (stack.isEmpty()) return false;
             saveBlockEntity(stack, be, state, level, pos, player);
             var saved = be.saveWithoutMetadata();
@@ -135,11 +129,7 @@ public class FeatherTouchHandler {
         return true;
     }
 
-    /**
-     * 大きな機械の端を埋める補助ブロックのように、自分では何も落とさず、別のブロックの一部になっているものを見分ける。
-     *
-     * @return 本体のブロック。補助ブロックでないならnull
-     */
+    /** 大きな機械の端を埋める補助ブロックのように、自分では何も落とさず、別のブロックの一部になっているものの本体を探す */
     @Nullable private static Block findMachine(BlockState state, ServerLevel level, BlockPos pos, Player player) {
         var block = state.getBlock();
         var picked = pickBlock(state, level, pos, player);
@@ -155,8 +145,7 @@ public class FeatherTouchHandler {
     }
 
     /**
-     * 複数の部品でできたブロックには、保存した部品のデータの写しを、他の部品も持っているものがある。
-     * 写しを残すと、それが壊れるときに登録まで消されてしまう(Waystonesのウェイストーンなど)ので、一緒に取り除く。
+     * 部品のデータの写しを他の部品も持っていると、それが壊れるときに登録まで消されてしまう(Waystonesのウェイストーンなど)。
      * ただし、写しにない中身を持っている場合は、消滅させないように残しておく
      */
     private static void removeCopiedData(ServerLevel level, BlockPos pos, CompoundTag saved) {
@@ -174,10 +163,7 @@ public class FeatherTouchHandler {
         if (data.isEmpty()) level.removeBlockEntity(pos);
     }
 
-    /**
-     * 通常のドロップとは別に、壊れるときに自分でアイテムを落とすブロックがある。
-     * 二重に落とさないように、回収中のブロックがあった場所に出たそのブロックのアイテムを覚えておく。
-     */
+    /** 通常のドロップとは別に、壊れるときに自分でアイテムを落とすブロックがあるので、二重に落とさないように覚えておく */
     public static void recordOwnDrop(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide || isDroppingNormally || CACHE.isEmpty()) return;
         if (!(event.getEntity() instanceof ItemEntity drop)) return;
@@ -189,14 +175,13 @@ public class FeatherTouchHandler {
                 .ifPresent(entry -> entry.getValue().ownDrops().add(drop));
     }
 
-    /** ブロックを表すアイテム。上に置かれた品物などを返すブロックもあるので、その場合はブロック自身のアイテムを使う */
+    /** 上に置かれた品物などを返すブロックもあるので、その場合はブロック自身のアイテムを使う */
     private static ItemStack getBlockStack(BlockState state, ServerLevel level, BlockPos pos, Player player) {
         var picked = pickBlock(state, level, pos, player);
         var block = state.getBlock();
         if (picked.isEmpty() || isItemOf(picked, block) || block.asItem() == Items.AIR) return picked;
 
-        // 組み立てた機械の部品のように、普段から元のブロックそのものとして扱われるものは、通常のドロップに任せる。
-        // 二つのブロックを合わせたものは、落とすアイテムが元のブロックだけではないので含まれない
+        // 組み立てた機械の部品のように、普段から元のブロックとして扱われるものは、通常のドロップに任せる
         var drops = Block.getDrops(state, level, pos, level.getBlockEntity(pos), null, player.getMainHandItem());
         boolean isDisguised =
                 picked.getItem() instanceof BlockItem && drops.stream().allMatch(drop -> drop.is(picked.getItem()));
@@ -226,16 +211,14 @@ public class FeatherTouchHandler {
     }
 
     /**
-     * ブロックエンティティの今の状態を、そのままアイテムに保存する。
-     * <p>
-     * 本体のデータはすべてBlockEntityTagに入る。アイテムのNBTは、同じ名前のものが複数の場所にある場合に次の順で優先する。
+     * 同じ名前のNBTが複数の場所にある場合は、次の順で優先する。
      * <p>
      * 1. ブロックエンティティ自身が書き出す値(BlockEntityTag)
      * <p>
      * 2. getCloneItemStackが設定した値
      * <p>
      * 3. 通常のドロップに付く値(名前や、modが設置時にアイテムから読み込む値)
-     **/
+     */
     private static void saveBlockEntity(
             ItemStack stack, BlockEntity be, BlockState state, ServerLevel level, BlockPos pos, Player player) {
         Block.getDrops(state, level, pos, be, player, player.getMainHandItem()).stream()
@@ -254,7 +237,7 @@ public class FeatherTouchHandler {
                 && data.getList(ITEMS_KEY, Tag.TAG_COMPOUND).isEmpty()) data.remove(ITEMS_KEY);
         if (data.contains(FORGE_CAPS_KEY, Tag.TAG_COMPOUND)
                 && data.getCompound(FORGE_CAPS_KEY).isEmpty()) data.remove(FORGE_CAPS_KEY);
-        // 他modが追加したデータが初期値のまま残っているだけなら、それも保存しない
+        // 他modのデータが初期値のまま残っているだけなら、それも保存しない
         if (data.size() == 1 && data.contains(FORGE_CAPS_KEY) && isInitialCaps(data, be)) data.remove(FORGE_CAPS_KEY);
         BlockItem.setBlockEntityData(stack, be.getType(), data);
     }
@@ -265,11 +248,7 @@ public class FeatherTouchHandler {
                 && data.get(FORGE_CAPS_KEY).equals(initial.saveWithoutMetadata().get(FORGE_CAPS_KEY));
     }
 
-    /**
-     * ブロックのドロップの代わりに、保存しておいたアイテムを落とす。
-     *
-     * @return 通常のドロップを取りやめるならtrue
-     */
+    /** @return 通常のドロップを取りやめるならtrue */
     public static boolean replaceDrop(
             BlockState state,
             Level level,
@@ -314,7 +293,6 @@ public class FeatherTouchHandler {
                 ? List.<ItemStack>of()
                 : Block.getDrops(state, level, pos, be, entity, tool);
         boolean dropsItself = drops.stream().anyMatch(drop -> drop.is(item));
-        // 複数の部品でできたものは、全体で1個だけ落とす
         if (cached.dropped().isTrue()) {
             if (!dropsItself) return false;
             drops.stream().filter(drop -> !drop.is(item)).forEach(drop -> Block.popResource(level, pos, drop));
@@ -326,8 +304,7 @@ public class FeatherTouchHandler {
         cached.dropped().setTrue();
         if (!cached.hasBlockEntity() && !cached.ownDrops().isEmpty()) return false;
 
-        // 保存するデータがなく、通常のドロップにブロック自身が含まれているならそのまま使う
-        // (二重ハーフブロックや複数本のろうそくが1個に減るのを防ぐ)
+        // 二重ハーフブロックや複数本のろうそくが1個に減るのを防ぐ
         if (!cached.hasData() && dropsItself) return false;
 
         useMainState(cached, level);
@@ -338,8 +315,8 @@ public class FeatherTouchHandler {
     }
 
     /**
-     * ブロックの中には、隣が消えても反応せず、壊れるときに自分で残りの部品を消すものもある。
-     * つながっていた同じブロックが何も落とさずに消えていたら部品だったと分かるので、アイテムから置かれる部品の状態を保存し直す
+     * 隣が消えても反応せず、壊れるときに自分で残りの部品を消すブロックもある。
+     * つながっていた同じブロックが何も落とさずに消えていたら、部品だったと分かる
      */
     private static void useMainState(CachedDrop cached, ServerLevel level) {
         if (cached.connected().size() == 1) return;
@@ -360,10 +337,7 @@ public class FeatherTouchHandler {
         saveBlockState(cached.stack(), parts.get(main), roles);
     }
 
-    /**
-     * 壊されたブロックに連動して機械の本体などが壊れるときは、それもアイテムに保存する。
-     * 既に取り除かれた後だと中身が散らばっているかもしれないので、まだワールドにあるものだけを対象にする
-     */
+    /** 既に取り除かれた後だと中身が散らばっているかもしれないので、まだワールドにあるものだけを対象にする */
     private static void saveLinkedDrop(
             BlockState state,
             ServerLevel level,
@@ -383,10 +357,7 @@ public class FeatherTouchHandler {
         }
     }
 
-    /**
-     * 連動して壊れた隣同士のうち片方だけがデータを持つなら、合わせて一つのものなので、データを持つ本体の分だけを落とす。
-     * 範囲採掘などで、部品のそれぞれに壊すイベントが来ることもある
-     */
+    /** 連動して壊れた隣同士のうち片方だけがデータを持つなら、合わせて一つのものとみなす */
     private static void skipEmptyParts(ServerLevel level, BlockPos pos, Block block) {
         var linked = CACHE.get(new Key(level.dimension(), pos));
         if (linked == null) return;
@@ -399,8 +370,8 @@ public class FeatherTouchHandler {
     }
 
     /**
-     * まとめて採掘する道具など、ブロックを壊すイベントを出さずにドロップだけを計算するmodのための処理。
-     * ブロックエンティティの中身は既に散らばっているかもしれないので、それを持たないブロックだけを対象にする。
+     * ブロックを壊すイベントを出さずに、ドロップだけを計算するmodのための処理。
+     * 中身は既に散らばっているかもしれないので、ブロックエンティティを持たないブロックだけを対象にする
      */
     public static List<ItemStack> modifyDrops(
             List<ItemStack> drops, BlockState state, @Nullable Entity entity, ItemStack tool) {
@@ -412,7 +383,7 @@ public class FeatherTouchHandler {
         return drops.stream().anyMatch(drop -> drop.is(stack.getItem())) ? drops : List.of(stack);
     }
 
-    // 何らかの理由でドロップの処理まで進まなかった場合の保険(メモリリーク防止)
+    // ドロップの処理まで進まなかったものが残り続けるのを防ぐ
     public static void clearCache() {
         CACHE.clear();
         BROKEN.clear();
@@ -436,17 +407,10 @@ public class FeatherTouchHandler {
 
     record Key(ResourceKey<Level> level, BlockPos pos) {}
 
-    /** @param block 一緒に壊れたら保存するブロック。補助ブロックが壊された場合は、その本体 */
+    /** @param block 補助ブロックが壊された場合は、その本体 */
     record Broken(ResourceKey<Level> level, BlockPos pos, Block block, Player player) {}
 
-    /**
-     * @param pos 実際に壊された位置
-     * @param connected 壊される前につながっていた同じブロック。状態を保存するときだけ調べる
-     * @param hasData ブロックエンティティかブロック状態を保存しているか
-     * @param hasBlockEntity ブロックエンティティを保存しているか
-     * @param ownDrops ブロックが自分で落としたアイテム
-     * @param dropped もうアイテムを落としたかどうか
-     */
+    /** @param connected 壊される前につながっていた同じブロック。状態を保存するときだけ調べる */
     record CachedDrop(
             BlockPos pos,
             Block block,

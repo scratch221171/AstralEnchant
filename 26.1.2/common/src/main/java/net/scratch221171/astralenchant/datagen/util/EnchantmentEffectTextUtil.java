@@ -7,7 +7,6 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect;
 
 public final class EnchantmentEffectTextUtil {
 
-    /** attribute系のエフェクトだけをフォーマットする */
     public static String formatAttributeEffects(List<EnchantmentAttributeEffect> effects) {
         var sb = new StringBuilder();
         for (var effect : effects) {

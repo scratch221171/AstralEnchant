@@ -14,7 +14,6 @@ import org.jetbrains.annotations.Nullable;
 
 public final class NumericFoodDisplayRenderer {
 
-    /** バニラのアイコン画像(gui/icons.png)の中で、満腹度が並んでいる行と、各アイコンの位置 */
     private static final ResourceLocation ICONS = new ResourceLocation("textures/gui/icons.png");
 
     private static final int FOOD_V = 27;
@@ -39,7 +38,7 @@ public final class NumericFoodDisplayRenderer {
         int screenWidth = guiGraphics.guiWidth();
         int screenHeight = guiGraphics.guiHeight();
         int right = screenWidth / 2 + 90;
-        // 元のFOOD_LEVELレイヤーをキャンセルしているので、代わりにrightHeightを進めないと空気の泡と重なる
+        // 元のレイヤーをキャンセルしているので、代わりにrightHeightを進めないと空気の泡と重なる
         var gui = (ForgeGui) mc.gui;
         int top = screenHeight - gui.rightHeight;
         gui.rightHeight += 10;
@@ -51,7 +50,7 @@ public final class NumericFoodDisplayRenderer {
         States.normalValueRightEdgeX = layout.valueRightEdgeX();
     }
 
-    /** 満腹度の上限。割り算に使うため必ず1以上を返す */
+    /** 割り算に使うため、必ず1以上を返す */
     public static int getFoodLevelCap(Player player) {
         return Math.max(1, (int) (20 * player.getAttributeValue(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER.get())));
     }
@@ -75,7 +74,6 @@ public final class NumericFoodDisplayRenderer {
 
     public static void drawOutlinedText(GuiGraphics guiGraphics, String text, int x, int y, int color) {
         var font = Minecraft.getInstance().font;
-        // alphaを取り出す
         int black = color & 0xFF000000;
         guiGraphics.drawString(font, text, x - 1, y, black, false);
         guiGraphics.drawString(font, text, x + 1, y, black, false);
@@ -94,12 +92,6 @@ public final class NumericFoodDisplayRenderer {
         return String.valueOf(value);
     }
 
-    /**
-     * アイコン+アウトライン付きテキストを1ブロック描画する。
-     * ブロック幅がMAX_BLOCK_WIDTHを超える場合、右端(rightX, y)を基準にスケールダウンする。
-     * hiddenIconTexture が null なら通常アイコン、
-     * 非nullならAppleSkinアイコンシート(u=3*ICON_SIZE固定)を使用する。
-     */
     public static BlockLayout drawScaledBlock(
             GuiGraphics guiGraphics,
             String valueText,
@@ -137,7 +129,6 @@ public final class NumericFoodDisplayRenderer {
         guiGraphics.pose().popPose();
 
         int nextAnchorX = rightX - Math.round(blockWidth * scale) - 1;
-        // "aa"部分だけの右端(スケール適用済み)をスクリーン座標に変換
         int valueRightEdgeX = rightX - Math.round(scale * (textWidth - valueWidth));
 
         return new BlockLayout(nextAnchorX, valueRightEdgeX);

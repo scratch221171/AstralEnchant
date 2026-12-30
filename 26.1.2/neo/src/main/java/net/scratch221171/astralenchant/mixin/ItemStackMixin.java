@@ -80,7 +80,6 @@ public abstract class ItemStackMixin implements IItemStackExtension {
         return (T) event.getEnchantments();
     }
 
-    // コンポーネントごと消す方法でも、setと同じ条件でエンチャントを守る
     @Inject(method = "remove", at = @At("HEAD"), cancellable = true)
     private void astralenchant$onEnchantmentsRemoved(DataComponentType<?> type, CallbackInfoReturnable<Object> cir) {
         if (type != DataComponents.ENCHANTMENTS) return;
@@ -90,7 +89,7 @@ public abstract class ItemStackMixin implements IItemStackExtension {
         if (NeoForge.EVENT_BUS
                 .post(new ItemSetEnchantmentEvent(self, ItemEnchantments.EMPTY))
                 .isCanceled()) {
-            cir.setReturnValue(null); // 何も取り除けなかった
+            cir.setReturnValue(null);
         }
     }
 

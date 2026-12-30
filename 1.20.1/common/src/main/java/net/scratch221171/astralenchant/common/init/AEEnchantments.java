@@ -15,9 +15,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
 
-/**
- * エンチャントの定義。1.20.1ではエンチャントがデータ駆動ではないため、ここに値だけを持ち、実体は各ローダー側で登録する。
- */
+/** 1.20.1のエンチャントはデータ駆動ではないので、ここには値だけを持ち、実体は各ローダー側で登録する */
 public class AEEnchantments {
     private static final Map<ResourceKey<Enchantment>, Definition> LIST = new LinkedHashMap<>();
 
@@ -29,13 +27,13 @@ public class AEEnchantments {
         return LIST.get(key);
     }
 
-    /** 付けられるアイテムの種類。displayNameはガイドに表示する。 */
     public enum Target {
         ANY("Any Item"),
         WEAPON("weapon"),
         MINING_TOOL("digger"),
         DURABILITY("breakable"),
         ARMOR("armor"),
+        HEAD_ARMOR("armor_head"),
         CHEST_ARMOR("armor_chest"),
         LEG_ARMOR("armor_legs"),
         FOOT_ARMOR("armor_feet");
@@ -51,12 +49,12 @@ public class AEEnchantments {
         }
     }
 
-    /** 効果が発揮されるスロット。1.21以降のEquipmentSlotGroupに相当する。 */
     public enum Slots {
         ANY("any", EquipmentSlot.values()),
         MAINHAND("mainhand", EquipmentSlot.MAINHAND),
         HAND("hand", EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND),
         ARMOR("armor", EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD),
+        HEAD("head", EquipmentSlot.HEAD),
         CHEST("chest", EquipmentSlot.CHEST),
         LEGS("legs", EquipmentSlot.LEGS),
         FEET("feet", EquipmentSlot.FEET);
@@ -85,18 +83,13 @@ public class AEEnchantments {
         }
     }
 
-    /** エンチャントが与える属性。amountTextはガイドに表示する計算式。 */
     public record AttributeEffect(
             ResourceKey<Attribute> attribute,
             AttributeModifier.Operation operation,
             IntToDoubleFunction amount,
             String amountText) {}
 
-    /**
-     * @param anvilCost バニラの1.20.1ではレア度から決まるが、1.21版と同じコストになるようmixinで反映する
-     * @param curse 呪いかどうか
-     * @param onRandomLoot 宝箱などから出るかどうか
-     */
+    /** @param anvilCost バニラの1.20.1ではレア度から決まるが、1.21版と同じコストになるようmixinで反映する */
     public record Definition(
             Target target,
             int maxLevel,
@@ -109,8 +102,9 @@ public class AEEnchantments {
             return onRandomLoot ? 25 : 100 + 10 * (level - 1);
         }
 
+        /** 宝箱などから出るもの以外は、全エンチャントから抽選するmodでも選ばれないよう、必ず最小値より小さくする */
         public int maxCost(int level) {
-            return onRandomLoot ? 50 : 150 + 10 * (level - 1);
+            return onRandomLoot ? 50 : 0;
         }
     }
 
@@ -154,7 +148,9 @@ public class AEEnchantments {
             DISTORTION = create(ID.DISTORTION, Target.WEAPON, 3, 16, Slots.HAND),
             OVER_MENDING = create(ID.OVER_MENDING, Target.DURABILITY, 5, 16, Slots.ANY),
             ALMIGHTY = create(ID.ALMIGHTY, Target.MINING_TOOL, 4, 16, Slots.MAINHAND),
-            CURSE_OF_INTANGIBILITY = createCurse(ID.CURSE_OF_INTANGIBILITY, Target.FOOT_ARMOR, 32, Slots.FEET, false);
+            CURSE_OF_INTANGIBILITY = createCurse(ID.CURSE_OF_INTANGIBILITY, Target.FOOT_ARMOR, 32, Slots.FEET, false),
+            MIMICRY = create(ID.MIMICRY, Target.WEAPON, 3, 32, Slots.MAINHAND),
+            RENOWN = create(ID.RENOWN, Target.HEAD_ARMOR, 3, 16, Slots.HEAD);
 
     private static ResourceKey<Enchantment> create(
             String name, Target target, int maxLevel, int anvilCost, Slots slots, AttributeEffect... effects) {

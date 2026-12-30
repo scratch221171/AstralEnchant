@@ -15,16 +15,18 @@ public class OverMendingClientHandler {
         ItemStack stack = event.getItemStack();
         if (!AEItemData.hasExtraDurability(stack)) return;
 
-        int max = OverMendingHandler.maxExtra(AEUtil.getEnchantmentLevel(AEEnchantments.OVER_MENDING, stack));
-        event.getToolTip()
-                .add(Component.translatable("item.extra_durability")
-                        .withStyle(ChatFormatting.GRAY)
-                        .append(colored(AEItemData.getExtraDurability(stack)))
-                        .append(Component.literal(" / ").withStyle(ChatFormatting.GRAY))
-                        .append(colored(max)));
+        var line = Component.translatable("item.extra_durability")
+                .withStyle(ChatFormatting.GRAY)
+                .append(colored(AEItemData.getExtraDurability(stack)));
+        // 過修繕を外しても残りは使えるが、もう増えないので上限は出さない
+        int level = AEUtil.getEnchantmentLevel(AEEnchantments.OVER_MENDING, stack);
+        if (level > 0) {
+            line.append(Component.literal(" / ").withStyle(ChatFormatting.GRAY))
+                    .append(colored(OverMendingHandler.maxExtra(level)));
+        }
+        event.getToolTip().add(line);
     }
 
-    /** 過修繕の色。バーと同じく、ゆっくり明滅する */
     public static int getColor() {
         long time = System.currentTimeMillis();
         return Mth.color(0.4f, (float) (0.8f + 0.1f * Math.sin(time * 2 * Math.PI / 2048f)), 1);

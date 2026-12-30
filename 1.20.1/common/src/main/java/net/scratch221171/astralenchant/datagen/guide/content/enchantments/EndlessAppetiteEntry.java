@@ -33,9 +33,11 @@ public class EndlessAppetiteEntry extends EnchantmentEntry {
                 .withTitle(CommonUtil.getLangKey(key()))
                 .withText(pageText("""
                         {0} raises the maximum Food Level and hidden Saturation Level.   \s
+                        When the maximum drops, such as by taking the item off, the excess is set aside and comes back once the maximum rises again. It is lost on death.   \s
                         **Note that by default, the food bar will be displayed as a numerical value. For more details, please refer to the client settings.**
                         """, """
                         　{0}は、満腹度および隠し満腹度の上限を引き上げます。   \s
+                        　装備を外すなどして上限が下がると、超えた分は預けられ、再び上限が上がったときに戻ります。死亡すると失われます。   \s
                         　**なお、デフォルトでは満腹度バーの描画が数値ベースに変更されます。詳しくはクライアントの設定を参照してください。**
                         """, translatedName())));
 

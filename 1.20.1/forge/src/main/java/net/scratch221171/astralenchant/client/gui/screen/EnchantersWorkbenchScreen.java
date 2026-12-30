@@ -31,7 +31,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
     private static final int TEXTURE_WIDTH = 512;
     private static final int TEXTURE_HEIGHT = 256;
 
-    /** スクロールバーは村人の取引画面のものを使う */
     private static final ResourceLocation SCROLLER_TEXTURE =
             new ResourceLocation("textures/gui/container/villager2.png");
 
@@ -45,7 +44,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
     private final EnchantmentButton[] rowButtons = new EnchantmentButton[VISIBLE_ROWS];
     private List<DisplayEntry> currentEntries = List.of();
     private int scrollOff;
-    /** 一覧を作ったときのアイテムとスクロール位置。変わっていない間は作り直さない。 */
     private ItemStack shownItem = ItemStack.EMPTY;
 
     private int shownScrollOff = -1;
@@ -82,7 +80,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
                 new ToggleEnchantmentMessage(this.menu.containerId, entry.id().location()));
     }
 
-    /** 現在の出力(なければ入力)スロットのエンチャント一覧を、7個のボタンに割り当てる。毎フレーム呼ばれる。 */
     private void updateRowButtons() {
         var output = this.menu.getSlot(EnchantersWorkbenchMenu.OUTPUT_SLOT).getItem();
         var input = this.menu.getSlot(EnchantersWorkbenchMenu.INPUT_SLOT).getItem();
@@ -261,7 +258,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    /** エンチャント1件分を表すボタン。ホバー光/クリック音はvanilla Buttonの標準挙動に任せている。 */
     @OnlyIn(Dist.CLIENT)
     private static class EnchantmentButton extends Button {
         private DisplayEntry entry;

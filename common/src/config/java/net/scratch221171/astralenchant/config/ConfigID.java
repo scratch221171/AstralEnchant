@@ -24,7 +24,7 @@ public class ConfigID {
             // Overload
             BLACKLIST = "blacklist",
             // Expanse
-            BASE_SLOTS_ONLY = "base_slots_only",
+            STACKABLE = "stackable",
             // Reactive Armor
             DISABLED_TAG = "disabled_tag",
             // Curse Of Ignorance
@@ -35,6 +35,16 @@ public class ConfigID {
             EFFECTIVE_FOR_ALL_BLOCKS = "effective_for_all_blocks",
             CAN_BREAK_UNBREAKABLE = "can_break_unbreakable",
             UNBREAKABLE_BLOCK_HARDNESS = "unbreakable_block_hardness",
+            // Mimicry
+            DAMAGE_RATIO = "damage_ratio",
+            TYPES_PER_LEVEL = "types_per_level",
+            // Renown
+            HEALTH_DIVISOR = "health_divisor",
+            // Item Settings
+            // Ender Hand
+            ENDER_HAND = "ender_hand",
+            BLOCKS_PER_FOOD = "blocks_per_food",
+            COOLDOWN_TICKS = "cooldown_ticks",
 
             // Common
             // Enchantment Toggling
@@ -56,8 +66,8 @@ public class ConfigID {
             OVER_MENDING = "over_mending",
             ALMIGHTY = "almighty",
             CURSE_OF_INTANGIBILITY = "curse_of_intangibility",
-
-            // Client
+            MIMICRY = "mimicry",
+            RENOWN = "renown",
             DISPLAY_CONDITION = "display_condition",
             SHOW_CAP = "show_cap",
             PERCENTAGE_STYLE = "percentage_style";

@@ -17,7 +17,6 @@ public class AEDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> PROCESSING_PROGRESS =
             register("processing_progress", builder -> builder.persistent(Codec.floatRange(0.0f, 1.0f)));
 
-    // エンチャンターの作業台で無効化されたエンチャント(ID+レベル)を保持する
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<DisabledEnchantments>>
             DISABLED_ENCHANTMENTS =
                     register("disabled_enchantments", builder -> builder.persistent(DisabledEnchantments.CODEC));

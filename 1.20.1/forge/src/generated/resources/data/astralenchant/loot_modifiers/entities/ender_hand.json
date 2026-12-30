@@ -1,0 +1,15 @@
+{
+  "type": "astralenchant:mystic_remnants_loot_modifier",
+  "chance_per_level": 0.05,
+  "chance_when_disabled": 0.05,
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "minecraft:enderman"
+      }
+    }
+  ],
+  "table": "astralenchant:entities/ender_hand"
+}

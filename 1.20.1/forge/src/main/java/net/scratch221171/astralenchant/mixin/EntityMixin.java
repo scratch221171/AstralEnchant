@@ -1,8 +1,13 @@
 package net.scratch221171.astralenchant.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.ReactiveArmorHandler;
+import net.scratch221171.astralenchant.common.init.AEEnchantments;
+import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,5 +23,16 @@ public class EntityMixin {
         var self = (Entity) (Object) this;
         ((IDamageSourceExtension) source).astralenchant$clearTagOverrides();
         ReactiveArmorHandler.disableDamageTag(self, source);
+        MimicryHandler.disableProjectileTag(source);
+    }
+
+    /** 狭い所で匍匐になるのを防ぐ */
+    @ModifyReturnValue(method = "canEnterPose", at = @At("RETURN"))
+    private boolean astralenchant$ignoreBlocks(boolean fits) {
+        var self = (Entity) (Object) this;
+        return fits
+                || self.noPhysics
+                        && self instanceof Player player
+                        && AEUtil.isEquippedWith(AEEnchantments.CURSE_OF_INTANGIBILITY, player);
     }
 }

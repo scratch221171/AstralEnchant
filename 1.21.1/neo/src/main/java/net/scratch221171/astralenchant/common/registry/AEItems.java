@@ -20,6 +20,7 @@ import net.scratch221171.astralenchant.common.item.AEArmorItem;
 import net.scratch221171.astralenchant.common.item.AEItem;
 import net.scratch221171.astralenchant.common.item.ArcaniumArmorItem;
 import net.scratch221171.astralenchant.common.item.EnchantmentSeedsItem;
+import net.scratch221171.astralenchant.common.item.EnderHandItem;
 import net.scratch221171.astralenchant.common.util.CommonUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -63,9 +64,11 @@ public class AEItems {
                     registerAEItem(
                             ID.RESONANT_VESSEL,
                             new Item.Properties().stacksTo(1).rarity(Rarity.RARE)),
-            ROTTEN_BONE = registerAEItem(ID.ROTTEN_BONE),
-            ALLAY_WING = registerAEItem(ID.ALLAY_WING, Desc.defaultKey(), null),
-            VEX_WING = registerAEItem(ID.VEX_WING);
+            ROTTEN_BONE = registerAEItem(ID.ROTTEN_BONE, new Item.Properties().rarity(Rarity.UNCOMMON)),
+            ALLAY_WING =
+                    registerAEItem(
+                            ID.ALLAY_WING, new Item.Properties().rarity(Rarity.UNCOMMON), Desc.defaultKey(), null),
+            VEX_WING = registerAEItem(ID.VEX_WING, new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<EnchantmentSeedsItem> ENCHANTMENT_SEEDS = registerAEItem(
             ID.ENCHANTMENT_SEEDS,
@@ -79,6 +82,13 @@ public class AEItems {
             Desc.defaultKey(),
             Style.EMPTY.withColor(ChatFormatting.GRAY),
             EnchantmentSeedsItem::new);
+
+    public static final DeferredItem<EnderHandItem> ENDER_HAND = registerAEItem(
+            ID.ENDER_HAND,
+            new Item.Properties().rarity(Rarity.UNCOMMON),
+            Desc.defaultKey(),
+            Style.EMPTY.withColor(ChatFormatting.GRAY),
+            EnderHandItem::new);
 
     public static final DeferredItem<AEArmorItem>
             ARCANIUM_HELMET =
@@ -170,7 +180,6 @@ public class AEItems {
         REGISTER.register(eventBus);
     }
 
-    // DescKeyを指定するためのもの
     private record Desc(Mode mode, @Nullable String key) {
         enum Mode {
             DEFAULT,

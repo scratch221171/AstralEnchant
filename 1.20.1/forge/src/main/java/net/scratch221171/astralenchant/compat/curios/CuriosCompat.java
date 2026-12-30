@@ -8,5 +8,9 @@ public class CuriosCompat {
     public static void registerCuriosEvents() {
         MinecraftForge.EVENT_BUS.addListener(CuriosEssenceOfEnchantmentHandler::addCurioAttribute);
         MinecraftForge.EVENT_BUS.addListener(CuriosExpanseHandler::addModifier);
+        MinecraftForge.EVENT_BUS.addListener(CuriosExpanseHandler::onCurioChange);
+        MinecraftForge.EVENT_BUS.addListener(CuriosExpanseHandler::onSlotsUpdate);
+        MinecraftForge.EVENT_BUS.addListener(CuriosExpanseHandler::onJoinLevel);
+        MinecraftForge.EVENT_BUS.addListener(CuriosExpanseHandler::onServerTick);
     }
 }

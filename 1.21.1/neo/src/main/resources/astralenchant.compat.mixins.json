@@ -4,9 +4,13 @@
   "package": "net.scratch221171.astralenchant.mixin.compat",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "apothic.ApothEnchantmentHelperMixin",
     "epicfight.AttackAnimationMixin",
     "epicfight.EntityStateAccessor",
-    "epicfight.EpicFightDamageSourceMixin"
+    "epicfight.EpicFightDamageSourceMixin",
+    "ftbultimine.FTBUltimineMixin",
+    "justdirethings.BlockBreakerMixin",
+    "magitech.BlockBreakEventMixin"
   ],
   "client": [
     "client.bettercombat.TargetFinderMixin"

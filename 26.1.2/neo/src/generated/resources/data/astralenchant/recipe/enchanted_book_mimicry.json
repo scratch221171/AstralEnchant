@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mimicry"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "minecraft:cactus",
+    "2": "minecraft:lightning_rod",
+    "3": "minecraft:sweet_berries",
+    "4": "minecraft:magma_block",
+    "5": "minecraft:dragon_breath",
+    "6": "minecraft:powder_snow_bucket",
+    "7": "minecraft:wither_rose",
+    "8": "astralenchant:resonant_vessel",
+    "9": "minecraft:pointed_dripstone"
+  },
+  "pattern": [
+    "123",
+    "456",
+    "789"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:mimicry": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

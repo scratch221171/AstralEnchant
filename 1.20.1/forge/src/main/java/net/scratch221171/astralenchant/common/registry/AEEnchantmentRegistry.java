@@ -13,7 +13,6 @@ import net.scratch221171.astralenchant.common.enchantment.AEEnchantment;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import org.jetbrains.annotations.Nullable;
 
-/** {@link AEEnchantments}の定義をもとに、エンチャントの実体を登録する。 */
 public class AEEnchantmentRegistry {
     public static final DeferredRegister<Enchantment> REGISTER =
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, Constants.MODID);
@@ -28,7 +27,6 @@ public class AEEnchantmentRegistry {
         }
     }
 
-    /** エンチャントの実体。登録が終わる前はnull */
     public static @Nullable Enchantment get(ResourceKey<Enchantment> key) {
         var entry = ENTRIES.get(key);
         return entry != null && entry.isPresent() ? entry.get() : null;

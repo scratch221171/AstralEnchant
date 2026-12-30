@@ -21,8 +21,7 @@ public abstract class AnvilMenuMixin {
     private void astralenchant$wrapCreateResult(Operation<Void> original) {
         var self = (AnvilMenu) (Object) this;
         var stack = self.getSlot(0).getItem();
-        // 1.20.1ではAnvilUpdateEventをキャンセルしても前の完成品が残る。
-        // 左のアイテムを直接入れ替えたときに、古い完成品を取り出せないようにする
+        // 1.20.1ではAnvilUpdateEventをキャンセルしても前の完成品が残る
         if (CurseOfEnchantmentHandler.isCursed(stack)) {
             self.getSlot(self.getResultSlot()).set(ItemStack.EMPTY);
         }
@@ -47,8 +46,8 @@ public abstract class AnvilMenuMixin {
     }
 
     /**
-     * 1.20.1の金床のコストはレア度(最大8)で決まるので、このmodのエンチャントだけ1.21と同じコストに直す。
-     * このmodのエンチャントはすべてVERY_RARE(8、本なら半分の4)なので、比率を掛けるだけで済む。
+     * 1.20.1の金床のコストはレア度で決まる。
+     * このmodのエンチャントはすべてVERY_RARE(8、本なら半分の4)なので、1.21のコストとの比率を掛けるだけで済む
      */
     @Expression("? * ?")
     @ModifyExpressionValue(method = "createResult", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))

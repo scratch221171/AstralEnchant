@@ -49,6 +49,10 @@
       "required": false
     },
     {
+      "id": "astralenchant:mimicry",
+      "required": false
+    },
+    {
       "id": "astralenchant:mystic_remnants",
       "required": false
     },
@@ -66,6 +70,10 @@
     },
     {
       "id": "astralenchant:reactive_armor",
+      "required": false
+    },
+    {
+      "id": "astralenchant:renown",
       "required": false
     },
     {

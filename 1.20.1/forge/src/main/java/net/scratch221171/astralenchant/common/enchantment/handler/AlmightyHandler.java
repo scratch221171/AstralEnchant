@@ -2,7 +2,6 @@ package net.scratch221171.astralenchant.common.enchantment.handler;
 
 import java.util.List;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TieredItem;
@@ -17,11 +16,9 @@ import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.config.ServerConfig;
 
 public class AlmightyHandler {
-    // ツールの種類ごとの代表的なブロック
     private static final List<Block> SAMPLE_BLOCKS =
             List.of(Blocks.STONE, Blocks.DIRT, Blocks.OAK_LOG, Blocks.HAY_BLOCK);
 
-    // Almightyによる適正判定のエントリポイント
     // lv4は万能、lv1~3はティアのみ引き上げ
     public static boolean isAlmightyCorrectTool(ItemStack tool, BlockState state) {
         int level = AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, tool);
@@ -51,20 +48,12 @@ public class AlmightyHandler {
         };
     }
 
-    /**
-     * 壊れて使えなくなったツールの採掘速度かどうか。
-     * 壊れても無くならないツールは、壊れている間は素手より遅くなる。0は別の意味で使うmodがあるので除く。
-     */
+    /** 壊れても無くならないツールは、壊れている間は素手より遅くなる。0は別の意味で使うmodがあるので除く */
     public static boolean isBrokenToolSpeed(float speed) {
         return speed > 0 && speed < 1.0F;
     }
 
-    /**
-     * そのツール自身の採掘速度。
-     * <p>
-     * ティアを持たないツールや、素材ごとに速度を変えているツールもあるため、
-     * 種類ごとの代表的なブロックを掘る速さからも求める。
-     */
+    /** ティアを持たないツールや、素材ごとに速度を変えているツールもあるため、代表的なブロックを掘る速さからも求める */
     private static float getOwnSpeed(ItemStack tool) {
         float speed =
                 tool.getItem() instanceof TieredItem tiered ? tiered.getTier().getSpeed() : 1.0F;
@@ -74,17 +63,24 @@ public class AlmightyHandler {
         return speed;
     }
 
-    // 破壊速度はツール自体の素材依存
+    public static boolean isMiningTool(ItemStack stack) {
+        if (AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, stack) > 0) return true;
+        for (var block : SAMPLE_BLOCKS) {
+            if (stack.getDestroySpeed(block.defaultBlockState()) > 1.0F) return true;
+        }
+        return false;
+    }
+
     public static float getVirtualDestroySpeed(ItemStack tool, BlockState state) {
         return isMineable(state) ? getOwnSpeed(tool) : 1.0F;
     }
 
-    public static float modifyDestroySpeed(float hardness, BlockState state, Player player) {
+    public static float modifyDestroySpeed(float hardness, BlockState state, ItemStack tool) {
         // 採掘中は毎tick呼ばれるので、普通のブロックは真っ先に抜ける
         if (hardness >= 0 || state.getBlock() instanceof GameMasterBlock) return hardness;
         if (!ServerConfig.EnchantmentSettings.Almighty.CAN_BREAK_UNBREAKABLE.getAsBoolean()) return hardness;
-        int level = AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, player.getMainHandItem());
-        if (level < 4) return hardness; // lv1~3では岩盤は破壊不可
+        int level = AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, tool);
+        if (level < 4) return hardness;
         return (float) ServerConfig.EnchantmentSettings.Almighty.UNBREAKABLE_BLOCK_HARDNESS.getAsDouble();
     }
 }

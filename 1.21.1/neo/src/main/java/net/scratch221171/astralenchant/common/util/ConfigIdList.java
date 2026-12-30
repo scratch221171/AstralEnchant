@@ -7,10 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.mdk.config.ConfigEntry;
 
-/**
- * IDを並べた設定項目を、実際に使う形(TagKeyなど)へ変換した結果を使い回す。
- * 設定の中身が変わったときだけ変換し直すので、ゲーム中の設定変更もそのまま反映される。
- */
+/** IDを並べた設定項目を変換した結果を使い回し、設定が変わったときだけ変換し直す */
 public final class ConfigIdList<T> {
     private final String name;
     private final ConfigEntry.ListEntry<String> entry;

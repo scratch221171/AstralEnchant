@@ -19,7 +19,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.scratch221171.astralenchant.common.condition.ConfigCondition;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
-import net.scratch221171.astralenchant.common.loot.MysticRemnantsLootModifier;
 import net.scratch221171.astralenchant.common.registry.*;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.compat.clumps.ClumpsCompat;
@@ -60,9 +59,6 @@ public class AstralEnchant {
     private void registerMisc(RegisterEvent event) {
         event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, helper -> {
             helper.register(ModUtils.loc("config_condition"), ConfigCondition.CODEC);
-        });
-        event.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, helper -> {
-            helper.register(ModUtils.loc("mystic_remnants_loot_modifier"), MysticRemnantsLootModifier.CODEC);
         });
     }
 

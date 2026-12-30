@@ -40,6 +40,7 @@ public class MysticRemnantsEntry extends EnchantmentEntry {
                         - Stray: {4}
                         - Allay: {5}
                         - Vex: {6}
+                        - Enderman: {7}
 
                         The chance is (level\\*5)%%, and the number of rolls differs for each.
                         """,
@@ -51,6 +52,7 @@ public class MysticRemnantsEntry extends EnchantmentEntry {
                         - ストレイ: {4}
                         - アレイ: {5}
                         - ヴェックス: {6}
+                        - エンダーマン: {7}
 
                         確率は(レベル\\*5)%%、ロール数はそれぞれ異なります。
                         """,
@@ -60,7 +62,31 @@ public class MysticRemnantsEntry extends EnchantmentEntry {
                         itemLink(Items.ECHO_SHARD),
                         itemLink(CommonUtil.getAEItem(ID.ROTTEN_BONE)),
                         itemLink(CommonUtil.getAEItem(ID.ALLAY_WING)),
-                        itemLink(CommonUtil.getAEItem(ID.VEX_WING)))));
+                        itemLink(CommonUtil.getAEItem(ID.VEX_WING)),
+                        itemLink(CommonUtil.getAEItem(ID.ENDER_HAND)))));
+
+        page("disabled", () -> BookTextPageModel.create()
+                .withTitle(CommonUtil.getLangKey(key()))
+                .withText(pageText(
+                        """
+                        If {0} is disabled in the config, defeating the enemies yourself drops the following materials even without the enchantment, with the same 5%% chance as level 1.
+                        - {1}
+                        - {2}
+                        - {3}
+                        - {4}
+                        """,
+                        """
+                        　{0}が設定で無効になっている場合は、エンチャントなしで倒しても、次の素材がレベル1と同じ5%%の確率で得られます。
+                        - {1}
+                        - {2}
+                        - {3}
+                        - {4}
+                        """,
+                        translatedName(),
+                        itemLink(CommonUtil.getAEItem(ID.ROTTEN_BONE)),
+                        itemLink(CommonUtil.getAEItem(ID.ALLAY_WING)),
+                        itemLink(CommonUtil.getAEItem(ID.VEX_WING)),
+                        itemLink(CommonUtil.getAEItem(ID.ENDER_HAND)))));
 
         addDetails();
     }

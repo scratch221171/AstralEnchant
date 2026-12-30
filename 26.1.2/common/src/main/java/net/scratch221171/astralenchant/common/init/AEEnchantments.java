@@ -19,7 +19,9 @@ import net.scratch221171.astralenchant.common.util.EnchantmentLookups;
 public class AEEnchantments {
 
     private static final Enchantment.Cost MIN_COST = Enchantment.dynamicCost(100, 10);
-    private static final Enchantment.Cost MAX_COST = Enchantment.dynamicCost(150, 10);
+
+    /** タグを見ずに全エンチャントから抽選するmodでも選ばれないよう、必ず最小値より小さくする。砥石の経験値などは最小値だけで決まる */
+    private static final Enchantment.Cost MAX_COST = Enchantment.constantCost(0);
 
     private static final HashMap<ResourceKey<Enchantment>, Function<EnchantmentLookups, Enchantment.Builder>> LIST =
             new HashMap<>();
@@ -220,7 +222,29 @@ public class AEEnchantments {
                                     MIN_COST,
                                     MAX_COST,
                                     32,
-                                    EquipmentSlotGroup.FEET)));
+                                    EquipmentSlotGroup.FEET))),
+            MIMICRY =
+                    create(
+                            ID.MIMICRY,
+                            lookups -> Enchantment.enchantment(Enchantment.definition(
+                                    lookups.items().getOrThrow(ItemTags.WEAPON_ENCHANTABLE),
+                                    1,
+                                    3,
+                                    MIN_COST,
+                                    MAX_COST,
+                                    32,
+                                    EquipmentSlotGroup.MAINHAND))),
+            RENOWN =
+                    create(
+                            ID.RENOWN,
+                            lookups -> Enchantment.enchantment(Enchantment.definition(
+                                    lookups.items().getOrThrow(ItemTags.HEAD_ARMOR_ENCHANTABLE),
+                                    1,
+                                    3,
+                                    MIN_COST,
+                                    MAX_COST,
+                                    16,
+                                    EquipmentSlotGroup.HEAD)));
 
     private static ResourceKey<Enchantment> create(
             String name, Function<EnchantmentLookups, Enchantment.Builder> func) {

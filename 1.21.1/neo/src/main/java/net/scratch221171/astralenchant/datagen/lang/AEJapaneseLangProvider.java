@@ -20,7 +20,6 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
     protected void addTranslations() {
         add("modmenu.descriptionTranslation.astralenchant", "まだ見ぬエンチャントを求めて...");
 
-        // アイテム
         addItem(AEItems.ENCHANTMENT_SHARD, "エンチャントの欠片");
         addItemWithDesc(AEItems.ARCANE_QUARTZ, "アーケインクォーツ", "おそらくクォーツではない");
         addItemWithDesc(AEItems.GROWN_ARCANE_QUARTZ, "成長したアーケインクォーツ", "正確に言えばクォーツではない");
@@ -37,6 +36,8 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addItemWithDesc(AEItems.ALLAY_WING, "アレイの羽", "なんと非人道的な！");
         addItem(AEItems.VEX_WING, "ヴェックスの羽");
         addItemWithDesc(AEItems.ENCHANTMENT_SEEDS, "エンチャントの種", "プレイヤーのエンチャントシードをリセットします。");
+        addItemWithDesc(AEItems.ENDER_HAND, "エンダーハンド", "満腹度を消費して、見ている場所へ瞬間移動します。しゃがむと壁の向こうへ抜けます。");
+        add("item." + Constants.MODID + ".ender_hand.too_hungry", "満腹度が足りません！");
 
         addItem(AEItems.ARCANIUM_HELMET, "アルカニウムのヘルメット");
         addItem(AEItems.ARCANIUM_CHESTPLATE, "アルカニウムのチェストプレート");
@@ -44,7 +45,6 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addItem(AEItems.ARCANIUM_BOOTS, "アルカニウムのブーツ");
         add("armorMaterial." + Constants.MODID + ".arcanium.desc", "アイテムが壊れると、付いていたエンチャントが本としてドロップします。");
 
-        // ブロック
         addBlock(AEBlocks.ARCANIUM_BLOCK, "アルカニウムブロック");
         addBlock(AEBlocks.ENCHANTERS_WORKBENCH, "エンチャンターのワークベンチ");
         add("container." + Constants.MODID + ".enchanters_workbench", "エンチャントの切り替え");
@@ -52,7 +52,6 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         add("gui." + Constants.MODID + ".enchanters_workbench.locked_conflict", "他のエンチャントと競合しています！");
         add("container.enchanters_workbench.cost", "エンチャント変更コスト：%1$s");
 
-        // エンチャント
         addEnchantmentWithDesc(AEEnchantments.NULLIFICATION, "帰無", "攻撃が真のダメージを与えるようにします。");
         addEnchantmentWithDesc(AEEnchantments.LAST_STAND, "ラストスタンド", "経験値を消費して死を回避します。");
         addEnchantmentWithDesc(
@@ -72,28 +71,24 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addEnchantmentWithDesc(AEEnchantments.ALMIGHTY, "オールマイティ", "ツールの採掘レベルを増加させ、全てのブロックに対して適正にします。");
         addEnchantmentWithDesc(AEEnchantments.CURSE_OF_INTANGIBILITY, "無実体の呪い", "ブロックを貫通します。");
         addEnchantmentWithDesc(AEEnchantments.OVER_MENDING, "過修繕", "経験値オーブを追加の耐久値に変換します。");
+        addEnchantmentWithDesc(AEEnchantments.MIMICRY, "擬写", "これまでに受けたダメージの種類を真似て、追撃を与えます。");
+        addEnchantmentWithDesc(AEEnchantments.RENOWN, "威名", "達成した進捗の数に応じて、弱いモブが襲ってこなくなります。");
 
-        // attribute
         addAttributeWithDesc(AEAttributes.COOLDOWN_DURATION, "クールダウン時間", "アイテム使用のクールダウン時間の倍率");
         addAttributeWithDesc(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER, "満腹度上限", "満腹度の上限の倍率");
 
-        // データコンポーネント
         add("item.disabled_enchantments", "無効化されたエンチャント: %s個");
         add("item.extra_durability", "追加の耐久値: ");
 
-        // クリエタブ
         add("itemGroup." + Constants.MODID + ".main", "Astral Enchant");
         add("itemGroup." + Constants.MODID + ".enchantment", "Astral Enchant - エンチャント");
 
-        // 進捗
         addAdvancementWithDesc(ID.ROOT, "Astral Enchant", "あなたも今日からエンチャンター！");
         addAdvancementWithDesc(ID.ENCHANTMENT_VESSEL, "奇妙な魔導書", "エンチャントの依代を手に入れる。素晴らしいエンチャントを作ろう！");
         addAdvancementWithDesc(ID.BUDDING_ARCANIUM_INGOT, "成長する結晶", "芽生えたアメジストブロックを回収し、アルカニウムインゴットに埋め込む。");
         addAdvancementWithDesc(ID.RESONANT_VESSEL, "神秘的な魔導書", "残響の依代を手に入れる。より素晴らしいエンチャントを作ろう！");
         addAdvancementWithDesc(ID.ENCHANTERS_WORKBENCH, "こいつを待ってたぜ", "エンチャンターのワークベンチを作る。自由に切り替えよう！");
 
-        // 設定
-        // Server
         addConfig("enchantment_settings", "エンチャントの設定");
         addConfigWithDesc(ConfigID.EXTRA_TAG, "適用されるダメージタグ", "攻撃に適用されるタグを管理します。無効な値が存在する場合はデフォルト値が使用されます。");
         addConfigWithDesc(
@@ -116,7 +111,10 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addConfigWithDesc(ConfigID.SAVE_BLOCK_ENTITY, "ブロックエンティティを保存", "チェストのようなブロックエンティティの中身を含めてアイテム化します。");
         addConfigWithDesc(ConfigID.SAVE_BLOCK_STATE, "ブロック状態を保存", "向きなどのブロックの状態を含めてアイテム化します。");
         addConfigWithDesc(ConfigID.BLACKLIST, "ブラックリスト", "オーバーロードの対象から除外します。");
-        addConfigWithDesc(ConfigID.BASE_SLOTS_ONLY, "基本スロットのみ", "オフにすると、アイテムを入れ子状態にすることでスロットを際限なく増やせます。");
+        addConfigWithDesc(
+                ConfigID.STACKABLE,
+                "重複可能",
+                "オフの場合、同じ種類のスロットの中で最もレベルの高いものだけが効果を発揮します。オンにすると、入れ子状態にすることでスロットを際限なく増やせます。");
         addConfigWithDesc(ConfigID.DISABLED_TAG, "消去されるダメージタグ", "自身への攻撃から消去されるタグを管理します。無効な値が存在する場合はデフォルト値が使用されます。");
         addConfigWithDesc(ConfigID.HIDE_NAME, "アイテムの名前を隠す", "オフにすると、一部のツールチップ装飾modとの互換性が向上する場合があります。");
         addConfigWithDesc(
@@ -127,10 +125,17 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
                 ConfigID.CAN_BREAK_UNBREAKABLE, "破壊不能ブロックを破壊可能", "レベル4で岩盤などを破壊できます。プレイヤー以外が使ったときの効果は保証できません。");
         addConfigWithDesc(ConfigID.UNBREAKABLE_BLOCK_HARDNESS, "破壊不能なブロックの硬さ", "岩盤など破壊不能なブロックを採掘する際に適用される硬さ。");
 
-        // Common
+        addConfigWithDesc(ConfigID.DAMAGE_RATIO, "追撃のダメージ割合", "元の攻撃のダメージに対する、追撃1回あたりのダメージの割合。");
+        addConfigWithDesc(ConfigID.TYPES_PER_LEVEL, "レベルごとの種類数", "レベルnのとき、最近受けた順に n * (種類数) 種類までが追撃に使われます。");
+        addConfigWithDesc(
+                ConfigID.HEALTH_DIVISOR, "最大体力の除数", "レベルnのとき、襲ってこなくなるモブの最大体力の上限は以下の計算式で表されます：n * (進捗の数)^2 / (除数)");
+        addConfig("item_settings", "アイテムの設定");
+        addConfig(ConfigID.ENDER_HAND, "エンダーハンド");
+        addConfigWithDesc(ConfigID.BLOCKS_PER_FOOD, "満腹度1あたりの距離", "満腹度1で移動できるブロック数。端数は切り上げられます。");
+        addConfigWithDesc(ConfigID.COOLDOWN_TICKS, "クールダウン（tick）", "再び使えるようになるまでの時間。20で1秒です。");
+
         addConfigWithDesc("enchantment_toggling", "エンチャントの切り替え", "サーバーの再起動が必要です！");
 
-        // Client
         addConfigWithDesc("food_level_display", "満腹度表示", "appleskinと互換性があります！");
         addConfigWithDesc(ConfigID.DISPLAY_CONDITION, "表示条件", "ALWAYS: 常に表示 CONDITIONAL: 満腹度上限倍率が1以外のとき表示 NEVER: 非表示");
         addConfigWithDesc(ConfigID.SHOW_CAP, "上限を表示", "パーセンテージ表示の場合は無視されます！");

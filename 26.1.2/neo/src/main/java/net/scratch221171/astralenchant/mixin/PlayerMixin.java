@@ -1,8 +1,11 @@
 package net.scratch221171.astralenchant.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.ItemCooldowns;
+import net.scratch221171.astralenchant.common.init.AEEnchantments;
+import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.common.util.IPlayerAccessor;
 import net.scratch221171.astralenchant.common.util.IPlayerExtension;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,6 +31,13 @@ public abstract class PlayerMixin implements IPlayerExtension {
         var self = (Player) (Object) this;
         ((IPlayerAccessor) this.getCooldowns()).astralenchant$setPlayer(self);
         ((IPlayerAccessor) this.getFoodData()).astralenchant$setPlayer(self);
+    }
+
+    /** 狭い所で匍匐になるのを防ぐ */
+    @ModifyReturnValue(method = "canPlayerFitWithinBlocksAndEntitiesWhen", at = @At("RETURN"))
+    private boolean astralenchant$ignoreBlocks(boolean fits) {
+        var self = (Player) (Object) this;
+        return fits || self.noPhysics && AEUtil.isEquippedWith(AEEnchantments.CURSE_OF_INTANGIBILITY, self);
     }
 
     @Override

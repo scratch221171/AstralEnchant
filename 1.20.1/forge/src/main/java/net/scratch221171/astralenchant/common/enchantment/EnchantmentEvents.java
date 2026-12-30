@@ -3,10 +3,16 @@ package net.scratch221171.astralenchant.common.enchantment;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.GrindstoneEvent;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityTeleportEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -18,14 +24,12 @@ import net.scratch221171.astralenchant.common.enchantment.handler.CurseOfEnchant
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.FeatherTouchHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.LastStandHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.RenownHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
+import net.scratch221171.astralenchant.common.util.WeaponUtil;
 
-/**
- * エンチャントの効果に関するイベント。
- * 無敵判定は{@code EntityMixin}、ブロックのドロップは{@code BlockMixin}、
- * エンチャントレベルの増減は{@code ItemStackMixin}から直接呼び出す(1.20.1には対応するイベントが無いため)。
- */
 @Mod.EventBusSubscriber(modid = Constants.MODID)
 public class EnchantmentEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -45,7 +49,14 @@ public class EnchantmentEvents {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END) FeatherTouchHandler.clearCache();
+        if (e.phase != TickEvent.Phase.END) return;
+        FeatherTouchHandler.clearCache();
+        MimicryHandler.strike();
+    }
+
+    @SubscribeEvent
+    public static void onEnderTeleport(EntityTeleportEvent.EnderEntity e) {
+        MimicryHandler.preventDodge(e);
     }
 
     @SubscribeEvent
@@ -58,9 +69,41 @@ public class EnchantmentEvents {
         NullificationHandler.spawnParticles(e);
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingAttack(LivingAttackEvent e) {
+        MimicryHandler.prepare(e);
+    }
+
+    // 他のmodがダメージを変えたり無効にしたりした後の結果を使う
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDamage(LivingDamageEvent e) {
+        MimicryHandler.learn(e);
+        MimicryHandler.confirm(e);
+    }
+
+    @SubscribeEvent
+    public static void onChangeTarget(LivingChangeTargetEvent e) {
+        RenownHandler.preventTargeting(e);
+    }
+
+    @SubscribeEvent
+    public static void onAdvancementEarn(AdvancementEvent.AdvancementEarnEvent e) {
+        RenownHandler.forgetCount(e);
+    }
+
+    @SubscribeEvent
+    public static void onAdvancementProgress(AdvancementEvent.AdvancementProgressEvent e) {
+        RenownHandler.forgetCount(e);
+    }
+
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent e) {
+        RenownHandler.forgetCount(e);
+    }
+
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
-        NullificationHandler.markProjectile(e);
+        WeaponUtil.markProjectile(e);
         FeatherTouchHandler.recordOwnDrop(e);
     }
 

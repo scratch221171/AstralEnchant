@@ -17,7 +17,7 @@ public class FeatherTouchEntryRedirectEntry extends AEEntryProvider {
 
     @Override
     protected void generatePages() {
-        // この版のModonomiconは別の記事を直接開けないため、リンクだけのページを置く
+        // この版のModonomiconは別の記事を直接開けない
         page("link", () -> BookTextPageModel.create()
                 .withTitle(CommonUtil.getLangKey(AEEnchantments.FEATHER_TOUCH))
                 .withText(pageText(

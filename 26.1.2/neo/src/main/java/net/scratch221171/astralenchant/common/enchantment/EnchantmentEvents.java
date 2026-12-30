@@ -5,12 +5,17 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.GrindstoneEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -18,6 +23,7 @@ import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.enchantment.handler.*;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
+import net.scratch221171.astralenchant.common.util.WeaponUtil;
 
 @EventBusSubscriber(modid = Constants.MODID)
 public class EnchantmentEvents {
@@ -44,13 +50,19 @@ public class EnchantmentEvents {
 
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
-        NullificationHandler.markProjectile(e);
+        WeaponUtil.markProjectile(e);
         FeatherTouchHandler.recordOwnDrop(e);
     }
 
     @SubscribeEvent
     private static void onTickPost(ServerTickEvent.Post e) {
         FeatherTouchHandler.clearCache(e);
+        MimicryHandler.strike(e);
+    }
+
+    @SubscribeEvent
+    private static void onEnderTeleport(EntityTeleportEvent.EnderEntity e) {
+        MimicryHandler.preventDodge(e);
     }
 
     @SubscribeEvent
@@ -65,11 +77,38 @@ public class EnchantmentEvents {
         ((IDamageSourceExtension) e.getSource()).astralenchant$clearTagOverrides();
         NullificationHandler.recheckInvulnerability(e);
         ReactiveArmorHandler.disableDamageTag(e);
+        MimicryHandler.disableProjectileTag(e);
     }
 
     @SubscribeEvent
     private static void onIncomingDamage(LivingIncomingDamageEvent e) {
         NullificationHandler.spawnParticles(e);
+    }
+
+    @SubscribeEvent
+    private static void onDamagePost(LivingDamageEvent.Post e) {
+        MimicryHandler.learn(e);
+        MimicryHandler.prepare(e);
+    }
+
+    @SubscribeEvent
+    private static void onChangeTarget(LivingChangeTargetEvent e) {
+        RenownHandler.preventTargeting(e);
+    }
+
+    @SubscribeEvent
+    private static void onAdvancementEarn(AdvancementEvent.AdvancementEarnEvent e) {
+        RenownHandler.forgetCount(e);
+    }
+
+    @SubscribeEvent
+    private static void onAdvancementProgress(AdvancementEvent.AdvancementProgressEvent e) {
+        RenownHandler.forgetCount(e);
+    }
+
+    @SubscribeEvent
+    private static void onDatapackSync(OnDatapackSyncEvent e) {
+        RenownHandler.forgetCount(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

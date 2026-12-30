@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 @Mixin(targets = "yesman.epicfight.api.animation.types.AttackAnimation", remap = false)
 public class AttackAnimationMixin {
 
-    /** 今の一振りで、すでに誰かに触れたプレイヤー。アニメーションは全員で共有されるため、ここで区別する */
+    /** アニメーションは全員で共有されるため、プレイヤーごとに覚えておく */
     @Unique private static final Set<LivingEntity> astralenchant$CONNECTED = Collections.newSetFromMap(new WeakHashMap<>());
 
     @ModifyExpressionValue(
@@ -50,7 +50,7 @@ public class AttackAnimationMixin {
         }
 
         if (!prev.astralenchant$attacking()) astralenchant$CONNECTED.remove(player);
-        // 落ちているアイテムなど、攻撃できないものにも触れるので除いて考える
+        // 落ちているアイテムなど、攻撃できないものにも触れる
         if (colliding.stream()
                 .anyMatch(entity -> (entity instanceof LivingEntity || entity instanceof PartEntity<?>)
                         && entity != player

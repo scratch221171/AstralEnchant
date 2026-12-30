@@ -37,7 +37,6 @@ public final class DataGenerators {
         Constants.LOGGER.info("Loading DataGenerators");
         var generator = event.getGenerator();
 
-        // Server
         event.createDatapackRegistryObjects(
                 new RegistrySetBuilder().add(Registries.ENCHANTMENT, AEEnchantmentBootstrap::bootstrap),
                 AEEnchantmentBootstrap::applyConditions);
@@ -62,7 +61,6 @@ public final class DataGenerators {
         event.createProvider(AEEntityTypeTagsProvider::new);
         event.createBlockAndItemTags(AEBlockTagsProvider::new, AEItemTagsProvider::new);
 
-        // Modonomicon
         var enUsCache = new AEEnglishLangProvider(generator.getPackOutput());
         var jaJpCache = new AEJapaneseLangProvider(generator.getPackOutput());
 
@@ -72,7 +70,6 @@ public final class DataGenerators {
                 new ResearchCache(),
                 new EnchantersGuideBook(enUsCache, jaJpCache)));
 
-        // Client
         event.createProvider(AEModelProvider::new);
         event.createProvider(AEEquipmentAssetProvider::new);
 

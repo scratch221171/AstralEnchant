@@ -47,8 +47,9 @@ public record DisabledEnchantments(List<Entry> entries) {
     }
 
     public DisabledEnchantments with(ResourceKey<Enchantment> key, int level) {
-        if (get(key).isPresent()) return this;
-        List<Entry> list = new ArrayList<>(entries);
+        var existing = get(key);
+        if (existing.isPresent() && existing.get().level() >= level) return this;
+        List<Entry> list = new ArrayList<>(without(key).entries);
         list.add(new Entry(key, level));
         return new DisabledEnchantments(List.copyOf(list));
     }

@@ -19,6 +19,7 @@ import net.scratch221171.astralenchant.ModUtils;
 import net.scratch221171.astralenchant.common.item.AEItem;
 import net.scratch221171.astralenchant.common.item.ArcaniumArmorItem;
 import net.scratch221171.astralenchant.common.item.EnchantmentSeedsItem;
+import net.scratch221171.astralenchant.common.item.EnderHandItem;
 import net.scratch221171.astralenchant.common.util.CommonUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -64,6 +65,13 @@ public class AEItems {
             Desc.defaultKey(),
             Style.EMPTY.withColor(ChatFormatting.GRAY),
             EnchantmentSeedsItem::new);
+
+    public static final DeferredItem<EnderHandItem> ENDER_HAND = registerAEItem(
+            ID.ENDER_HAND,
+            UnaryOperator.identity(),
+            Desc.defaultKey(),
+            Style.EMPTY.withColor(ChatFormatting.GRAY),
+            EnderHandItem::new);
 
     public static final DeferredItem<ArcaniumArmorItem>
             ARCANIUM_HELMET = registerArcaniumArmor(ID.ARCANIUM_HELMET, ArmorType.HELMET),
@@ -114,7 +122,6 @@ public class AEItems {
         REGISTER.register(eventBus);
     }
 
-    // DescKeyを指定するためのもの
     private record Desc(Mode mode) {
         enum Mode {
             DEFAULT,

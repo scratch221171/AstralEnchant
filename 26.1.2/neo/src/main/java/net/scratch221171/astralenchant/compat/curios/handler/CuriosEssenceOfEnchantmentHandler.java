@@ -16,7 +16,7 @@ public class CuriosEssenceOfEnchantmentHandler {
 
         for (var entry : modifiers) {
             var slotType = entry.slotType();
-            // 同じidのmodifierが別の種類のスロットにも付いていることがあるので、idにスロット名を含める
+            // 同じidのmodifierが別の種類のスロットにも付いていることがある
             String slotName = String.join("_", slotType.id()).replaceAll("[^a-z0-9/._-]", "_");
             EssenceOfEnchantmentHandler.addModifier(
                     stack,

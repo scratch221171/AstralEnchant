@@ -114,8 +114,7 @@ public class ServerConfig {
         public static final class Expanse {
             private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
 
-            public static final ConfigEntry.BooleanEntry BASE_SLOTS_ONLY =
-                    BUILDER.define(ConfigID.BASE_SLOTS_ONLY, true);
+            public static final ConfigEntry.BooleanEntry STACKABLE = BUILDER.define(ConfigID.STACKABLE, false);
 
             public static final ConfigEntries ENTRIES = BUILDER.build();
         }
@@ -173,6 +172,56 @@ public class ServerConfig {
 
             public static final ConfigEntry.DoubleEntry UNBREAKABLE_BLOCK_HARDNESS =
                     BUILDER.defineInRange(ConfigID.UNBREAKABLE_BLOCK_HARDNESS, 100.0, 0.0, Double.MAX_VALUE);
+
+            public static final ConfigEntries ENTRIES = BUILDER.build();
+        }
+
+        public static final ConfigEntries MIMICRY =
+                BUILDER.comment("Mimicry").category(ConfigID.MIMICRY, Mimicry.ENTRIES);
+
+        public static final class Mimicry {
+            private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
+
+            public static final ConfigEntry.DoubleEntry DAMAGE_RATIO =
+                    BUILDER.defineInRange(ConfigID.DAMAGE_RATIO, 0.1, 0.0, Double.MAX_VALUE);
+
+            public static final ConfigEntry.IntEntry TYPES_PER_LEVEL =
+                    BUILDER.defineInRange(ConfigID.TYPES_PER_LEVEL, 3, 0, 1000);
+
+            public static final ConfigEntries ENTRIES = BUILDER.build();
+        }
+
+        public static final ConfigEntries RENOWN = BUILDER.comment("Renown").category(ConfigID.RENOWN, Renown.ENTRIES);
+
+        public static final class Renown {
+            private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
+
+            public static final ConfigEntry.DoubleEntry HEALTH_DIVISOR =
+                    BUILDER.defineInRange(ConfigID.HEALTH_DIVISOR, 400.0, 0.01, Double.MAX_VALUE);
+
+            public static final ConfigEntries ENTRIES = BUILDER.build();
+        }
+
+        public static final ConfigEntries ENTRIES = BUILDER.build();
+    }
+
+    public static final ConfigEntries ITEM_SETTINGS =
+            BUILDER.comment("Item Settings").category("item_settings", ItemSettings.ENTRIES);
+
+    public static final class ItemSettings {
+        private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
+
+        public static final ConfigEntries ENDER_HAND =
+                BUILDER.comment("Ender Hand").category(ConfigID.ENDER_HAND, EnderHand.ENTRIES);
+
+        public static final class EnderHand {
+            private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
+
+            public static final ConfigEntry.DoubleEntry BLOCKS_PER_FOOD =
+                    BUILDER.defineInRange(ConfigID.BLOCKS_PER_FOOD, 10.0, 0.01, Double.MAX_VALUE);
+
+            public static final ConfigEntry.IntEntry COOLDOWN_TICKS =
+                    BUILDER.defineInRange(ConfigID.COOLDOWN_TICKS, 20, 0, 72000);
 
             public static final ConfigEntries ENTRIES = BUILDER.build();
         }

@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.mimicry.desc",
+  "icon": {
+    "id": "minecraft:pointed_dripstone"
+  },
+  "id": "astralenchant:enchantment/mimicry",
+  "name": "enchantment.astralenchant.mimicry",
+  "sort_number": 18,
+  "x": 0,
+  "y": 0
+}

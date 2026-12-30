@@ -13,7 +13,8 @@ public class AELootTables {
             ECHO_SHARD = create(ID.ENTITIES_ECHO_SHARD),
             ROTTEN_BONE = create(ID.ENTITIES_ROTTEN_BONE),
             ALLAY_WING = create(ID.ENTITIES_ALLAY_WING),
-            VEX_WING = create(ID.ENTITIES_VEX_WING);
+            VEX_WING = create(ID.ENTITIES_VEX_WING),
+            ENDER_HAND = create(ID.ENTITIES_ENDER_HAND);
 
     private static ResourceKey<LootTable> create(String id) {
         return ResourceKey.create(Registries.LOOT_TABLE, ModUtils.loc(id));

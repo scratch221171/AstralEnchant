@@ -20,12 +20,16 @@
     "ExperienceOrbMixin",
     "FoodDataMixin",
     "IExperienceOrbAccessor",
+    "ILivingEntityAccessor",
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
     "PlayerMixin"
   ],
   "client": [
+    "client.ClientTextTooltipAccessor",
+    "client.FontMixin",
+    "client.GuiGraphicsMixin",
     "client.LocalPlayerMixin",
     "client.MinecraftMixin",
     "compat.client.appleskin.HUDOverlayHandlerAccessor",

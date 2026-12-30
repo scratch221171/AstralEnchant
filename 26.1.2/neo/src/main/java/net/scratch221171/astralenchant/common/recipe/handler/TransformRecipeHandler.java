@@ -21,7 +21,6 @@ public class TransformRecipeHandler {
     private static final int REQUIRED_TIME = 20;
 
     public static void handle(EntityTickEvent event) {
-        // 全エンティティで毎tick呼ばれるので、対象のアイテム以外を最初に除く
         if (!(event.getEntity() instanceof ItemEntity itemEntity)) return;
         var stack = itemEntity.getItem();
         if (!stack.is(AEItems.LAVAPROOF_ARCANE_QUARTZ)) return;
@@ -55,7 +54,8 @@ public class TransformRecipeHandler {
                 level.sendParticles(ParticleTypes.LAVA, x, y, z, 1, 0, 0, 0, 1);
                 level.playSound(null, x, y, z, SoundEvents.GENERIC_BURN, SoundSource.AMBIENT, 0.3f, 1);
 
-                stack.setCount(stack.getCount() - number);
+                // 中身を直接減らすと、プレイヤーから見える個数が変わらない
+                itemEntity.setItem(stack.copyWithCount(stack.getCount() - number));
             } else {
                 nbt.putInt(NBT_KEY_TIME, currentTime);
             }

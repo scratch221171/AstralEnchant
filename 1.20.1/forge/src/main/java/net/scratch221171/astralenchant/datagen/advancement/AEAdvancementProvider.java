@@ -84,7 +84,6 @@ public class AEAdvancementProvider extends ForgeAdvancementProvider {
         }
     }
 
-    /** itemを手に入れると達成する進捗。itemはアイコンにもなる */
     private static Advancement createChild(
             Advancement parent,
             String id,

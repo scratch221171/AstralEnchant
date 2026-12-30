@@ -17,7 +17,6 @@ public class ArcaniumArmorItem extends AEArmorItem {
         super(properties, descKey, style);
     }
 
-    /** 防具としての性質と、部位ごとの追加属性を設定する */
     public static Properties applyArmor(Properties properties, ArmorType type) {
         return properties
                 .humanoidArmor(AEArmorMaterials.ARCANIUM, type)

@@ -21,12 +21,11 @@ import net.scratch221171.astralenchant.common.enchantment.EnchantmentToggles;
 import net.scratch221171.astralenchant.common.registry.AEEnchantmentRegistry;
 
 public class AEUtil {
-    /** エンチャントの実体。登録が終わる前や、設定で無効なときは空 */
+    /** 登録が終わる前や、設定で無効なときは空 */
     public static Optional<Enchantment> getEnchantment(ResourceKey<Enchantment> key) {
         return Optional.ofNullable(AEEnchantmentRegistry.get(key)).filter(EnchantmentToggles::isEnabled);
     }
 
-    /** 装備しているもののうち、最も高いレベル */
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, LivingEntity entity) {
         int max = 0;
         if (AEEnchantmentRegistry.get(key) instanceof AEEnchantment enchantment) {
@@ -37,10 +36,7 @@ public class AEUtil {
         return max;
     }
 
-    /**
-     * {@link #getEnchantmentLevel(ResourceKey, LivingEntity)} が1以上かどうかを調べる。
-     * 毎tickや攻撃のたびに呼ぶ処理のため、効果のあるスロットだけを見て、見つかり次第終わる。
-     */
+    /** 毎tickや攻撃のたびに呼ばれるので、見つかり次第終わる */
     public static boolean isEquippedWith(ResourceKey<Enchantment> key, LivingEntity entity) {
         if (!(AEEnchantmentRegistry.get(key) instanceof AEEnchantment enchantment)) return false;
         for (EquipmentSlot slot : enchantment.activeSlots()) {
@@ -49,7 +45,7 @@ public class AEUtil {
         return false;
     }
 
-    // Overloadなどによる増減も含めたエンチャントレベルを取得する(増減と設定による無効化はItemStackMixinで行う)
+    // 過負荷などによる増減と設定による無効化は、ItemStackMixinで反映される
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, ItemStack stack) {
         var enchantment = AEEnchantmentRegistry.get(key);
         return enchantment == null ? 0 : getEnchantmentLevel(enchantment, stack);
@@ -59,7 +55,6 @@ public class AEUtil {
         return stack.isEmpty() || !stack.hasTag() ? 0 : stack.getEnchantmentLevel(enchantment);
     }
 
-    /** エンチャントの本に入っているエンチャントのレベル。本以外では常に0 */
     public static int getStoredEnchantmentLevel(ResourceKey<Enchantment> key, ItemStack stack) {
         if (!stack.is(Items.ENCHANTED_BOOK)) return 0;
         return getEnchantment(key)
@@ -73,7 +68,6 @@ public class AEUtil {
                 : ForgeRegistries.ENCHANTMENTS.getResourceKey(enchantment).orElse(null);
     }
 
-    /** 名前から決まる、属性修飾子のID。同じ名前なら常に同じIDになる */
     public static UUID modifierId(String name) {
         return UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
     }

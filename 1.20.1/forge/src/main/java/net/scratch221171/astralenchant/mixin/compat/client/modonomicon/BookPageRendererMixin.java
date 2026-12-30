@@ -53,7 +53,6 @@ public abstract class BookPageRendererMixin {
         pose.popPose();
     }
 
-    // リンクなどの当たり判定も、縮めた文字に合わせる
     @WrapMethod(method = "getClickedComponentStyleAtForTextHolder", require = 0)
     private Style astralenchant$hitShrunkText(
             BookTextHolder text, int x, int y, int width, double mouseX, double mouseY, Operation<Style> original) {

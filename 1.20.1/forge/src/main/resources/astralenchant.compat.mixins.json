@@ -4,9 +4,12 @@
   "package": "net.scratch221171.astralenchant.mixin.compat",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "apotheosis.RealEnchantmentHelperMixin",
     "epicfight.AttackAnimationMixin",
     "epicfight.EntityStateAccessor",
     "epicfight.EpicFightDamageSourceMixin",
+    "ftbultimine.FTBUltimineMixin",
+    "justdirethings.BlockBreakerMixin",
     "tconstruct.ToolDamageUtilMixin",
     "universalenchants.ModEnchantCommandMixin"
   ],

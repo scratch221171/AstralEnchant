@@ -8,13 +8,9 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.config.CommonConfig;
 
-/**
- * 設定によるエンチャントの有効・無効。
- * 1.20.1ではエンチャントの登録を設定で取りやめることができないため、無効なものは登録したまま、
- * 効果と入手方法だけを無くす。
- */
+/** 1.20.1では設定によって登録を取りやめることができないので、登録したまま効果と入手方法だけを無くす */
 public final class EnchantmentToggles {
-    /** 共通設定は登録より後に読み込まれるので、それまでは既定値(有効)として扱う */
+    /** 共通設定は登録より後に読み込まれる */
     private static volatile boolean configLoaded = false;
 
     private EnchantmentToggles() {}
@@ -24,7 +20,6 @@ public final class EnchantmentToggles {
     }
 
     public static boolean isEnabled(ResourceKey<Enchantment> key) {
-        // 拡張はCuriosのスロットを増やすエンチャントなので、Curiosが無ければ意味がない
         if (key.equals(AEEnchantments.EXPANSE) && !ModList.get().isLoaded("curios")) return false;
         if (!configLoaded) return true;
         var entry = CommonConfig.getConditionEntries().get(key.location().getPath());

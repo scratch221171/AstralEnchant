@@ -22,13 +22,12 @@ public class EssenceOfEnchantmentHandler {
         if (!stack.hasTag() || event.getModifiers().isEmpty()) return;
         int level = getLevel(stack);
         if (level <= 0) return;
-        // 追加しながら回すと壊れるので、元の一覧を写しておく
+        // 追加しながらは回せないので、写しておく
         var modifiers = List.copyOf(event.getModifiers().entries());
         addBonuses(
                 stack, level, modifiers, event::addModifier, event.getSlotType().getName());
     }
 
-    /** modifiersの一つ一つに対して、エンチャントの合計レベルに応じたボーナスを追加する */
     public static void addBonuses(
             ItemStack stack,
             Collection<Map.Entry<Attribute, AttributeModifier>> modifiers,
@@ -51,19 +50,21 @@ public class EssenceOfEnchantmentHandler {
                 * ServerConfig.EnchantmentSettings.EssenceOfEnchantment.MULTIPLIER.getAsDouble()
                 / 100;
         for (var entry : modifiers) {
+            var sentiment = AttributeSentiment.of(entry.getKey());
             var amount =
-                    switch (AttributeSentiment.of(entry.getKey())) {
+                    switch (sentiment) {
                         case POSITIVE -> bonus; // *(1 + a)
                         case NEGATIVE -> -1 + 1 / (bonus + 1); // /(1 + a)
                         case NEUTRAL -> 0;
                     };
             if (amount == 0) continue;
+            // 減らす割合どうしを足すと0以下になりうるので、他の効果をすべて計算した後の値を割る
+            var operation = sentiment == AttributeSentiment.NEGATIVE
+                    ? AttributeModifier.Operation.MULTIPLY_TOTAL
+                    : AttributeModifier.Operation.MULTIPLY_BASE;
             String name = ModUtils.loc("eoe_bonus_" + entry.getValue().getId() + "_" + slotName)
                     .toString();
-            consumer.accept(
-                    entry.getKey(),
-                    new AttributeModifier(
-                            AEUtil.modifierId(name), name, amount, AttributeModifier.Operation.MULTIPLY_BASE));
+            consumer.accept(entry.getKey(), new AttributeModifier(AEUtil.modifierId(name), name, amount, operation));
         }
     }
 

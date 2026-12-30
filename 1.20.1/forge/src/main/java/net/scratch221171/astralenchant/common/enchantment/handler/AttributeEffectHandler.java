@@ -10,7 +10,6 @@ import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.common.util.CommonUtil;
 
-/** 復調や無窮の食欲のような、属性を変化させるエンチャントの効果。1.21以降ではエンチャントのデータだけで実現されている。 */
 public class AttributeEffectHandler {
     private static final List<ResourceKey<Enchantment>> TARGETS = AEEnchantments.getAll().stream()
             .filter(key -> !AEEnchantments.getDefinition(key).attributeEffects().isEmpty())

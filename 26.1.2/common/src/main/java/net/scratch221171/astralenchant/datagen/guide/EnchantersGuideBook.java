@@ -45,9 +45,8 @@ public class EnchantersGuideBook extends SingleBookSubProvider {
 
         return book.withGenerateBookItem(false)
                 .withCustomBookItem(ModUtils.loc(ID.ENCHANTERS_GUIDE))
-                .withTheme(theme -> theme.withLayout(layout -> layout.withBookTextOffsetX(5)
-                        .withBookTextOffsetY(0) // no top offset
-                        .withBookTextOffsetWidth(-5)))
+                .withTheme(theme -> theme.withLayout(layout ->
+                        layout.withBookTextOffsetX(5).withBookTextOffsetY(0).withBookTextOffsetWidth(-5)))
                 .withAllowOpenBooksWithInvalidLinks(true);
     }
 

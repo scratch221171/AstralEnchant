@@ -22,8 +22,7 @@ public class AEEntityLootTableProvider implements LootTableSubProvider {
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        // エンチャントの条件はAELootModifierProvider側で付ける。
-        // ルートテーブルに書くと、設定で神秘の残滓を無効にしたときに読み込みエラーになる
+        // エンチャントの条件をここに書くと、設定で神秘の残滓を無効にしたときに読み込みエラーになる
         output.accept(
                 AELootTables.NETHER_WART,
                 LootTable.lootTable()
@@ -60,5 +59,11 @@ public class AEEntityLootTableProvider implements LootTableSubProvider {
                         .withPool(LootPool.lootPool()
                                 .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
                                 .add(LootItem.lootTableItem(AEItems.VEX_WING.get()))));
+        output.accept(
+                AELootTables.ENDER_HAND,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
+                                .add(LootItem.lootTableItem(AEItems.ENDER_HAND.get()))));
     }
 }

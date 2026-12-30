@@ -10,8 +10,8 @@
     "translate": "enchantment.astralenchant.almighty"
   },
   "max_cost": {
-    "base": 150,
-    "per_level_above_first": 10
+    "base": 0,
+    "per_level_above_first": 0
   },
   "max_level": 4,
   "min_cost": {

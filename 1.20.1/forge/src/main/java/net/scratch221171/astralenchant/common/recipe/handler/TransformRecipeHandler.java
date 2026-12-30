@@ -19,7 +19,6 @@ public class TransformRecipeHandler {
 
     private static final int REQUIRED_TIME = 20;
 
-    /** ドロップしている耐溶岩アーケインクォーツに対して毎tick呼ばれる */
     public static void handle(ItemEntity itemEntity) {
         if (itemEntity.level().isClientSide) return;
         var stack = itemEntity.getItem();
@@ -52,7 +51,8 @@ public class TransformRecipeHandler {
                 level.sendParticles(ParticleTypes.LAVA, x, y, z, 1, 0, 0, 0, 1);
                 level.playSound(null, x, y, z, SoundEvents.GENERIC_BURN, SoundSource.AMBIENT, 0.3f, 1);
 
-                stack.setCount(stack.getCount() - number);
+                // 中身を直接減らすと、プレイヤーから見える個数が変わらない
+                itemEntity.setItem(stack.copyWithCount(stack.getCount() - number));
             } else {
                 nbt.putInt(NBT_KEY_TIME, currentTime);
             }

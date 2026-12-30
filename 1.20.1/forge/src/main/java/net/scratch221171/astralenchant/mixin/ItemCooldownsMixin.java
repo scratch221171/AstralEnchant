@@ -29,7 +29,7 @@ public abstract class ItemCooldownsMixin implements IPlayerAccessor {
         var player = this.astralenchant$player;
         if (player == null || player.level().isClientSide) return ticks;
         var duration = player.getAttribute(AEAttributes.COOLDOWN_DURATION.get());
-        // 属性が無いときは等倍。クールダウンを消してはいけない
+        // 属性が無いときに、クールダウンを消してはいけない
         if (duration == null) return ticks;
         return (int) (ticks * duration.getValue());
     }

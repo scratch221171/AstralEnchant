@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:entity",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "entity_id": "minecraft:enderman",
+  "entity_name": "",
+  "id": "entity",
+  "sort_number": 2,
+  "text": "book.astralenchant.enchanters_guide.progression.ender_hand.entity.text"
+}

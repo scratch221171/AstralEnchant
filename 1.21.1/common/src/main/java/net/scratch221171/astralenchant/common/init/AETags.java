@@ -15,14 +15,11 @@ public final class AETags {
         return ResourceLocation.fromNamespaceAndPath(COMMON, path);
     }
 
-    // Block
     public static final class Blocks {
         public static final TagKey<Block> STORAGE_BLOCKS_ARCANIUM = createBlock(commonId("storage_blocks/arcanium"));
-        /** フェザータッチで壊しても、データを保存せずに通常どおりドロップするブロック */
         public static final TagKey<Block> FEATHER_TOUCH_IGNORED = createBlock(ModUtils.loc("feather_touch_ignored"));
     }
 
-    // Item
     public static final class Items {
         public static final TagKey<Item> GEMS_ARCANE_QUARTZ = createItem(commonId("gems/arcane_quartz"));
         public static final TagKey<Item> GEMS_LUMINITE = createItem(commonId("gems/luminite"));
@@ -33,9 +30,8 @@ public final class AETags {
         public static final TagKey<Item> STORAGE_BLOCKS_ARCANIUM = createItem(commonId("storage_blocks/arcanium"));
     }
 
-    // Entity
     public static final class Entities {
-        /** 手に持った武器から撃ち出され、その武器による攻撃として扱う飛び道具 */
+        /** 手に持った武器による攻撃として扱う飛び道具 */
         public static final TagKey<EntityType<?>> WEAPON_PROJECTILES =
                 TagKey.create(Registries.ENTITY_TYPE, ModUtils.loc("weapon_projectiles"));
     }

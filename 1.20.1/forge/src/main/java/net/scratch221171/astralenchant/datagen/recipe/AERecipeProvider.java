@@ -55,7 +55,6 @@ public class AERecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(@NotNull Consumer<FinishedRecipe> output) {
-        // 精錬
         {
             SimpleCookingRecipeBuilder.smelting(
                             Ingredient.of(Items.ENCHANTED_BOOK),
@@ -76,7 +75,6 @@ public class AERecipeProvider extends RecipeProvider {
                     .save(output, ModUtils.loc(ID.ENCHANTMENT_SHARD + "_blasting"));
         }
 
-        // 素材
         {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.ARCANE_QUARTZ.get(), 2)
                     .requires(AEItems.ENCHANTMENT_SHARD.get())
@@ -260,6 +258,44 @@ public class AERecipeProvider extends RecipeProvider {
                     .unlockedBy(getHasName(AEItems.ALLAY_WING.get()), has(AEItems.ALLAY_WING.get()))
                     .save(output, ModUtils.loc(getPath(Items.BUDDING_AMETHYST)));
 
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.END_PORTAL_FRAME)
+                    .pattern("141")
+                    .pattern("232")
+                    .pattern("222")
+                    .define('1', Items.GREEN_DYE)
+                    .define('2', Items.END_STONE_BRICKS)
+                    .define('3', AEItems.ENDER_HAND.get())
+                    .define('4', Items.HOPPER)
+                    .unlockedBy(getHasName(AEItems.ENDER_HAND.get()), has(AEItems.ENDER_HAND.get()))
+                    .save(output, ModUtils.loc(getPath(Items.END_PORTAL_FRAME)));
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.MYCELIUM, 8)
+                    .pattern("111")
+                    .pattern("121")
+                    .pattern("111")
+                    .define('1', Items.DIRT)
+                    .define('2', AEItems.ROTTEN_BONE.get())
+                    .unlockedBy(getHasName(AEItems.ROTTEN_BONE.get()), has(AEItems.ROTTEN_BONE.get()))
+                    .save(output, ModUtils.loc(getPath(Items.MYCELIUM)));
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.SCULK_SENSOR)
+                    .pattern("131")
+                    .pattern("222")
+                    .define('1', AEItems.ALLAY_WING.get())
+                    .define('2', Items.SCULK)
+                    .define('3', Items.REDSTONE)
+                    .unlockedBy(getHasName(AEItems.ALLAY_WING.get()), has(AEItems.ALLAY_WING.get()))
+                    .save(output, ModUtils.loc(getPath(Items.SCULK_SENSOR)));
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.LIGHT, 8)
+                    .pattern("111")
+                    .pattern("121")
+                    .pattern("111")
+                    .define('1', Items.GLOWSTONE)
+                    .define('2', AEItems.VEX_WING.get())
+                    .unlockedBy(getHasName(AEItems.VEX_WING.get()), has(AEItems.VEX_WING.get()))
+                    .save(output, ModUtils.loc(getPath(Items.LIGHT)));
+
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3)
                     .requires(AEItems.ROTTEN_BONE.get())
                     .unlockedBy(getHasName(AEItems.ROTTEN_BONE.get()), has(AEItems.ROTTEN_BONE.get()))
@@ -287,7 +323,6 @@ public class AERecipeProvider extends RecipeProvider {
                             ModUtils.loc(getPath(Items.VEX_ARMOR_TRIM_SMITHING_TEMPLATE) + "_from_" + ID.VEX_WING));
         }
 
-        // エンチャント本
         {
             enchantedBookRecipe(
                     withConditions(output, new ConfigCondition(ConfigID.NULLIFICATION)),
@@ -426,7 +461,12 @@ public class AERecipeProvider extends RecipeProvider {
                     });
 
             enchantedBookRecipe(
-                    withConditions(output, new ConfigCondition(ConfigID.OVERLOAD)),
+                    // 材料のエンチャントが無効だと作れない
+                    withConditions(
+                            output,
+                            new ConfigCondition(ConfigID.OVERLOAD),
+                            new ConfigCondition(ConfigID.AFFINITY),
+                            new ConfigCondition(ConfigID.ESSENCE_OF_ENCHANTMENT)),
                     AEEnchantments.OVERLOAD,
                     builder -> {
                         var affinity = AEEnchantmentRegistry.get(AEEnchantments.AFFINITY);
@@ -510,7 +550,10 @@ public class AERecipeProvider extends RecipeProvider {
                             .define('4', AEItems.RESONANT_VESSEL.get()));
 
             enchantedBookRecipe(
-                    withConditions(output, new ConfigCondition(ConfigID.CURSE_OF_ENCHANTMENT)),
+                    withConditions(
+                            output,
+                            new ConfigCondition(ConfigID.CURSE_OF_ENCHANTMENT),
+                            new ConfigCondition(ConfigID.CURSE_OF_IGNORANCE)),
                     AEEnchantments.CURSE_OF_ENCHANTMENT,
                     builder -> {
                         var vanishing = Enchantments.VANISHING_CURSE;
@@ -542,7 +585,7 @@ public class AERecipeProvider extends RecipeProvider {
                                 .pattern("141")
                                 .define('1', Tags.Items.TOOLS_FISHING_RODS)
                                 .define('2', enchantedBook(sweeping, 3))
-                                .define('3', Tags.Items.ENDER_PEARLS)
+                                .define('3', AEItems.ENDER_HAND.get())
                                 .define('4', AEItems.ENCHANTMENT_VESSEL.get());
                     });
 
@@ -599,9 +642,40 @@ public class AERecipeProvider extends RecipeProvider {
                                 .define('4', enchantedBook(depth_strider, 3))
                                 .define('5', AEItems.RESONANT_VESSEL.get());
                     });
+
+            enchantedBookRecipe(
+                    withConditions(output, new ConfigCondition(ConfigID.MIMICRY)),
+                    AEEnchantments.MIMICRY,
+                    builder -> builder.unlockedBy(
+                                    getHasName(AEItems.RESONANT_VESSEL.get()), has(AEItems.RESONANT_VESSEL.get()))
+                            .pattern("123")
+                            .pattern("456")
+                            .pattern("789")
+                            .define('1', Items.CACTUS)
+                            .define('2', Items.LIGHTNING_ROD)
+                            .define('3', Items.SWEET_BERRIES)
+                            .define('4', Items.MAGMA_BLOCK)
+                            .define('5', Items.DRAGON_BREATH)
+                            .define('6', Items.POWDER_SNOW_BUCKET)
+                            .define('7', Items.WITHER_ROSE)
+                            .define('8', AEItems.RESONANT_VESSEL.get())
+                            .define('9', Items.POINTED_DRIPSTONE));
+
+            enchantedBookRecipe(
+                    withConditions(output, new ConfigCondition(ConfigID.RENOWN)),
+                    AEEnchantments.RENOWN,
+                    builder -> builder.unlockedBy(
+                                    getHasName(AEItems.ENCHANTMENT_VESSEL.get()), has(AEItems.ENCHANTMENT_VESSEL.get()))
+                            .pattern("121")
+                            .pattern("343")
+                            .pattern("151")
+                            .define('1', Tags.Items.STORAGE_BLOCKS_EMERALD)
+                            .define('2', Items.GOLDEN_HELMET)
+                            .define('3', ItemTags.BANNERS)
+                            .define('4', Items.GOAT_HORN)
+                            .define('5', AEItems.ENCHANTMENT_VESSEL.get()));
         }
 
-        // mod連携レシピ
         {
             InscriberRecipeBuilder.inscribe(AETags.Items.GEMS_ARCANE_QUARTZ, AEItems.ARCANE_QUARTZ_TINY_DUST.get(), 1)
                     .save(
@@ -633,8 +707,6 @@ public class AERecipeProvider extends RecipeProvider {
         }
     }
 
-    //    Ingredient    //
-
     private static String getPath(Item item) {
         return BuiltInRegistries.ITEM.getKey(item).getPath();
     }
@@ -655,7 +727,7 @@ public class AERecipeProvider extends RecipeProvider {
         return PartialNBTIngredient.of(Items.ENCHANTED_BOOK, storedEnchantment(enchantment, level));
     }
 
-    /** 黒く染められるアイテムの黒いもの。1.21の「c:dyed/black」タグに相当する */
+    /** 1.21の「c:dyed/black」タグの代わり */
     private static Ingredient blackItems() {
         return Ingredient.of(
                 Items.BLACK_WOOL,
@@ -672,8 +744,6 @@ public class AERecipeProvider extends RecipeProvider {
                 Items.BLACK_SHULKER_BOX);
     }
 
-    //    Builder    //
-
     private void enchantedBookRecipe(
             Consumer<FinishedRecipe> output, ResourceKey<Enchantment> key, Consumer<ShapedRecipeBuilder> consumer) {
         ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ENCHANTED_BOOK);
@@ -683,12 +753,11 @@ public class AERecipeProvider extends RecipeProvider {
                 ModUtils.loc("enchanted_book_" + key.location().getPath()));
     }
 
-    /** レシピとその進捗に、読み込む条件を付ける */
     private static Consumer<FinishedRecipe> withConditions(Consumer<FinishedRecipe> output, ICondition... conditions) {
         return recipe -> output.accept(new WrappedRecipe(recipe, List.of(conditions), null));
     }
 
-    /** 完成品にNBTを付ける。1.20.1のビルダーにはその機能が無い */
+    /** 1.20.1のビルダーには、完成品にNBTを付ける機能が無い */
     private static Consumer<FinishedRecipe> withResultTag(Consumer<FinishedRecipe> output, CompoundTag tag) {
         return recipe -> output.accept(new WrappedRecipe(recipe, List.of(), tag));
     }

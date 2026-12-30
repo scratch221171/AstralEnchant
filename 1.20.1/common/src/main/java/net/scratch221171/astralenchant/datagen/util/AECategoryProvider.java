@@ -34,7 +34,7 @@ public abstract class AECategoryProvider extends CategoryProvider {
         return category;
     }
 
-    /** エントリの配置図から座標を引く。EntryProviderからはentryMap()を呼べないため公開している。 */
+    /** EntryProviderからはentryMap()を呼べない */
     Vec2 locationOf(char location) {
         return entryMap().get(location);
     }

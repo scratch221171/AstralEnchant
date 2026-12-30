@@ -17,7 +17,6 @@ import net.scratch221171.astralenchant.common.util.AEUtil;
 public class OverMendingHandler {
     public static int repairPlayerItems(ServerPlayer player, int value) {
         var optional = getRandomItemWith(player, stack -> {
-            // 耐久値の無いアイテムでは使い道が無いので、経験値を無駄にしない
             if (!stack.isDamageableItem()) return false;
             int level = AEUtil.getEnchantmentLevel(AEEnchantments.OVER_MENDING, stack);
             return level > 0 && AEItemData.getExtraDurability(stack) < maxExtra(level);
@@ -31,7 +30,7 @@ public class OverMendingHandler {
         int j = Math.min(i, maxExtra(level) - currentExtra);
         AEItemData.setExtraDurability(stack, currentExtra + j);
         if (j > 0) {
-            int k = value - j * value / i;
+            int k = value - (int) ((long) j * value / i); // まとまった大量の経験値では、intだと桁があふれる
             if (k > 0) {
                 return repairPlayerItems(player, k);
             }
@@ -39,7 +38,7 @@ public class OverMendingHandler {
         return 0;
     }
 
-    // 経験値1あたりの回復量。1.20.1の値は修繕がある前提(2倍)なので、1.21と同じく修繕が無ければ半分にする
+    // 1.20.1の値は修繕がある前提(2倍)なので、1.21と同じく修繕が無ければ半分にする
     private static float getRepairRatio(ItemStack stack) {
         float ratio = stack.getXpRepairRatio();
         return stack.getEnchantmentLevel(Enchantments.MENDING) > 0 ? ratio : ratio / 2;

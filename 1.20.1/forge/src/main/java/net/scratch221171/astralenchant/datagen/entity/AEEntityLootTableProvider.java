@@ -15,7 +15,6 @@ public class AEEntityLootTableProvider implements LootTableSubProvider {
 
     @Override
     public void generate(BiConsumer<ResourceLocation, LootTable.Builder> output) {
-        // 神秘の残滓の条件と確率はAELootModifierProvider側で付ける
         output.accept(
                 AELootTables.NETHER_WART,
                 LootTable.lootTable()
@@ -52,5 +51,11 @@ public class AEEntityLootTableProvider implements LootTableSubProvider {
                         .withPool(LootPool.lootPool()
                                 .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
                                 .add(LootItem.lootTableItem(AEItems.VEX_WING.get()))));
+        output.accept(
+                AELootTables.ENDER_HAND,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .setRolls(BinomialDistributionGenerator.binomial(2, 0.5F))
+                                .add(LootItem.lootTableItem(AEItems.ENDER_HAND.get()))));
     }
 }

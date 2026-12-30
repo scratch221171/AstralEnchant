@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "renown"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "#c:storage_blocks/emerald",
+    "2": "minecraft:golden_helmet",
+    "3": "#minecraft:banners",
+    "4": "minecraft:goat_horn",
+    "5": "astralenchant:enchantment_vessel"
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "astralenchant:renown": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

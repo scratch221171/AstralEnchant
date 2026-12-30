@@ -11,7 +11,6 @@ public class LavaproofArcaneQuartzItem extends AEItem {
         super(properties, descKey, style);
     }
 
-    // ドロップしている間、毎tick呼ばれる
     @Override
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         TransformRecipeHandler.handle(entity);

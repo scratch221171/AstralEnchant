@@ -10,5 +10,6 @@ public class AELootTables {
             ECHO_SHARD = ModUtils.loc(ID.ENTITIES_ECHO_SHARD),
             ROTTEN_BONE = ModUtils.loc(ID.ENTITIES_ROTTEN_BONE),
             ALLAY_WING = ModUtils.loc(ID.ENTITIES_ALLAY_WING),
-            VEX_WING = ModUtils.loc(ID.ENTITIES_VEX_WING);
+            VEX_WING = ModUtils.loc(ID.ENTITIES_VEX_WING),
+            ENDER_HAND = ModUtils.loc(ID.ENTITIES_ENDER_HAND);
 }

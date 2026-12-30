@@ -23,7 +23,7 @@
       "items": "minecraft:enchanted_book"
     },
     "3": {
-      "tag": "c:ender_pearls"
+      "item": "astralenchant:ender_hand"
     },
     "4": {
       "item": "astralenchant:enchantment_vessel"

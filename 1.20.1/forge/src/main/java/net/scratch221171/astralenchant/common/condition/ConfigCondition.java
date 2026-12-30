@@ -12,7 +12,6 @@ import net.scratch221171.astralenchant.config.CommonConfig;
 import net.scratch221171.astralenchant.mdk.config.ConfigEntry;
 import org.jetbrains.annotations.NotNull;
 
-/** 設定が有効なときだけ、レシピや進捗などのデータを読み込むための条件 */
 public record ConfigCondition(String configId) implements ICondition {
     public static final ResourceLocation ID = ModUtils.loc("config_condition");
 

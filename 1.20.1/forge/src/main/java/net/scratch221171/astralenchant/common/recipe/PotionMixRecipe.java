@@ -8,7 +8,6 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.common.brewing.IBrewingRecipe;
 import org.jetbrains.annotations.NotNull;
 
-/** ポーションの種類だけを変える醸造。通常・スプラッシュ・残留のどの瓶でも、瓶の種類はそのまま残る。 */
 public record PotionMixRecipe(Potion input, Item ingredient, Potion output) implements IBrewingRecipe {
     @Override
     public boolean isInput(@NotNull ItemStack stack) {

@@ -21,7 +21,16 @@ public class ProgressionCategory extends AECategoryProvider {
     @Override
     protected String[] generateEntryMap() {
         return new String[] {
-            "__t_________h______", "", "__s_e_f_____g______", "", "__r_____k_j_i_o_p__", "", "a_b_c_d___l_m_n___q", "",
+            "__t_________h______",
+            "",
+            "__s_e_f_____g______",
+            "",
+            "__r_____k_j_i_o_p__",
+            "",
+            "____________u______",
+            "",
+            "a_b_c_d___l_m_n___q",
+            "",
         };
     }
 
@@ -56,6 +65,7 @@ public class ProgressionCategory extends AECategoryProvider {
         var resonantArcaneQuartz =
                 add(new ResonantArcaneQuartzEntry(this).generate('n').withParent(grownArcaneQuartz));
         var rottenBone = add(new RottenBoneEntry(this).generate('o').withParent(mysticRemnantsEntryRedirect));
+        add(new EnderHandEntry(this).generate('u').withParent(mysticRemnantsEntryRedirect));
         var reinforcedDeepslate = add(new ReinforcedDeepslateEntry(this)
                 .generate('p')
                 .withParent(rottenBone)

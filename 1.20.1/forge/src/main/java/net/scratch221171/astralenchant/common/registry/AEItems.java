@@ -20,6 +20,7 @@ import net.scratch221171.astralenchant.common.item.AEArmorItem;
 import net.scratch221171.astralenchant.common.item.AEItem;
 import net.scratch221171.astralenchant.common.item.ArcaniumArmorItem;
 import net.scratch221171.astralenchant.common.item.EnchantmentSeedsItem;
+import net.scratch221171.astralenchant.common.item.EnderHandItem;
 import net.scratch221171.astralenchant.common.item.LavaproofArcaneQuartzItem;
 import net.scratch221171.astralenchant.common.util.CommonUtil;
 import org.jetbrains.annotations.NotNull;
@@ -88,6 +89,9 @@ public class AEItems {
                     descKey(ID.ENCHANTMENT_SEEDS),
                     GRAY));
 
+    public static final RegistryObject<EnderHandItem> ENDER_HAND = REGISTER.register(
+            ID.ENDER_HAND, () -> new EnderHandItem(new Item.Properties(), descKey(ID.ENDER_HAND), GRAY));
+
     public static final RegistryObject<AEArmorItem>
             ARCANIUM_HELMET = registerArcaniumArmor(ID.ARCANIUM_HELMET, ArmorItem.Type.HELMET),
             ARCANIUM_CHESTPLATE = registerArcaniumArmor(ID.ARCANIUM_CHESTPLATE, ArmorItem.Type.CHESTPLATE),
@@ -98,12 +102,10 @@ public class AEItems {
         return CommonUtil.getAEItemLangKey(name) + ".desc";
     }
 
-    /** 説明の無いアイテム */
     private static RegistryObject<AEItem> registerAEItem(String name, Supplier<Item.Properties> properties) {
         return REGISTER.register(name, () -> new AEItem(properties.get(), null, null));
     }
 
-    /** 「(翻訳キー).desc」の説明が付くアイテム */
     private static RegistryObject<AEItem> registerDescribed(
             String name, Supplier<Item.Properties> properties, AEItemFactory factory) {
         return REGISTER.register(name, () -> factory.create(properties.get(), descKey(name), null));

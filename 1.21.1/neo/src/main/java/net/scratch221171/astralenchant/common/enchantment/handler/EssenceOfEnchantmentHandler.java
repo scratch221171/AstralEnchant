@@ -23,7 +23,6 @@ public class EssenceOfEnchantmentHandler {
 
             @Override
             public void accept(Holder<Attribute> attribute, AttributeModifier modifier) {
-                // 最初の modifier が来たときに一度だけ調べる
                 if (!resolved) {
                     totalLevel = stack.isEmpty() ? 0 : getTotalEnchantmentLevel(stack);
                     level = totalLevel > 0 ? getLevel(stack) : 0;
@@ -63,12 +62,12 @@ public class EssenceOfEnchantmentHandler {
             case POSITIVE ->
                 newModifier = new AttributeModifier(
                         newId, totalLevel * level * multiplier / 100f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-            // /(1 + a)
+            // 減らす割合どうしを足すと0以下になりうるので、他の効果をすべて計算した後の値を割る
             case NEGATIVE ->
                 newModifier = new AttributeModifier(
                         newId,
                         -1 + 1 / (totalLevel * level * multiplier / 100f + 1),
-                        AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
             default -> {
                 return;
             }

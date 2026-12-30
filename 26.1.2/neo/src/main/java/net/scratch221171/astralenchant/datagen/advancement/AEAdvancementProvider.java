@@ -80,14 +80,13 @@ public class AEAdvancementProvider extends AdvancementProvider {
     }
 
     private static AdvancementHolder createChild(
-            AdvancementHolder parent, // 親となる進捗
-            String id, // 進捗のID（ファイル名になります）
-            ItemLike icon, // アイコンにするアイテム
+            AdvancementHolder parent,
+            String id,
+            ItemLike icon,
             AdvancementType type,
-            boolean showToast, // 枠の種類 (TASK, CHALLENGE, GOAL)
-            Criterion<?> criterion, // 達成条件
-            Consumer<AdvancementHolder> saver // セーバー
-            ) {
+            boolean showToast,
+            Criterion<?> criterion,
+            Consumer<AdvancementHolder> saver) {
         return Advancement.Builder.advancement()
                 .parent(parent)
                 .display(
@@ -99,7 +98,7 @@ public class AEAdvancementProvider extends AdvancementProvider {
                         showToast,
                         true,
                         false)
-                .addCriterion("requirement", criterion) // 条件を設定
+                .addCriterion("requirement", criterion)
                 .save(saver, ModUtils.loc(id).toString());
     }
 }

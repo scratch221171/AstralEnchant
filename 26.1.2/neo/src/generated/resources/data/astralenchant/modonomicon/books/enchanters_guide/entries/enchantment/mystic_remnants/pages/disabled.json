@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "disabled",
+  "show_title_separator": true,
+  "sort_number": 1,
+  "text": "book.astralenchant.enchanters_guide.enchantment.mystic_remnants.disabled.text",
+  "title": "enchantment.astralenchant.mystic_remnants"
+}

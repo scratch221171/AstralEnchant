@@ -38,7 +38,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
-import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -53,9 +52,6 @@ public class DamageSourceMixin implements IDamageSourceExtension {
 
     @Unique private boolean astralenchant$weaponChecked;
 
-    /**
-     * {@link AEEnchantments#NULLIFICATION} または {@link AEEnchantments#REACTIVE_ARMOR} によるタグ編集を反映する。
-     */
     @ModifyReturnValue(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("RETURN"))
     private boolean astralenchant$isExtraTag(boolean original, TagKey<DamageType> tag) {
         return astralenchant$hasExtraTag(tag) || original && !astralenchant$isTagDisabled(tag);

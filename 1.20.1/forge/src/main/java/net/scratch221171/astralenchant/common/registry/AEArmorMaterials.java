@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 public enum AEArmorMaterials implements ArmorMaterial {
     ARCANIUM;
 
-    // バニラの防具と同じ、部位ごとの基本耐久
     private static final Map<ArmorItem.Type, Integer> BASE_DURABILITY =
             Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
                 map.put(ArmorItem.Type.BOOTS, 13);

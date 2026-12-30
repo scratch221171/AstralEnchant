@@ -46,7 +46,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
     private final EnchantmentButton[] rowButtons = new EnchantmentButton[VISIBLE_ROWS];
     private List<DisplayEntry> currentEntries = List.of();
     private int scrollOff;
-    /** 一覧を作ったときのアイテムとスクロール位置。変わっていない間は作り直さない。 */
     private ItemStack shownItem = ItemStack.EMPTY;
 
     private int shownScrollOff = -1;
@@ -83,7 +82,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
                 new ToggleEnchantmentPayload(this.menu.containerId, entry.id().location()));
     }
 
-    /** 現在の出力(なければ入力)スロットのエンチャント一覧を、7個のボタンに割り当てる。毎フレーム呼ばれる。 */
     private void updateRowButtons() {
         HolderLookup.Provider provider =
                 this.minecraft != null && this.minecraft.level != null ? this.minecraft.level.registryAccess() : null;
@@ -255,7 +253,6 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    /** エンチャント1件分を表すボタン。ホバー光/クリック音はvanilla Buttonの標準挙動に任せている。 */
     @OnlyIn(Dist.CLIENT)
     private static class EnchantmentButton extends Button {
         private DisplayEntry entry;
