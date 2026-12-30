@@ -32,6 +32,17 @@
       "text": "",
       "title1": "",
       "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.astralenchant.enchanters_guide.progression.arcanium_ingot.gear.text",
+      "title": "item.astralenchant.arcanium_ingot",
+      "use_markdown_in_title": false
     }
   ],
   "parents": [
@@ -43,7 +54,7 @@
     }
   ],
   "show_when_any_parent_unlocked": false,
-  "sort_number": 3,
+  "sort_number": 4,
   "x": -3,
   "y": 3
 }

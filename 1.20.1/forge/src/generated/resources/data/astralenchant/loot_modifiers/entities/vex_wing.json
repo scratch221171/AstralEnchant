@@ -9,6 +9,10 @@
       "predicate": {
         "type": "minecraft:vex"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/vex"
     }
   ],
   "table": "astralenchant:entities/vex_wing"

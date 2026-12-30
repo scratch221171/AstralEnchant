@@ -20,16 +20,26 @@ public final class ID {
             ARCANIUM_CHESTPLATE = "arcanium_chestplate",
             ARCANIUM_LEGGINGS = "arcanium_leggings",
             ARCANIUM_BOOTS = "arcanium_boots",
+            ARCANIUM_SWORD = "arcanium_sword",
+            ARCANIUM_PICKAXE = "arcanium_pickaxe",
+            ARCANIUM_AXE = "arcanium_axe",
+            ARCANIUM_SHOVEL = "arcanium_shovel",
+            ARCANIUM_HOE = "arcanium_hoe",
             ENCHANTERS_GUIDE = "enchanters_guide",
             ROTTEN_BONE = "rotten_bone",
             ALLAY_WING = "allay_wing",
             VEX_WING = "vex_wing",
             ENDER_HAND = "ender_hand",
             ENCHANTMENT_SEEDS = "enchantment_seeds",
+            GLIMMERING_SEALING_WAX = "glimmering_sealing_wax",
+            FAMILIAR_SPAWN_EGG = "familiar_spawn_egg",
 
             // Blocks
             ARCANIUM_BLOCK = "arcanium_block",
             ENCHANTERS_WORKBENCH = "enchanters_workbench",
+
+            // Entities
+            FAMILIAR = "familiar",
 
             // Enchantments
             NULLIFICATION = "nullification",

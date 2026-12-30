@@ -49,5 +49,14 @@ public class AEItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(ItemTags.CHEST_ARMOR).add(AEItems.ARCANIUM_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(AEItems.ARCANIUM_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(AEItems.ARCANIUM_BOOTS.get());
+
+        tag(ItemTags.SWORDS).add(AEItems.ARCANIUM_SWORD.get());
+        tag(ItemTags.PICKAXES).add(AEItems.ARCANIUM_PICKAXE.get());
+        tag(ItemTags.AXES).add(AEItems.ARCANIUM_AXE.get());
+        tag(ItemTags.SHOVELS).add(AEItems.ARCANIUM_SHOVEL.get());
+        tag(ItemTags.HOES).add(AEItems.ARCANIUM_HOE.get());
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(AEItems.ARCANIUM_PICKAXE.get());
+        tag(Tags.Items.MELEE_WEAPON_TOOLS).add(AEItems.ARCANIUM_SWORD.get(), AEItems.ARCANIUM_AXE.get());
+        tag(Tags.Items.MINING_TOOL_TOOLS).add(AEItems.ARCANIUM_PICKAXE.get());
     }
 }

@@ -33,7 +33,7 @@ side="BOTH"
 [[dependencies."${mod_id}"]]
 modId="modonomicon"
 mandatory=true
-versionRange="[1.79.3,)"
+versionRange="[1.79.2,)"
 ordering="AFTER"
 side="BOTH"
 

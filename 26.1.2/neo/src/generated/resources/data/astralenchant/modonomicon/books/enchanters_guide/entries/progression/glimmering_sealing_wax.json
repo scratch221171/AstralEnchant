@@ -1,0 +1,25 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:progression",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "astralenchant:glimmering_sealing_wax"
+  },
+  "id": "astralenchant:progression/glimmering_sealing_wax",
+  "name": "item.astralenchant.glimmering_sealing_wax",
+  "parents": [
+    {
+      "entry": "astralenchant:progression/enchantment_shard"
+    }
+  ],
+  "sort_number": 1,
+  "x": -9,
+  "y": 1
+}

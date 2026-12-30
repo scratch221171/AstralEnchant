@@ -3,9 +3,11 @@ package net.scratch221171.astralenchant.datagen.guide.content.progression;
 import com.klikli_dev.modonomicon.api.datagen.CategoryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSmeltingRecipePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSpotlightPageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
 import net.minecraft.world.item.Items;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
+import net.scratch221171.astralenchant.common.util.CommonUtil;
 import net.scratch221171.astralenchant.datagen.util.ItemEntry;
 
 public class EnchantmentShardEntry extends ItemEntry {
@@ -40,5 +42,13 @@ public class EnchantmentShardEntry extends ItemEntry {
                         itemLink(Items.ENCHANTED_BOOK),
                         itemLink(Items.FURNACE),
                         itemLink((Items.BLAST_FURNACE)))));
+
+        page("grindstone", () -> BookTextPageModel.create()
+                .withTitle(CommonUtil.getAEItemLangKey(id()))
+                .withText(pageText("""
+                        Stripping an enchanted item at a {0} also drops one. Items with nothing but curses give none.
+                        """, """
+                        　エンチャントの付いたアイテムを{0}にかけて、エンチャントを剥がしたときにも1つ手に入ります。呪いしか付いていないアイテムからは出ません。
+                        """, itemLink(Items.GRINDSTONE))));
     }
 }

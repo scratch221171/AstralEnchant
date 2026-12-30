@@ -3,12 +3,14 @@ package net.scratch221171.astralenchant.mixin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.ItemCooldowns;
+import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import net.scratch221171.astralenchant.common.util.IPlayerAccessor;
 import net.scratch221171.astralenchant.common.util.IPlayerExtension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Player.class)
@@ -28,6 +30,11 @@ public abstract class PlayerMixin implements IPlayerExtension {
         var self = (Player) (Object) this;
         ((IPlayerAccessor) this.getCooldowns()).astralenchant$setPlayer(self);
         ((IPlayerAccessor) this.getFoodData()).astralenchant$setPlayer(self);
+    }
+
+    @ModifyVariable(method = "giveExperiencePoints", at = @At("HEAD"), argsOnly = true)
+    private int astralenchant$applyOverMending(int value) {
+        return OverMendingHandler.repairDuringPickup((Player) (Object) this, value);
     }
 
     @Override

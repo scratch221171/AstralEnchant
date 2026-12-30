@@ -15,6 +15,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.FluidTags;
@@ -45,6 +46,7 @@ import net.scratch221171.astralenchant.common.init.AETags;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
 import net.scratch221171.astralenchant.common.registry.AEEnchantmentRegistry;
 import net.scratch221171.astralenchant.common.registry.AEItems;
+import net.scratch221171.astralenchant.common.registry.AERecipeSerializers;
 import net.scratch221171.astralenchant.config.ConfigID;
 import org.jetbrains.annotations.NotNull;
 
@@ -225,6 +227,71 @@ public class AERecipeProvider extends RecipeProvider {
                     .unlockedBy(getHasName(AEItems.ARCANIUM_INGOT.get()), has(AETags.Items.INGOTS_ARCANIUM))
                     .save(output);
 
+            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AEItems.ARCANIUM_SWORD.get())
+                    .pattern("1")
+                    .pattern("1")
+                    .pattern("2")
+                    .define('1', AETags.Items.INGOTS_ARCANIUM)
+                    .define('2', Tags.Items.RODS_WOODEN)
+                    .unlockedBy(getHasName(AEItems.ARCANIUM_INGOT.get()), has(AETags.Items.INGOTS_ARCANIUM))
+                    .save(output);
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AEItems.ARCANIUM_PICKAXE.get())
+                    .pattern("111")
+                    .pattern(" 2 ")
+                    .pattern(" 2 ")
+                    .define('1', AETags.Items.INGOTS_ARCANIUM)
+                    .define('2', Tags.Items.RODS_WOODEN)
+                    .unlockedBy(getHasName(AEItems.ARCANIUM_INGOT.get()), has(AETags.Items.INGOTS_ARCANIUM))
+                    .save(output);
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AEItems.ARCANIUM_AXE.get())
+                    .pattern("11")
+                    .pattern("12")
+                    .pattern(" 2")
+                    .define('1', AETags.Items.INGOTS_ARCANIUM)
+                    .define('2', Tags.Items.RODS_WOODEN)
+                    .unlockedBy(getHasName(AEItems.ARCANIUM_INGOT.get()), has(AETags.Items.INGOTS_ARCANIUM))
+                    .save(output);
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AEItems.ARCANIUM_SHOVEL.get())
+                    .pattern("1")
+                    .pattern("2")
+                    .pattern("2")
+                    .define('1', AETags.Items.INGOTS_ARCANIUM)
+                    .define('2', Tags.Items.RODS_WOODEN)
+                    .unlockedBy(getHasName(AEItems.ARCANIUM_INGOT.get()), has(AETags.Items.INGOTS_ARCANIUM))
+                    .save(output);
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AEItems.ARCANIUM_HOE.get())
+                    .pattern("11")
+                    .pattern(" 2")
+                    .pattern(" 2")
+                    .define('1', AETags.Items.INGOTS_ARCANIUM)
+                    .define('2', Tags.Items.RODS_WOODEN)
+                    .unlockedBy(getHasName(AEItems.ARCANIUM_INGOT.get()), has(AETags.Items.INGOTS_ARCANIUM))
+                    .save(output);
+
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.FAMILIAR_SPAWN_EGG.get())
+                    .requires(AEItems.VEX_WING.get())
+                    .requires(Tags.Items.EGGS)
+                    .requires(Items.IRON_SWORD)
+                    .requires(Tags.Items.DYES_LIGHT_BLUE)
+                    .unlockedBy(getHasName(AEItems.VEX_WING.get()), has(AEItems.VEX_WING.get()))
+                    .save(output);
+
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.GLIMMERING_SEALING_WAX.get())
+                    .requires(Items.HONEYCOMB)
+                    .requires(AEItems.ENCHANTMENT_SHARD.get())
+                    .unlockedBy(getHasName(AEItems.ENCHANTMENT_SHARD.get()), has(AEItems.ENCHANTMENT_SHARD.get()))
+                    .save(output);
+
+            SpecialRecipeBuilder.special(AERecipeSerializers.SEALING_WAX.get())
+                    .save(
+                            output,
+                            ModUtils.loc(ID.GLIMMERING_SEALING_WAX + "_toggling")
+                                    .toString());
+
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.ENCHANTERS_WORKBENCH.get())
                     .pattern("121")
                     .pattern("343")
@@ -287,13 +354,11 @@ public class AERecipeProvider extends RecipeProvider {
                     .unlockedBy(getHasName(AEItems.ALLAY_WING.get()), has(AEItems.ALLAY_WING.get()))
                     .save(output, ModUtils.loc(getPath(Items.SCULK_SENSOR)));
 
-            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.LIGHT, 8)
-                    .pattern("111")
-                    .pattern("121")
-                    .pattern("111")
-                    .define('1', Items.GLOWSTONE)
-                    .define('2', AEItems.VEX_WING.get())
-                    .unlockedBy(getHasName(AEItems.VEX_WING.get()), has(AEItems.VEX_WING.get()))
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, Items.LIGHT, 16)
+                    .requires(AETags.Items.GEMS_LUMINITE)
+                    .requires(Tags.Items.DUSTS_GLOWSTONE)
+                    .requires(Tags.Items.DUSTS_GLOWSTONE)
+                    .unlockedBy(getHasName(AEItems.LUMINITE.get()), has(AEItems.LUMINITE.get()))
                     .save(output, ModUtils.loc(getPath(Items.LIGHT)));
 
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3)

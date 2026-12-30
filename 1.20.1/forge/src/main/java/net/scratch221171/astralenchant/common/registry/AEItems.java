@@ -19,8 +19,11 @@ import net.scratch221171.astralenchant.ModUtils;
 import net.scratch221171.astralenchant.common.item.AEArmorItem;
 import net.scratch221171.astralenchant.common.item.AEItem;
 import net.scratch221171.astralenchant.common.item.ArcaniumArmorItem;
+import net.scratch221171.astralenchant.common.item.ArcaniumTools;
 import net.scratch221171.astralenchant.common.item.EnchantmentSeedsItem;
 import net.scratch221171.astralenchant.common.item.EnderHandItem;
+import net.scratch221171.astralenchant.common.item.FamiliarSpawnEggItem;
+import net.scratch221171.astralenchant.common.item.IEnchantmentKeeper;
 import net.scratch221171.astralenchant.common.item.LavaproofArcaneQuartzItem;
 import net.scratch221171.astralenchant.common.util.CommonUtil;
 import org.jetbrains.annotations.NotNull;
@@ -30,7 +33,6 @@ public class AEItems {
     public static final DeferredRegister<Item> REGISTER =
             DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MODID);
 
-    private static final String ARCANIUM_DESC_KEY = "armorMaterial.astralenchant.arcanium.desc";
     private static final Style GRAY = Style.EMPTY.withColor(ChatFormatting.GRAY);
 
     public static final RegistryObject<Item> ENCHANTERS_GUIDE = REGISTER.register(
@@ -92,6 +94,27 @@ public class AEItems {
     public static final RegistryObject<EnderHandItem> ENDER_HAND = REGISTER.register(
             ID.ENDER_HAND, () -> new EnderHandItem(new Item.Properties(), descKey(ID.ENDER_HAND), GRAY));
 
+    public static final RegistryObject<AEItem> GLIMMERING_SEALING_WAX = REGISTER.register(
+            ID.GLIMMERING_SEALING_WAX,
+            () -> new AEItem(new Item.Properties(), descKey(ID.GLIMMERING_SEALING_WAX), GRAY) {
+                @Override
+                public boolean isFoil(@NotNull ItemStack stack) {
+                    return true;
+                }
+            });
+
+    public static final RegistryObject<FamiliarSpawnEggItem> FAMILIAR_SPAWN_EGG = REGISTER.register(
+            ID.FAMILIAR_SPAWN_EGG,
+            () -> new FamiliarSpawnEggItem(new Item.Properties(), descKey(ID.FAMILIAR_SPAWN_EGG), null));
+
+    public static final RegistryObject<? extends Item>
+            ARCANIUM_SWORD = REGISTER.register(ID.ARCANIUM_SWORD, () -> new ArcaniumTools.Sword(new Item.Properties())),
+            ARCANIUM_PICKAXE =
+                    REGISTER.register(ID.ARCANIUM_PICKAXE, () -> new ArcaniumTools.Pickaxe(new Item.Properties())),
+            ARCANIUM_AXE = REGISTER.register(ID.ARCANIUM_AXE, () -> new ArcaniumTools.Axe(new Item.Properties())),
+            ARCANIUM_SHOVEL =
+                    REGISTER.register(ID.ARCANIUM_SHOVEL, () -> new ArcaniumTools.Shovel(new Item.Properties())),
+            ARCANIUM_HOE = REGISTER.register(ID.ARCANIUM_HOE, () -> new ArcaniumTools.Hoe(new Item.Properties()));
     public static final RegistryObject<AEArmorItem>
             ARCANIUM_HELMET = registerArcaniumArmor(ID.ARCANIUM_HELMET, ArmorItem.Type.HELMET),
             ARCANIUM_CHESTPLATE = registerArcaniumArmor(ID.ARCANIUM_CHESTPLATE, ArmorItem.Type.CHESTPLATE),
@@ -115,7 +138,7 @@ public class AEItems {
         return REGISTER.register(
                 name,
                 () -> new ArcaniumArmorItem(
-                        AEArmorMaterials.ARCANIUM, type, new Item.Properties(), ARCANIUM_DESC_KEY, GRAY));
+                        AEArmorMaterials.ARCANIUM, type, new Item.Properties(), IEnchantmentKeeper.DESC_KEY, GRAY));
     }
 
     public static void register(IEventBus eventBus) {

@@ -1,17 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "key": {
-    "1": "minecraft:glowstone",
-    "2": "astralenchant:vex_wing"
-  },
-  "pattern": [
-    "111",
-    "121",
-    "111"
+  "ingredients": [
+    "#c:gems/luminite",
+    "#c:dusts/glowstone",
+    "#c:dusts/glowstone"
   ],
   "result": {
-    "count": 8,
+    "count": 16,
     "id": "minecraft:light"
   }
 }

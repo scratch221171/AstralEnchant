@@ -4,6 +4,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.scratch221171.astralenchant.Constants;
+import org.jetbrains.annotations.Nullable;
 
 /** 1.21以降のデータコンポーネントの代わり。同じアイテム同士がスタックできるように、空になったら丸ごと取り除く */
 public final class AEItemData {
@@ -11,6 +12,7 @@ public final class AEItemData {
     public static final String PROCESSING_PROGRESS = "processing_progress";
     public static final String DISABLED_ENCHANTMENTS = "disabled_enchantments";
     public static final String EXTRA_DURABILITY = "extra_durability";
+    public static final String GLINT = "glint";
 
     private AEItemData() {}
 
@@ -62,6 +64,20 @@ public final class AEItemData {
             remove(stack, DISABLED_ENCHANTMENTS);
         } else {
             stack.getOrCreateTagElement(ROOT).put(DISABLED_ENCHANTMENTS, disabled.save());
+        }
+    }
+
+    /** nullなら、輝きはアイテム本来のまま */
+    public static @Nullable Boolean getGlint(ItemStack stack) {
+        var data = stack.getTagElement(ROOT);
+        return data != null && data.contains(GLINT, Tag.TAG_ANY_NUMERIC) ? data.getBoolean(GLINT) : null;
+    }
+
+    public static void setGlint(ItemStack stack, @Nullable Boolean hasGlint) {
+        if (hasGlint != null) {
+            stack.getOrCreateTagElement(ROOT).putBoolean(GLINT, hasGlint);
+        } else {
+            remove(stack, GLINT);
         }
     }
 

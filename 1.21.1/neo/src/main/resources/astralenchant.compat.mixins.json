@@ -9,6 +9,7 @@
     "epicfight.EntityStateAccessor",
     "epicfight.EpicFightDamageSourceMixin",
     "ftbultimine.FTBUltimineMixin",
+    "industrialforegoing.MycelialDataManagerMixin",
     "justdirethings.BlockBreakerMixin",
     "magitech.BlockBreakEventMixin"
   ],

@@ -22,6 +22,7 @@ public class AEBlockTagsProvider extends BlockTagsProvider {
             "immersiveengineering:circuit_table",
             "immersiveengineering:cloche",
             "immersiveengineering:current_transformer",
+            "immersiveengineering:feedthrough",
             "immersiveengineering:fluid_pump",
             "immersiveengineering:sample_drill",
             "immersiveengineering:steel_post",

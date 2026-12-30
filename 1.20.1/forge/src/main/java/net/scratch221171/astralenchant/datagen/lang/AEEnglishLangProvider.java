@@ -6,6 +6,7 @@ import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.registry.AEAttributes;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
+import net.scratch221171.astralenchant.common.registry.AEEntityTypes;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 import net.scratch221171.astralenchant.config.ConfigID;
 
@@ -39,11 +40,22 @@ public class AEEnglishLangProvider extends AELangProvider {
                 "Ender Hand",
                 "Teleports you to where you look at the cost of hunger. Sneak to pass through walls.");
         add("item." + Constants.MODID + ".ender_hand.too_hungry", "You're too hungry to go that far!");
+        addItemWithDesc(
+                AEItems.GLIMMERING_SEALING_WAX,
+                "Glimmering Sealing Wax",
+                "Craft together with any item to toggle its enchantment glint.");
+        addItemWithDesc(AEItems.FAMILIAR_SPAWN_EGG, "Familiar Spawn Egg", "Just you wait, you wretched evokers!");
+        add(AEEntityTypes.FAMILIAR.get(), "Familiar");
 
         addItem(AEItems.ARCANIUM_HELMET, "Arcanium Helmet");
         addItem(AEItems.ARCANIUM_CHESTPLATE, "Arcanium Chestplate");
         addItem(AEItems.ARCANIUM_LEGGINGS, "Arcanium Leggings");
         addItem(AEItems.ARCANIUM_BOOTS, "Arcanium Boots");
+        addItem(AEItems.ARCANIUM_SWORD, "Arcanium Sword");
+        addItem(AEItems.ARCANIUM_PICKAXE, "Arcanium Pickaxe");
+        addItem(AEItems.ARCANIUM_AXE, "Arcanium Axe");
+        addItem(AEItems.ARCANIUM_SHOVEL, "Arcanium Shovel");
+        addItem(AEItems.ARCANIUM_HOE, "Arcanium Hoe");
         add(
                 "armorMaterial." + Constants.MODID + ".arcanium.desc",
                 "When the item breaks, its enchantments are dropped as enchanted books.");

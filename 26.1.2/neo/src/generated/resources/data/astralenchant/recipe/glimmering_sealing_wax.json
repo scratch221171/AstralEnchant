@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:honeycomb",
+    "astralenchant:enchantment_shard"
+  ],
+  "result": {
+    "id": "astralenchant:glimmering_sealing_wax"
+  }
+}

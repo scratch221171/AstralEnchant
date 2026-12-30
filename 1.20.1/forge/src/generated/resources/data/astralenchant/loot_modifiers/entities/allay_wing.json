@@ -9,6 +9,10 @@
       "predicate": {
         "type": "minecraft:allay"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/allay"
     }
   ],
   "table": "astralenchant:entities/allay_wing"

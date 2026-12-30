@@ -6,6 +6,7 @@ import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.registry.AEAttributes;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
+import net.scratch221171.astralenchant.common.registry.AEEntityTypes;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 import net.scratch221171.astralenchant.config.ConfigID;
 
@@ -37,11 +38,19 @@ public class AEJapaneseLangProvider extends AELangProvider {
         addItemWithDesc(AEItems.ENCHANTMENT_SEEDS, "エンチャントの種", "プレイヤーのエンチャントシードをリセットします。");
         addItemWithDesc(AEItems.ENDER_HAND, "エンダーハンド", "満腹度を消費して、見ている場所へ瞬間移動します。しゃがむと壁の向こうへ抜けます。");
         add("item." + Constants.MODID + ".ender_hand.too_hungry", "満腹度が足りません！");
+        addItemWithDesc(AEItems.GLIMMERING_SEALING_WAX, "きらめく封蝋", "作業台でアイテムと合成すると、エンチャントの輝きを付けたり消したりできます。");
+        addItemWithDesc(AEItems.FAMILIAR_SPAWN_EGG, "使い魔のスポーンエッグ", "今に痛い目に遭わせてやるからな、エヴォーカーどもめ");
+        add(AEEntityTypes.FAMILIAR.get(), "使い魔");
 
         addItem(AEItems.ARCANIUM_HELMET, "アルカニウムのヘルメット");
         addItem(AEItems.ARCANIUM_CHESTPLATE, "アルカニウムのチェストプレート");
         addItem(AEItems.ARCANIUM_LEGGINGS, "アルカニウムのレギンス");
         addItem(AEItems.ARCANIUM_BOOTS, "アルカニウムのブーツ");
+        addItem(AEItems.ARCANIUM_SWORD, "アルカニウムの剣");
+        addItem(AEItems.ARCANIUM_PICKAXE, "アルカニウムのツルハシ");
+        addItem(AEItems.ARCANIUM_AXE, "アルカニウムの斧");
+        addItem(AEItems.ARCANIUM_SHOVEL, "アルカニウムのシャベル");
+        addItem(AEItems.ARCANIUM_HOE, "アルカニウムのクワ");
         add("armorMaterial." + Constants.MODID + ".arcanium.desc", "アイテムが壊れると、付いていたエンチャントが本としてドロップします。");
 
         addBlock(AEBlocks.ARCANIUM_BLOCK, "アルカニウムブロック");

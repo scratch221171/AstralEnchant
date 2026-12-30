@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": {
+      "tag": "forge:ingots/arcanium"
+    },
+    "2": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "pattern": [
+    "1",
+    "1",
+    "2"
+  ],
+  "result": {
+    "item": "astralenchant:arcanium_sword"
+  },
+  "show_notification": true
+}

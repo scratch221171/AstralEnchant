@@ -10,9 +10,12 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Blocks;
 import net.scratch221171.astralenchant.Constants;
+import net.scratch221171.astralenchant.common.item.AEArmorItem;
+import net.scratch221171.astralenchant.common.item.IEnchantmentKeeper;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 import org.jspecify.annotations.NonNull;
@@ -49,8 +52,13 @@ public class AEModelProvider extends ModelProvider {
 
         AEItems.REGISTER.getEntries().forEach(entry -> {
             if (entry.get() instanceof BlockItem) return;
-            itemModels.generateFlatItem(
-                    entry.get(), entry == AEItems.ENDER_HAND ? MIRRORED_IN_LEFT_HAND : ModelTemplates.FLAT_ITEM);
+            itemModels.generateFlatItem(entry.get(), templateOf(entry.get()));
         });
+    }
+
+    private static ModelTemplate templateOf(Item item) {
+        if (item == AEItems.ENDER_HAND.get()) return MIRRORED_IN_LEFT_HAND;
+        boolean isTool = item instanceof IEnchantmentKeeper && !(item instanceof AEArmorItem);
+        return isTool ? ModelTemplates.FLAT_HANDHELD_ITEM : ModelTemplates.FLAT_ITEM;
     }
 }

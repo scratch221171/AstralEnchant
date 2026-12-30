@@ -8,13 +8,33 @@ import net.minecraft.Util;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.scratch221171.astralenchant.common.component.AEItemData;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
+import org.jetbrains.annotations.Nullable;
 
 public class OverMendingHandler {
+
+    @Nullable private static Player pickingUp;
+
+    public static void startPickup(PlayerXpEvent.PickupXp event) {
+        pickingUp = event.getEntity();
+    }
+
+    public static void endPickup() {
+        pickingUp = null;
+    }
+
+    /** オーブを拾うイベントの中で修繕まで済ませて、残りの経験値を直接渡すmodがある */
+    public static int repairDuringPickup(Player player, int value) {
+        if (value <= 0 || player != pickingUp || !(player instanceof ServerPlayer serverPlayer)) return value;
+        return repairPlayerItems(serverPlayer, value);
+    }
+
     public static int repairPlayerItems(ServerPlayer player, int value) {
         var optional = getRandomItemWith(player, stack -> {
             if (!stack.isDamageableItem()) return false;

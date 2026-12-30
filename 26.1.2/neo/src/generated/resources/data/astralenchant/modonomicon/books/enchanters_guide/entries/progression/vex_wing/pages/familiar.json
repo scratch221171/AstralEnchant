@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:entity",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "entity_id": "astralenchant:familiar",
+  "entity_name": "",
+  "id": "familiar",
+  "sort_number": 3,
+  "text": "book.astralenchant.enchanters_guide.progression.vex_wing.familiar.text"
+}

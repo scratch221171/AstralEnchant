@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": "#c:ingots/arcanium",
+    "2": "#c:rods/wooden"
+  },
+  "pattern": [
+    "111",
+    " 2 ",
+    " 2 "
+  ],
+  "result": {
+    "id": "astralenchant:arcanium_pickaxe"
+  }
+}

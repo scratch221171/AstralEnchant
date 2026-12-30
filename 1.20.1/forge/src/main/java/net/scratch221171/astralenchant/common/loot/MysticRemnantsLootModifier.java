@@ -3,6 +3,7 @@ package net.scratch221171.astralenchant.common.loot;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.lang.ref.WeakReference;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -28,6 +29,8 @@ public class MysticRemnantsLootModifier extends LootModifier {
     private final ResourceLocation table;
     private final float chancePerLevel;
     private final float chanceWhenDisabled;
+    /** 自分の中身を足すときに、元の戦利品表への処理をもう一度呼ぶmodがあるので、同じ抽選では1度だけにする */
+    private WeakReference<LootContext> lastRoll = new WeakReference<>(null);
 
     public MysticRemnantsLootModifier(
             LootItemCondition[] conditions, ResourceLocation table, float chancePerLevel, float chanceWhenDisabled) {
@@ -45,6 +48,8 @@ public class MysticRemnantsLootModifier extends LootModifier {
     @Override
     protected @NotNull ObjectArrayList<ItemStack> doApply(
             ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
+        if (lastRoll.refersTo(context)) return generatedLoot;
+        lastRoll = new WeakReference<>(context);
         float chance = getChance(context);
         if (chance <= 0 || context.getRandom().nextFloat() >= chance) return generatedLoot;
         // getRandomItemsと違い、追加した中身にはこの処理が適用されない(無限に繰り返さない)

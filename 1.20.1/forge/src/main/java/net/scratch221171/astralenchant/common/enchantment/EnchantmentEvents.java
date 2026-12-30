@@ -10,9 +10,9 @@ import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
+import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -23,9 +23,9 @@ import net.scratch221171.astralenchant.common.enchantment.handler.AttributeEffec
 import net.scratch221171.astralenchant.common.enchantment.handler.CurseOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.FeatherTouchHandler;
-import net.scratch221171.astralenchant.common.enchantment.handler.LastStandHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.RenownHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.util.WeaponUtil;
@@ -59,9 +59,14 @@ public class EnchantmentEvents {
         MimicryHandler.preventDodge(e);
     }
 
-    @SubscribeEvent
-    public static void onLivingDeath(LivingDeathEvent e) {
-        LastStandHandler.revivePlayer(e);
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onPickupXp(PlayerXpEvent.PickupXp e) {
+        OverMendingHandler.startPickup(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void onPickupXpEnd(PlayerXpEvent.PickupXp e) {
+        OverMendingHandler.endPickup();
     }
 
     @SubscribeEvent
@@ -104,6 +109,11 @@ public class EnchantmentEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         WeaponUtil.markProjectile(e);
+    }
+
+    // 落ちたアイテムを直接回収するmodより先に、中身を入れておく
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onItemJoinLevel(EntityJoinLevelEvent e) {
         FeatherTouchHandler.recordOwnDrop(e);
     }
 

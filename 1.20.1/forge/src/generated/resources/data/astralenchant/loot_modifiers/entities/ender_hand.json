@@ -9,6 +9,10 @@
       "predicate": {
         "type": "minecraft:enderman"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/enderman"
     }
   ],
   "table": "astralenchant:entities/ender_hand"

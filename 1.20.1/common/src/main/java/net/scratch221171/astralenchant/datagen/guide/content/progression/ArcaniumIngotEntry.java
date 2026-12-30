@@ -8,6 +8,7 @@ import net.scratch221171.astralenchant.common.util.CommonUtil;
 import net.scratch221171.astralenchant.datagen.util.ItemEntry;
 import net.scratch221171.astralenchant.datagen.util.page.BookCraftingRecipePageModel;
 import net.scratch221171.astralenchant.datagen.util.page.BookSpotlightPageModel;
+import net.scratch221171.astralenchant.datagen.util.page.BookTextPageModel;
 
 public class ArcaniumIngotEntry extends ItemEntry {
 
@@ -39,5 +40,15 @@ public class ArcaniumIngotEntry extends ItemEntry {
 
         page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ModUtils.loc("arcanium_ingot_from_arcane_quartz")));
+
+        page("gear", () -> BookTextPageModel.create()
+                .withTitle(CommonUtil.getAEItemLangKey(id()))
+                .withText(pageText("""
+                        Can be made into armor and tools. They take enchantments very well, and when one breaks, its enchantments are left behind as a book.   \s
+                        The tools are about as good as iron ones, except that the sword swings slightly faster and the others mine slightly faster.
+                        """, """
+                        　防具とツールの材料になります。どちらもエンチャントがとても付きやすく、壊れると、付いていたエンチャントが本として残ります。   \s
+                        　ツールの性能は鉄とほぼ同じですが、剣は攻撃が、それ以外は採掘が少し速くなっています。
+                        """)));
     }
 }

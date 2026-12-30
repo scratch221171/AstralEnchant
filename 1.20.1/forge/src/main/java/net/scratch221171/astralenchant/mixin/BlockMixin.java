@@ -34,7 +34,7 @@ public class BlockMixin {
             ItemStack tool,
             boolean dropXp,
             CallbackInfo ci) {
-        if (FeatherTouchHandler.replaceDrop(state, level, pos, blockEntity, entity, tool)) ci.cancel();
+        if (FeatherTouchHandler.replaceDrop(state, level, pos, blockEntity, tool)) ci.cancel();
     }
 
     @Inject(
@@ -58,6 +58,6 @@ public class BlockMixin {
             BlockEntity blockEntity,
             Entity entity,
             ItemStack tool) {
-        return FeatherTouchHandler.modifyDrops(drops, state, entity, tool);
+        return FeatherTouchHandler.modifyDrops(drops, state, level, pos, entity, tool);
     }
 }

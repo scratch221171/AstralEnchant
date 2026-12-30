@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "astralenchant:vex_wing"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "tag": "c:dyes/light_blue"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "astralenchant:familiar_spawn_egg"
+  }
+}

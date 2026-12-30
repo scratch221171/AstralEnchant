@@ -1,0 +1,60 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "progression",
+  "description": "",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "astralenchant:glimmering_sealing_wax"
+  },
+  "name": "item.astralenchant.glimmering_sealing_wax",
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "item": {
+        "count": 1,
+        "item": "astralenchant:glimmering_sealing_wax"
+      },
+      "text": "book.astralenchant.enchanters_guide.progression.glimmering_sealing_wax.desc.text",
+      "title": ""
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "recipe_id_1": "astralenchant:glimmering_sealing_wax",
+      "text": "",
+      "title1": "",
+      "title2": ""
+    },
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.astralenchant.enchanters_guide.progression.glimmering_sealing_wax.usage.text",
+      "title": "item.astralenchant.glimmering_sealing_wax",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "progression/enchantment_shard",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 1,
+  "x": -9,
+  "y": 1
+}

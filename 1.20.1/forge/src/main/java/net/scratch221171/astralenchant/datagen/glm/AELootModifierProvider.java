@@ -8,6 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraftforge.common.data.GlobalLootModifierProvider;
+import net.minecraftforge.common.loot.LootTableIdCondition;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.common.init.AELootTables;
@@ -48,6 +49,14 @@ public class AELootModifierProvider extends GlobalLootModifierProvider {
         add(
                 name,
                 new MysticRemnantsLootModifier(
-                        new LootItemCondition[] {isTarget}, table, CHANCE_PER_LEVEL, chanceWhenDisabled));
+                        new LootItemCondition[] {isTarget, isOwnTableOf(type)},
+                        table,
+                        CHANCE_PER_LEVEL,
+                        chanceWhenDisabled));
+    }
+
+    /** 同じモブに別の表を追加で引くmod(Corail Tombstoneなど)があり、そのたびに抽選すると落ちすぎる */
+    private static LootItemCondition isOwnTableOf(EntityType<?> type) {
+        return LootTableIdCondition.builder(type.getDefaultLootTable()).build();
     }
 }

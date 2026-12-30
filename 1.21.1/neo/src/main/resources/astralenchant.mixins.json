@@ -10,6 +10,7 @@
     "BlockBehaviourMixin",
     "DamageSourceMixin",
     "EnchantCommandMixin",
+    "EnchantmentHelperMixin",
     "EnchantmentMixin",
     "ExperienceOrbMixin",
     "FoodDataMixin",

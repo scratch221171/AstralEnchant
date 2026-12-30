@@ -8,6 +8,10 @@
       "predicate": {
         "type": "minecraft:witch"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/witch"
     }
   ],
   "table": "astralenchant:entities/nether_wart"

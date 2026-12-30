@@ -30,6 +30,7 @@ public abstract class BlockBreakerMixin {
                                     "Lnet/minecraft/world/level/block/state/BlockState;getDestroySpeed(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F"))
     private float astralenchant$breakUnbreakable(
             BlockState state, BlockGetter level, BlockPos pos, Operation<Float> original) {
-        return AlmightyHandler.modifyDestroySpeed(original.call(state, level, pos), state, getTool());
+        float hardness = original.call(state, level, pos);
+        return hardness < 0 ? AlmightyHandler.modifyDestroySpeed(hardness, state, getTool()) : hardness;
     }
 }

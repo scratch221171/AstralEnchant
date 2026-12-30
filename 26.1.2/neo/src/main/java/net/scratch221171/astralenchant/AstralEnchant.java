@@ -43,6 +43,8 @@ public class AstralEnchant {
         AEDataComponents.register(modEventBus);
         AEMenuTypes.register(modEventBus);
         AEAttributes.register(modEventBus);
+        AEEntityTypes.register(modEventBus);
+        AERecipeSerializers.register(modEventBus);
 
         if (ModList.get().isLoaded("curios")) {
             CuriosCompat.registerCuriosEvents();
@@ -105,6 +107,19 @@ public class AstralEnchant {
             event.accept(AEItems.ARCANIUM_CHESTPLATE);
             event.accept(AEItems.ARCANIUM_LEGGINGS);
             event.accept(AEItems.ARCANIUM_BOOTS);
+            event.accept(AEItems.ARCANIUM_SWORD);
+            event.accept(AEItems.ARCANIUM_AXE);
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(AEItems.ARCANIUM_SHOVEL);
+            event.accept(AEItems.ARCANIUM_PICKAXE);
+            event.accept(AEItems.ARCANIUM_AXE);
+            event.accept(AEItems.ARCANIUM_HOE);
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(AEItems.FAMILIAR_SPAWN_EGG);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {

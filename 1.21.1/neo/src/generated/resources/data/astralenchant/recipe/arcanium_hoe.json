@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": {
+      "tag": "c:ingots/arcanium"
+    },
+    "2": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "11",
+    " 2",
+    " 2"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astralenchant:arcanium_hoe"
+  }
+}

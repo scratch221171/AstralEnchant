@@ -7,9 +7,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,12 +20,16 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.scratch221171.astralenchant.Constants;
 
 /**
  * ドアやベッドのように、同じブロックがいくつか組み合わさって一つのものになっているときの、すべての部品。
@@ -33,6 +40,9 @@ import net.minecraft.world.phys.Vec3;
 record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
     private static final int MAX_PARTS = 64;
     private static final int SKY_MARGIN = 8;
+
+    private static boolean isProbing;
+    private static boolean hasSpawnedItems;
 
     static BlockParts find(BlockState state, ServerLevel level, BlockPos pos, Player player) {
         var states = new LinkedHashMap<BlockPos, BlockState>();
@@ -65,6 +75,12 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
 
     /** 別々に置かれたものも含む */
     static Map<BlockPos, BlockState> findConnected(BlockState state, ServerLevel level, BlockPos pos) {
+        return findConnected(state, level, pos, false);
+    }
+
+    /** @param includesSameState 状態まで同じものは普通は別々に置かれたものなので、falseなら除く */
+    static Map<BlockPos, BlockState> findConnected(
+            BlockState state, ServerLevel level, BlockPos pos, boolean includesSameState) {
         var states = new LinkedHashMap<BlockPos, BlockState>();
         states.put(pos, state);
         var queue = new ArrayDeque<>(states.keySet());
@@ -74,7 +90,8 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
                 var to = from.relative(direction);
                 if (states.containsKey(to) || !level.isLoaded(to)) continue;
                 var toState = level.getBlockState(to);
-                if (!toState.is(state.getBlock()) || toState == states.get(from)) continue;
+                if (!toState.is(state.getBlock())) continue;
+                if (!includesSameState && toState == states.get(from)) continue;
                 states.put(to, toState);
                 queue.add(to);
             }
@@ -140,8 +157,40 @@ record BlockParts(Map<BlockPos, BlockState> states, BlockPos main) {
 
     private static boolean breaksNextTo(
             BlockState neighbor, BlockState state, ServerLevel level, BlockPos pos, Direction direction) {
-        return state.updateShape(level, level, pos, direction, pos.relative(direction), neighbor, level.getRandom())
-                .isAir();
+        var be = level.getBlockEntity(pos);
+        var data = be == null ? null : be.saveCustomOnly(level.registryAccess());
+        try {
+            return probe(() -> state.updateShape(
+                            level, level, pos, direction, pos.relative(direction), neighbor, level.getRandom())
+                    .isAir());
+        } finally {
+            if (hasSpawnedItems && be != null) load(be, data, level);
+        }
+    }
+
+    /** 調べている間に落ちたアイテムは、増えてしまわないように取り消す */
+    static <T> T probe(Supplier<T> action) {
+        isProbing = true;
+        hasSpawnedItems = false;
+        try {
+            return action.get();
+        } finally {
+            isProbing = false;
+        }
+    }
+
+    /** 部品が消えるかどうかを聞いたり、ドロップを計算したりしただけで、中身をその場に落としてしまうブロックがある */
+    static boolean cancelProbedDrop(EntityJoinLevelEvent event) {
+        if (!isProbing || event.getLevel().isClientSide()) return false;
+        hasSpawnedItems = true;
+        event.setCanceled(true);
+        return true;
+    }
+
+    private static void load(BlockEntity be, CompoundTag data, ServerLevel level) {
+        try (var reporter = new ProblemReporter.ScopedCollector(be.problemPath(), Constants.LOGGER)) {
+            be.loadCustomOnly(TagValueInput.create(reporter, level.registryAccess(), data));
+        }
     }
 
     /** 水没状態のように、たまたま違うだけのプロパティは含めない */

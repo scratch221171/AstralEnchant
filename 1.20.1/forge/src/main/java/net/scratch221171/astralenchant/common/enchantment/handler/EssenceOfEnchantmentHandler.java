@@ -25,7 +25,11 @@ public class EssenceOfEnchantmentHandler {
         // 追加しながらは回せないので、写しておく
         var modifiers = List.copyOf(event.getModifiers().entries());
         addBonuses(
-                stack, level, modifiers, event::addModifier, event.getSlotType().getName());
+                stack,
+                level,
+                modifiers,
+                (attribute, modifier) -> AttributeEffectHandler.addModifier(event, attribute, modifier),
+                event.getSlotType().getName());
     }
 
     public static void addBonuses(

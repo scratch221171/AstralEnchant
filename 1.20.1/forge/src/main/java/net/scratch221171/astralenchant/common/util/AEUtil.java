@@ -81,7 +81,9 @@ public class AEUtil {
         }
     }
 
+    /** 名前の前に印を付けるときに、元の名前をその中に入れ直すmodもある(Apothic Enchantingなど) */
     public static boolean isTranslationOf(Component c, String key) {
-        return c.getContents() instanceof TranslatableContents t && t.getKey().equals(key);
+        return c.getContents() instanceof TranslatableContents t && t.getKey().equals(key)
+                || c.getSiblings().stream().anyMatch(sibling -> isTranslationOf(sibling, key));
     }
 }

@@ -20,9 +20,11 @@ import net.scratch221171.astralenchant.common.registry.AEAttributes;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
 import net.scratch221171.astralenchant.common.registry.AECreativeTabs;
 import net.scratch221171.astralenchant.common.registry.AEEnchantmentRegistry;
+import net.scratch221171.astralenchant.common.registry.AEEntityTypes;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 import net.scratch221171.astralenchant.common.registry.AELootModifiers;
 import net.scratch221171.astralenchant.common.registry.AEMenuTypes;
+import net.scratch221171.astralenchant.common.registry.AERecipeSerializers;
 import net.scratch221171.astralenchant.compat.clumps.ClumpsCompat;
 import net.scratch221171.astralenchant.compat.curios.CuriosCompat;
 import net.scratch221171.astralenchant.config.ModConfigs;
@@ -47,6 +49,8 @@ public class AstralEnchant {
         AEEnchantmentRegistry.register(modEventBus);
         AEMenuTypes.register(modEventBus);
         AEAttributes.register(modEventBus);
+        AEEntityTypes.register(modEventBus);
+        AERecipeSerializers.register(modEventBus);
         AECreativeTabs.register(modEventBus);
         AELootModifiers.register(modEventBus);
 
@@ -72,6 +76,17 @@ public class AstralEnchant {
             event.accept(AEItems.ARCANIUM_CHESTPLATE);
             event.accept(AEItems.ARCANIUM_LEGGINGS);
             event.accept(AEItems.ARCANIUM_BOOTS);
+            event.accept(AEItems.ARCANIUM_SWORD);
+            event.accept(AEItems.ARCANIUM_AXE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(AEItems.ARCANIUM_SHOVEL);
+            event.accept(AEItems.ARCANIUM_PICKAXE);
+            event.accept(AEItems.ARCANIUM_AXE);
+            event.accept(AEItems.ARCANIUM_HOE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(AEItems.FAMILIAR_SPAWN_EGG);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(AEBlocks.ENCHANTERS_WORKBENCH);

@@ -19,6 +19,7 @@ import net.neoforged.neoforge.common.conditions.NotCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.common.condition.ConfigCondition;
@@ -48,6 +49,7 @@ public class AELootModifierProvider extends GlobalLootModifierProvider {
         addMysticRemnantsDrop(name, type, table);
         var conditions = new LootItemCondition[] {
             is(type),
+            isOwnTableOf(type),
             LootItemKilledByPlayerCondition.killedByPlayer().build(),
             LootItemRandomChanceCondition.randomChance(CHANCE_PER_LEVEL).build()
         };
@@ -64,7 +66,9 @@ public class AELootModifierProvider extends GlobalLootModifierProvider {
         add(
                 name,
                 new AddTableLootModifier(
-                        new LootItemCondition[] {is(type), chance}, IGlobalLootModifier.DEFAULT_PRIORITY, table),
+                        new LootItemCondition[] {is(type), isOwnTableOf(type), chance},
+                        IGlobalLootModifier.DEFAULT_PRIORITY,
+                        table),
                 new ConfigCondition(ConfigID.MYSTIC_REMNANTS));
     }
 
@@ -72,6 +76,13 @@ public class AELootModifierProvider extends GlobalLootModifierProvider {
         return LootItemEntityPropertyCondition.hasProperties(
                         LootContext.EntityTarget.THIS,
                         EntityPredicate.Builder.entity().of(registries.lookupOrThrow(Registries.ENTITY_TYPE), type))
+                .build();
+    }
+
+    /** 同じモブに別の表を追加で引くmod(Corail Tombstoneなど)があり、そのたびに抽選すると落ちすぎる */
+    private static LootItemCondition isOwnTableOf(EntityType<?> type) {
+        return LootTableIdCondition.builder(
+                        type.getDefaultLootTable().orElseThrow().identifier())
                 .build();
     }
 }

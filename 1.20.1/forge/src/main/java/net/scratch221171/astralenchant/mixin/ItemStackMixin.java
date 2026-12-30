@@ -17,13 +17,14 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.extensions.IForgeItemStack;
+import net.scratch221171.astralenchant.common.component.AEItemData;
 import net.scratch221171.astralenchant.common.enchantment.handler.AffinityHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverloadHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
-import net.scratch221171.astralenchant.common.item.AEArmorItem;
+import net.scratch221171.astralenchant.common.item.IEnchantmentKeeper;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -113,10 +114,16 @@ public abstract class ItemStackMixin implements IForgeItemStack {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;shrink(I)V"))
     private void astralenchant$dropBooksOnBreak(
             ItemStack stack, int amount, Operation<Void> original, @Local(argsOnly = true) LivingEntity entity) {
-        if (stack.getItem() instanceof AEArmorItem) {
-            AEArmorItem.dropBookOnBreak(stack, entity);
+        if (stack.getItem() instanceof IEnchantmentKeeper) {
+            IEnchantmentKeeper.dropBookOnBreak(stack, entity);
         }
         original.call(stack, amount);
+    }
+
+    @WrapMethod(method = "hasFoil")
+    private boolean astralenchant$overrideGlint(Operation<Boolean> original) {
+        Boolean hasGlint = AEItemData.getGlint((ItemStack) (Object) this);
+        return hasGlint != null ? hasGlint : original.call();
     }
 
     // 耐久力の計算が終わって、減る量が決まった直後

@@ -18,8 +18,10 @@ import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
 import net.scratch221171.astralenchant.common.item.AEItem;
 import net.scratch221171.astralenchant.common.item.ArcaniumArmorItem;
+import net.scratch221171.astralenchant.common.item.ArcaniumTools;
 import net.scratch221171.astralenchant.common.item.EnchantmentSeedsItem;
 import net.scratch221171.astralenchant.common.item.EnderHandItem;
+import net.scratch221171.astralenchant.common.item.FamiliarSpawnEggItem;
 import net.scratch221171.astralenchant.common.util.CommonUtil;
 import org.jspecify.annotations.Nullable;
 
@@ -73,6 +75,21 @@ public class AEItems {
             Style.EMPTY.withColor(ChatFormatting.GRAY),
             EnderHandItem::new);
 
+    public static final DeferredItem<AEItem> GLIMMERING_SEALING_WAX = registerAEItem(
+            ID.GLIMMERING_SEALING_WAX,
+            p -> p.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true),
+            Desc.defaultKey(),
+            Style.EMPTY.withColor(ChatFormatting.GRAY));
+
+    public static final DeferredItem<FamiliarSpawnEggItem> FAMILIAR_SPAWN_EGG = registerAEItem(
+            ID.FAMILIAR_SPAWN_EGG, UnaryOperator.identity(), Desc.defaultKey(), null, FamiliarSpawnEggItem::new);
+
+    public static final DeferredItem<? extends Item>
+            ARCANIUM_SWORD = REGISTER.registerItem(ID.ARCANIUM_SWORD, ArcaniumTools.Sword::new),
+            ARCANIUM_PICKAXE = REGISTER.registerItem(ID.ARCANIUM_PICKAXE, ArcaniumTools.Pickaxe::new),
+            ARCANIUM_AXE = REGISTER.registerItem(ID.ARCANIUM_AXE, ArcaniumTools.Axe::new),
+            ARCANIUM_SHOVEL = REGISTER.registerItem(ID.ARCANIUM_SHOVEL, ArcaniumTools.Shovel::new),
+            ARCANIUM_HOE = REGISTER.registerItem(ID.ARCANIUM_HOE, ArcaniumTools.Hoe::new);
     public static final DeferredItem<ArcaniumArmorItem>
             ARCANIUM_HELMET = registerArcaniumArmor(ID.ARCANIUM_HELMET, ArmorType.HELMET),
             ARCANIUM_CHESTPLATE = registerArcaniumArmor(ID.ARCANIUM_CHESTPLATE, ArmorType.CHESTPLATE),

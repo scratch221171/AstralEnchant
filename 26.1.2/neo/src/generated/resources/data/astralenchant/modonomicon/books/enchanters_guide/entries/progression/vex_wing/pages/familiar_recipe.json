@@ -1,0 +1,9 @@
+{
+  "type": "modonomicon:crafting_recipe",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "familiar_recipe",
+  "recipe_id_1": "astralenchant:familiar_spawn_egg",
+  "sort_number": 2
+}

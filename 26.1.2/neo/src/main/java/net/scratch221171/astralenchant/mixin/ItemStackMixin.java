@@ -1,6 +1,5 @@
 package net.scratch221171.astralenchant.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -23,10 +22,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
-import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
-import net.scratch221171.astralenchant.common.item.AEArmorItem;
+import net.scratch221171.astralenchant.common.item.IEnchantmentKeeper;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jspecify.annotations.Nullable;
@@ -125,22 +123,10 @@ public abstract class ItemStackMixin implements IItemStackExtension {
             int amount,
             Operation<Void> original,
             @Local(argsOnly = true) @Nullable LivingEntity entity) {
-        if (stack.getItem() instanceof AEArmorItem) {
-            AEArmorItem.dropBookOnBreak(stack, entity);
+        if (stack.getItem() instanceof IEnchantmentKeeper) {
+            IEnchantmentKeeper.dropBookOnBreak(stack, entity);
         }
 
         original.call(stack, amount);
-    }
-
-    @ModifyExpressionValue(
-            method =
-                    "processDurabilityChange(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)I",
-            at =
-                    @At(
-                            value = "INVOKE",
-                            target =
-                                    "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;processDurabilityChange(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;I)I"))
-    private int astralenchant$consumeExtraDurability(int postUnbreakingDamage) {
-        return OverMendingHandler.consumeExtraDurability((ItemStack) (Object) this, postUnbreakingDamage);
     }
 }

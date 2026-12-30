@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -48,9 +49,19 @@ public class EnchantmentEvents {
         FeatherTouchHandler.setDrop(e);
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onBlockDropsChanged(BlockDropsEvent e) {
+        FeatherTouchHandler.keepSavedDrop(e);
+    }
+
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         WeaponUtil.markProjectile(e);
+    }
+
+    // 落ちたアイテムを直接回収するmodより先に、中身を入れておく
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onItemJoinLevel(EntityJoinLevelEvent e) {
         FeatherTouchHandler.recordOwnDrop(e);
     }
 
@@ -65,9 +76,20 @@ public class EnchantmentEvents {
         MimicryHandler.preventDodge(e);
     }
 
-    @SubscribeEvent
+    // 倒れたときに持ち物を預かるmodが防具を取り除いてしまう前に復活させる
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     private static void onLivingDeath(LivingDeathEvent e) {
         LastStandHandler.revivePlayer(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    private static void onPickupXp(PlayerXpEvent.PickupXp e) {
+        OverMendingHandler.startPickup(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    private static void onPickupXpEnd(PlayerXpEvent.PickupXp e) {
+        OverMendingHandler.endPickup();
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

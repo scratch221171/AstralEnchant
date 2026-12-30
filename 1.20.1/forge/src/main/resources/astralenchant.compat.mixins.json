@@ -9,6 +9,8 @@
     "epicfight.EntityStateAccessor",
     "epicfight.EpicFightDamageSourceMixin",
     "ftbultimine.FTBUltimineMixin",
+    "gtceu.ToolHelperMixin",
+    "industrialforegoing.MycelialDataManagerMixin",
     "justdirethings.BlockBreakerMixin",
     "tconstruct.ToolDamageUtilMixin",
     "universalenchants.ModEnchantCommandMixin"

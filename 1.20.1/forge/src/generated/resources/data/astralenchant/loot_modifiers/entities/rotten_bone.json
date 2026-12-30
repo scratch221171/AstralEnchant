@@ -9,6 +9,10 @@
       "predicate": {
         "type": "minecraft:stray"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/stray"
     }
   ],
   "table": "astralenchant:entities/rotten_bone"

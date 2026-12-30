@@ -8,6 +8,10 @@
       "predicate": {
         "type": "minecraft:wither"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/wither"
     }
   ],
   "table": "astralenchant:entities/wither_skeleton_skull"

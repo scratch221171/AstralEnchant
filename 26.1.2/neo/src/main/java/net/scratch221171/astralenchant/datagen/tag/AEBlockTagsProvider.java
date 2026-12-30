@@ -21,6 +21,7 @@ public class AEBlockTagsProvider extends BlockTagsProvider {
             "immersiveengineering:circuit_table",
             "immersiveengineering:cloche",
             "immersiveengineering:current_transformer",
+            "immersiveengineering:feedthrough",
             "immersiveengineering:fluid_pump",
             "immersiveengineering:sample_drill",
             "immersiveengineering:steel_post",
@@ -33,6 +34,18 @@ public class AEBlockTagsProvider extends BlockTagsProvider {
             "immersiveengineering:watermill",
             "immersiveengineering:windmill",
             "immersiveengineering:workbench");
+
+    // 設置した後にアイテムの専用の値も読み込んで、エネルギーを上書きしたり液体を足したりするので、その値を付けて落とす普段の壊れ方に任せる
+    private static final List<String> READ_FROM_ITEM =
+            List.of("evilcraft:entangled_chalice", "ironfurnaces:heater", "stellaris:power_bank_t1");
+
+    // 本体は別のブロックなのに、部品にもアイテムがあって見分けられず、本体を残して部品だけが取れてしまう
+    private static final List<String> MACHINE_PARTS = List.of(
+            "witchery:altar_component",
+            "witchery:cauldron_component",
+            "witchery:component",
+            "witchery:distillery_component",
+            "witchery:iron_witches_oven_fume_extension_component");
 
     public AEBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, Constants.MODID);
@@ -51,5 +64,7 @@ public class AEBlockTagsProvider extends BlockTagsProvider {
 
         var ignored = getOrCreateRawBuilder(AETags.Blocks.FEATHER_TOUCH_IGNORED);
         FEATHER_TOUCH_IGNORED.forEach(id -> ignored.addOptionalElement(Identifier.parse(id)));
+        READ_FROM_ITEM.forEach(id -> ignored.addOptionalElement(Identifier.parse(id)));
+        MACHINE_PARTS.forEach(id -> ignored.addOptionalElement(Identifier.parse(id)));
     }
 }

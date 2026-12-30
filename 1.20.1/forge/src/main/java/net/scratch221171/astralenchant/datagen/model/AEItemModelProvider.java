@@ -1,8 +1,11 @@
 package net.scratch221171.astralenchant.datagen.model;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.TieredItem;
 import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -17,9 +20,15 @@ public class AEItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         AEItems.REGISTER.getEntries().forEach(entry -> {
-            if (!(entry.get() instanceof BlockItem)) basicItem(entry.get());
+            if (entry.get() instanceof TieredItem) handheldItem(entry.get());
+            else if (!(entry.get() instanceof BlockItem)) basicItem(entry.get());
         });
         mirrorInLeftHand(basicItem(AEItems.ENDER_HAND.get()));
+    }
+
+    private void handheldItem(Item item) {
+        String name = BuiltInRegistries.ITEM.getKey(item).getPath();
+        singleTexture(name, mcLoc("item/handheld"), "layer0", modLoc("item/" + name));
     }
 
     // 平らなアイテムは、裏返すと左右が反転して見える。位置と大きさは、右手に持ったとき(minecraft:item/generated)と同じ

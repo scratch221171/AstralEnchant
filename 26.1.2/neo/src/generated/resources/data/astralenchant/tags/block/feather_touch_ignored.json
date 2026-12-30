@@ -21,6 +21,10 @@
       "required": false
     },
     {
+      "id": "immersiveengineering:feedthrough",
+      "required": false
+    },
+    {
       "id": "immersiveengineering:fluid_pump",
       "required": false
     },
@@ -66,6 +70,38 @@
     },
     {
       "id": "immersiveengineering:workbench",
+      "required": false
+    },
+    {
+      "id": "evilcraft:entangled_chalice",
+      "required": false
+    },
+    {
+      "id": "ironfurnaces:heater",
+      "required": false
+    },
+    {
+      "id": "stellaris:power_bank_t1",
+      "required": false
+    },
+    {
+      "id": "witchery:altar_component",
+      "required": false
+    },
+    {
+      "id": "witchery:cauldron_component",
+      "required": false
+    },
+    {
+      "id": "witchery:component",
+      "required": false
+    },
+    {
+      "id": "witchery:distillery_component",
+      "required": false
+    },
+    {
+      "id": "witchery:iron_witches_oven_fume_extension_component",
       "required": false
     }
   ]

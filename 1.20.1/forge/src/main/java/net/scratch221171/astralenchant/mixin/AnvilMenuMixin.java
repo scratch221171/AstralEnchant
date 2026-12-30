@@ -12,10 +12,12 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.scratch221171.astralenchant.common.enchantment.AEEnchantment;
 import net.scratch221171.astralenchant.common.enchantment.handler.AffinityHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.CurseOfEnchantmentHandler;
+import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(AnvilMenu.class)
+// 自分の道具に付けられるかを独自に決め直すmod(GregTechなど)より後に適用して、結果を上書きする
+@Mixin(value = AnvilMenu.class, priority = 1500)
 public abstract class AnvilMenuMixin {
     @WrapMethod(method = "createResult")
     private void astralenchant$wrapCreateResult(Operation<Void> original) {
@@ -42,7 +44,8 @@ public abstract class AnvilMenuMixin {
                                     "Lnet/minecraft/world/item/enchantment/Enchantment;canEnchant(Lnet/minecraft/world/item/ItemStack;)Z"))
     private boolean astralenchant$allowAnyEnchantment(
             Enchantment enchantment, ItemStack stack, Operation<Boolean> original) {
-        return original.call(enchantment, stack) || AffinityHandler.hasAffinity(stack);
+        if (original.call(enchantment, stack) || AffinityHandler.hasAffinity(stack)) return true;
+        return enchantment instanceof AEEnchantment ae && ae.key() == AEEnchantments.AFFINITY && ae.canEnchant(stack);
     }
 
     /**

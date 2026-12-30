@@ -8,6 +8,10 @@
       "predicate": {
         "type": "minecraft:warden"
       }
+    },
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/warden"
     }
   ],
   "table": "astralenchant:entities/echo_shard"

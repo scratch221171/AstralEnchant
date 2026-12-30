@@ -3,6 +3,7 @@ package net.scratch221171.astralenchant.datagen.model;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.TieredItem;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -17,7 +18,8 @@ public class AEItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         AEItems.REGISTER.getEntries().forEach(entry -> {
-            if (!(entry.get() instanceof BlockItem)) basicItem(entry.get());
+            if (entry.get() instanceof TieredItem) handheldItem(entry.get());
+            else if (!(entry.get() instanceof BlockItem)) basicItem(entry.get());
         });
         mirrorInLeftHand(basicItem(AEItems.ENDER_HAND.get()));
     }

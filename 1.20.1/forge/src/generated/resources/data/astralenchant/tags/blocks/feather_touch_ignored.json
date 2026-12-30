@@ -21,6 +21,10 @@
       "required": false
     },
     {
+      "id": "immersiveengineering:feedthrough",
+      "required": false
+    },
+    {
       "id": "immersiveengineering:fluid_pump",
       "required": false
     },
