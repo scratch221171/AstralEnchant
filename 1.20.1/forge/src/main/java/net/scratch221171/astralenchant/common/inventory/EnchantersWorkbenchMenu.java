@@ -123,7 +123,7 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
 
         updatingResult = true;
         try {
-            if (input.isEmpty() || pendingToggles.isEmpty() || CurseOfEnchantmentHandler.isCursed(input)) {
+            if (input.isEmpty() || pendingToggles.isEmpty() || isLocked(input)) {
                 this.resultSlots.setItem(OUTPUT_SLOT, ItemStack.EMPTY);
                 return;
             }
@@ -133,6 +133,12 @@ public class EnchantersWorkbenchMenu extends AbstractContainerMenu {
         } finally {
             updatingResult = false;
         }
+    }
+
+    /** 本に付いているだけの呪いは効果を持たないので、別に調べる */
+    public static boolean isLocked(ItemStack stack) {
+        return CurseOfEnchantmentHandler.isCursed(stack)
+                || AEUtil.getStoredEnchantmentLevel(AEEnchantments.CURSE_OF_ENCHANTMENT, stack) > 0;
     }
 
     public static ItemStack applyToggles(ItemStack input, Set<ResourceKey<Enchantment>> toggles) {

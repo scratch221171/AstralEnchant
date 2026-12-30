@@ -65,6 +65,9 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
         addBlock(AEBlocks.ENCHANTERS_WORKBENCH, "Enchanter's Workbench");
         add("container." + Constants.MODID + ".enchanters_workbench", "Switch Enchantments");
         add("gui." + Constants.MODID + ".enchanters_workbench.locked_curse", "Curse enchantments can't be toggled!");
+        add(
+                "gui." + Constants.MODID + ".enchanters_workbench.locked_item",
+                "This item's enchantments can't be changed!");
         add("gui." + Constants.MODID + ".enchanters_workbench.locked_conflict", "Conflicts with another enchantment!");
         add("container.enchanters_workbench.cost", "Switching Cost: %1$s");
 

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "astralenchant:item/familiar_spawn_egg"
+    "model": "minecraft:item/vex_spawn_egg"
   }
 }

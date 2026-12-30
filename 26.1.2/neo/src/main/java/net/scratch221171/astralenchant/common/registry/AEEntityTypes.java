@@ -28,7 +28,6 @@ public class AEEntityTypes {
                     .passengerAttachments(0.7375F)
                     .ridingOffset(0.04F)
                     .clientTrackingRange(8)
-                    .notInPeaceful()
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ModUtils.loc(ID.FAMILIAR))));
 
     public static void register(IEventBus eventBus) {

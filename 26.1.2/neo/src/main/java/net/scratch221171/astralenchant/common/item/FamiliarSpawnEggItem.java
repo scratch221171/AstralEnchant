@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -29,8 +28,7 @@ public class FamiliarSpawnEggItem extends AEItem {
     public @NonNull InteractionResult useOn(UseOnContext context) {
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         Player player = context.getPlayer();
-        // ピースフルでは、出しても消えてしまう
-        if (player == null || level.getDifficulty() == Difficulty.PEACEFUL) return InteractionResult.FAIL;
+        if (player == null) return InteractionResult.FAIL;
 
         BlockPos clicked = context.getClickedPos();
         boolean isPassable =

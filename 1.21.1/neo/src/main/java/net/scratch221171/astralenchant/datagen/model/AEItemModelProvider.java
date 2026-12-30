@@ -8,6 +8,7 @@ import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.scratch221171.astralenchant.Constants;
+import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 
 public class AEItemModelProvider extends ItemModelProvider {
@@ -18,9 +19,11 @@ public class AEItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         AEItems.REGISTER.getEntries().forEach(entry -> {
+            if (entry == AEItems.FAMILIAR_SPAWN_EGG) return;
             if (entry.get() instanceof TieredItem) handheldItem(entry.get());
             else if (!(entry.get() instanceof BlockItem)) basicItem(entry.get());
         });
+        withExistingParent(ID.FAMILIAR_SPAWN_EGG, mcLoc("item/template_spawn_egg"));
         mirrorInLeftHand(basicItem(AEItems.ENDER_HAND.get()));
     }
 

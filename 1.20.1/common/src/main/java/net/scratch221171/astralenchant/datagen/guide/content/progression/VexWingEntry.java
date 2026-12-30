@@ -65,10 +65,10 @@ public class VexWingEntry extends ItemEntry {
                 .withTitle("entity." + Constants.MODID + "." + ID.FAMILIAR)
                 .withText(pageText("""
                         It can't teleport, so it vanishes if left too far behind.   \s
-                        It can't exist on Peaceful, and iron golems still see it as a monster. It drops nothing.
+                        It stays even on Peaceful, and golems leave it alone. It drops nothing.
                         """, """
                         　テレポートはできないので、離れすぎると消えてしまいます。   \s
-                        　ピースフルでは存在できず、アイアンゴーレムには敵とみなされます。倒されても何も落としません。
+                        　ピースフルでも消えず、ゴーレムにも襲われません。倒されても何も落としません。
                         """)));
     }
 }

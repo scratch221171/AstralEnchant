@@ -10,6 +10,7 @@ import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.scratch221171.astralenchant.Constants;
+import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 
 public class AEItemModelProvider extends ItemModelProvider {
@@ -20,9 +21,11 @@ public class AEItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         AEItems.REGISTER.getEntries().forEach(entry -> {
+            if (entry.get() == AEItems.FAMILIAR_SPAWN_EGG.get()) return;
             if (entry.get() instanceof TieredItem) handheldItem(entry.get());
             else if (!(entry.get() instanceof BlockItem)) basicItem(entry.get());
         });
+        withExistingParent(ID.FAMILIAR_SPAWN_EGG, mcLoc("item/template_spawn_egg"));
         mirrorInLeftHand(basicItem(AEItems.ENDER_HAND.get()));
     }
 

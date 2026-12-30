@@ -3,6 +3,8 @@ package net.scratch221171.astralenchant.datagen.model;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
@@ -12,6 +14,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.item.AEArmorItem;
@@ -51,9 +54,12 @@ public class AEModelProvider extends ModelProvider {
                         ModelTemplates.CUBE_BOTTOM_TOP));
 
         AEItems.REGISTER.getEntries().forEach(entry -> {
-            if (entry.get() instanceof BlockItem) return;
+            if (entry.get() instanceof BlockItem || entry == AEItems.FAMILIAR_SPAWN_EGG) return;
             itemModels.generateFlatItem(entry.get(), templateOf(entry.get()));
         });
+        itemModels.itemModelOutput.accept(
+                AEItems.FAMILIAR_SPAWN_EGG.get(),
+                ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(Items.VEX_SPAWN_EGG)));
     }
 
     private static ModelTemplate templateOf(Item item) {

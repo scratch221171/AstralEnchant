@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.scratch221171.astralenchant.common.entity.Familiar;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
@@ -69,5 +70,11 @@ public class LivingEntityMixin {
         var self = (LivingEntity) (Object) this;
         int protection = EnchantmentHelper.getDamageProtection(self.getArmorSlots(), source);
         return protection <= 0 ? damage : CombatRules.getDamageAfterMagicAbsorb(damage, protection);
+    }
+
+    /** {@code setTarget}を止めるだけだと、ゴーレムが近くの使い魔を選び続けて、本物の敵を狙わなくなる */
+    @ModifyReturnValue(method = "canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("RETURN"))
+    private boolean astralenchant$ignoreFamiliar(boolean canAttack, LivingEntity target) {
+        return canAttack && !Familiar.isIgnoredBy((LivingEntity) (Object) this, target);
     }
 }

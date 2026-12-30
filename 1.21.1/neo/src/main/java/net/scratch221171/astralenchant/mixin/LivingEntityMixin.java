@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.scratch221171.astralenchant.common.entity.Familiar;
 import net.scratch221171.astralenchant.common.init.AEAttributes;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
@@ -99,5 +100,11 @@ public class LivingEntityMixin {
             foodData.astralenchant$setPlayer(player);
             foodData.astralenchant$update();
         }
+    }
+
+    /** {@code setTarget}を止めるだけだと、ゴーレムが近くの使い魔を選び続けて、本物の敵を狙わなくなる */
+    @ModifyReturnValue(method = "canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("RETURN"))
+    private boolean astralenchant$ignoreFamiliar(boolean canAttack, LivingEntity target) {
+        return canAttack && !Familiar.isIgnoredBy((LivingEntity) (Object) this, target);
     }
 }

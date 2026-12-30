@@ -45,6 +45,7 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
     private List<DisplayEntry> currentEntries = List.of();
     private int scrollOff;
     private ItemStack shownItem = ItemStack.EMPTY;
+    private boolean isShownItemLocked;
 
     private int shownScrollOff = -1;
     private boolean isDragging;
@@ -88,6 +89,7 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
         boolean itemChanged = !ItemStack.isSameItemSameTags(reference, this.shownItem);
         if (itemChanged) {
             this.shownItem = reference.copy();
+            this.isShownItemLocked = EnchantersWorkbenchMenu.isLocked(reference);
             this.currentEntries =
                     reference.isEmpty() ? List.of() : EnchantersWorkbenchMenu.getEnchantmentList(reference);
         }
@@ -105,7 +107,7 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
                 DisplayEntry entry = this.currentEntries.get(dataIndex);
                 button.setEntry(entry, resolveName(entry));
                 button.visible = true;
-                button.active = !entry.curse() && !entry.blockedByConflict();
+                button.active = !this.isShownItemLocked && !entry.curse() && !entry.blockedByConflict();
                 button.setTooltip(resolveTooltip(entry));
             } else {
                 button.setEntry(null, null);
@@ -133,7 +135,10 @@ public class EnchantersWorkbenchScreen extends AbstractContainerScreen<Enchanter
         return component.withStyle(color);
     }
 
-    @Nullable private static Tooltip resolveTooltip(DisplayEntry entry) {
+    @Nullable private Tooltip resolveTooltip(DisplayEntry entry) {
+        if (this.isShownItemLocked) {
+            return Tooltip.create(Component.translatable("gui.astralenchant.enchanters_workbench.locked_item"));
+        }
         if (entry.curse()) {
             return Tooltip.create(Component.translatable("gui.astralenchant.enchanters_workbench.locked_curse"));
         }

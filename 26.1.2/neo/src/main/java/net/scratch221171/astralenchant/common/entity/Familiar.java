@@ -20,8 +20,10 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -127,6 +129,11 @@ public class Familiar extends Vex implements OwnableEntity {
         if (target == getLastHurtByMob()) return true;
         Player owner = getOwningPlayer();
         return owner != null && (target == owner.getLastHurtByMob() || target == owner.getLastHurtMob());
+    }
+
+    /** ゴーレムは、{@link Enemy}をすべて敵とみなす */
+    public static boolean isIgnoredBy(LivingEntity attacker, @Nullable LivingEntity target) {
+        return target instanceof Familiar && attacker instanceof AbstractGolem && !(attacker instanceof Enemy);
     }
 
     @Override
