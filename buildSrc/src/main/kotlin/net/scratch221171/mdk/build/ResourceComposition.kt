@@ -107,6 +107,14 @@ class ResourceComposition internal constructor(private val project: Project) {
             from(resources)
             eachFile(ComposedResourceFilter(resourceDirectory.get().asFile))
         }
+        // IDE launches must restage the mod too. IntelliJ either runs only the classes task before
+        // launching, or creates a JavaExec task that captures runtimeClasspath before the
+        // afterEvaluate block below replaces it, so register the dependency for both up front.
+        val stagedMod = project.files().builtBy(stage)
+        sourceSets.matching { it.name == "main" || it.name == "client" }.all {
+            runtimeClasspath += stagedMod
+            project.tasks.named(classesTaskName) { finalizedBy(stage) }
+        }
         // Resolve the contributors after all optional conventions have registered their outputs.
         project.afterEvaluate {
             stage.configure {
