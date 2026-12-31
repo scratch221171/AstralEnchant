@@ -694,19 +694,17 @@ public class AERecipeProvider extends RecipeProvider {
                     output.withConditions(new ConfigCondition(ConfigID.REPRISAL)),
                     holderLookup,
                     AEEnchantments.REPRISAL,
-                    builder -> builder.unlockedBy(getHasName(AEItems.RESONANT_VESSEL), has(AEItems.RESONANT_VESSEL))
-                            .pattern("123")
-                            .pattern("456")
-                            .pattern("789")
-                            .define('1', Items.CACTUS)
-                            .define('2', Items.LIGHTNING_ROD)
-                            .define('3', Items.SWEET_BERRIES)
-                            .define('4', Items.MAGMA_BLOCK)
-                            .define('5', Items.DRAGON_BREATH)
-                            .define('6', Items.POWDER_SNOW_BUCKET)
-                            .define('7', Items.WITHER_ROSE)
-                            .define('8', AEItems.RESONANT_VESSEL)
-                            .define('9', Items.POINTED_DRIPSTONE));
+                    builder -> builder.unlockedBy(
+                                    getHasName(AEItems.ENCHANTMENT_VESSEL), has(AEItems.ENCHANTMENT_VESSEL))
+                            .pattern("121")
+                            .pattern("343")
+                            .pattern("565")
+                            .define('1', Items.SLIME_BLOCK)
+                            .define('2', Items.OBSERVER)
+                            .define('3', Items.STICKY_PISTON)
+                            .define('4', Items.REPEATER)
+                            .define('5', Items.WIND_CHARGE)
+                            .define('6', AEItems.ENCHANTMENT_VESSEL));
 
             enchantedBookRecipe(
                     output.withConditions(new ConfigCondition(ConfigID.RENOWN)),

@@ -118,7 +118,7 @@ public class AEEnglishLangProvider extends AELangProvider {
         addEnchantmentWithDesc(
                 AEEnchantments.REPRISAL,
                 "Reprisal",
-                "Stores the attacks you take and returns them one at a time to whatever you hit next.");
+                "Stores the attacks you take and returns them all at once to whatever you hit next.");
         addEnchantmentWithDesc(
                 AEEnchantments.RENOWN,
                 "Renown",

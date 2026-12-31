@@ -313,8 +313,17 @@ public class ReprisalHandler {
 
         ListTag learned = getLearned(attacker);
         while (learned.size() > getCapacity(hit.level)) learned.remove(learned.size() - 1);
-        if (learned.isEmpty() || !(learned.remove(0) instanceof CompoundTag attack)) return;
+        var attacks = learned.copy();
+        learned.clear();
+        for (int i = attacks.size() - 1; i >= 0; i--) {
+            if (target.isRemoved() || target.isDeadOrDying() || attacker.isRemoved() || attacker.isDeadOrDying())
+                return;
+            if (attacks.get(i) instanceof CompoundTag attack) returnAttack(level, hit, attack);
+        }
+    }
 
+    private static void returnAttack(ServerLevel level, Hit hit, CompoundTag attack) {
+        LivingEntity target = hit.target;
         // 元の攻撃の無敵時間に阻まれないようにする
         int invulnerableTime = target.invulnerableTime;
         float lastHurt = ((ILivingEntityAccessor) target).astralenchant$getLastHurt();

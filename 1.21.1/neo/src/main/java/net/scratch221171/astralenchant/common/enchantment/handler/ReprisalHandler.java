@@ -292,8 +292,17 @@ public class ReprisalHandler {
 
         ListTag learned = getLearned(attacker);
         while (learned.size() > getCapacity(hit.level)) learned.remove(learned.size() - 1);
-        if (learned.isEmpty() || !(learned.remove(0) instanceof CompoundTag attack)) return;
+        var attacks = learned.copy();
+        learned.clear();
+        for (int i = attacks.size() - 1; i >= 0; i--) {
+            if (target.isRemoved() || target.isDeadOrDying() || attacker.isRemoved() || attacker.isDeadOrDying())
+                return;
+            if (attacks.get(i) instanceof CompoundTag attack) returnAttack(hit, attack);
+        }
+    }
 
+    private static void returnAttack(Hit hit, CompoundTag attack) {
+        LivingEntity target = hit.target;
         // 元の攻撃の無敵時間に阻まれないようにする
         int invulnerableTime = target.invulnerableTime;
         float lastHurt = ((ILivingEntityAccessor) target).astralenchant$getLastHurt();
@@ -303,7 +312,7 @@ public class ReprisalHandler {
         striking = true;
         try {
             if (attack.contains(WEAPON_KEY)) {
-                attackWith(ItemStack.parseOptional(attacker.registryAccess(), attack.getCompound(WEAPON_KEY)), hit);
+                attackWith(ItemStack.parseOptional(hit.attacker.registryAccess(), attack.getCompound(WEAPON_KEY)), hit);
             } else if (!attack.contains(PROJECTILE_KEY) || !hitWithProjectile(returned)) {
                 hurtWithType(hit, attack, returned.damage);
             }

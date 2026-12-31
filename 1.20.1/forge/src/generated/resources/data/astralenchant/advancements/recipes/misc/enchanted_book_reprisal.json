@@ -7,12 +7,12 @@
     }
   ],
   "criteria": {
-    "has_resonant_vessel": {
+    "has_enchantment_vessel": {
       "conditions": {
         "items": [
           {
             "items": [
-              "astralenchant:resonant_vessel"
+              "astralenchant:enchantment_vessel"
             ]
           }
         ]
@@ -28,7 +28,7 @@
   },
   "requirements": [
     [
-      "has_resonant_vessel",
+      "has_enchantment_vessel",
       "has_the_recipe"
     ]
   ],

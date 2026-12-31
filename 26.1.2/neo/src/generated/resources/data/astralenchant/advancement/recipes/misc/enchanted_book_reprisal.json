@@ -7,11 +7,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_resonant_vessel": {
+    "has_enchantment_vessel": {
       "conditions": {
         "items": [
           {
-            "items": "astralenchant:resonant_vessel"
+            "items": "astralenchant:enchantment_vessel"
           }
         ]
       },
@@ -27,7 +27,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_resonant_vessel"
+      "has_enchantment_vessel"
     ]
   ],
   "rewards": {

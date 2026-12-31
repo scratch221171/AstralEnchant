@@ -9,37 +9,28 @@
   ],
   "key": {
     "1": {
-      "item": "minecraft:cactus"
+      "item": "minecraft:slime_block"
     },
     "2": {
-      "item": "minecraft:lightning_rod"
+      "item": "minecraft:observer"
     },
     "3": {
-      "item": "minecraft:sweet_berries"
+      "item": "minecraft:sticky_piston"
     },
     "4": {
-      "item": "minecraft:magma_block"
+      "item": "minecraft:repeater"
     },
     "5": {
-      "item": "minecraft:dragon_breath"
+      "item": "minecraft:phantom_membrane"
     },
     "6": {
-      "item": "minecraft:powder_snow_bucket"
-    },
-    "7": {
-      "item": "minecraft:wither_rose"
-    },
-    "8": {
-      "item": "astralenchant:resonant_vessel"
-    },
-    "9": {
-      "item": "minecraft:pointed_dripstone"
+      "item": "astralenchant:enchantment_vessel"
     }
   },
   "pattern": [
-    "123",
-    "456",
-    "789"
+    "121",
+    "343",
+    "565"
   ],
   "result": {
     "item": "minecraft:enchanted_book",
