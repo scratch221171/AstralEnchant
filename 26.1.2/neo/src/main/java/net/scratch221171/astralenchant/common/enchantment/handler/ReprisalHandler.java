@@ -49,6 +49,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.ModUtils;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
@@ -176,7 +177,12 @@ public class ReprisalHandler {
         Entity direct = source.getDirectEntity();
         if (direct instanceof Projectile projectile) {
             var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, player.registryAccess());
-            projectile.saveWithoutId(output);
+            try {
+                projectile.saveWithoutId(output);
+            } catch (RuntimeException e) {
+                Constants.LOGGER.warn("Could not save {}", EntityType.getKey(projectile.getType()), e);
+                return;
+            }
             CompoundTag data = output.buildResult();
             data.putString("id", EntityType.getKey(projectile.getType()).toString());
             data.remove("UUID");
@@ -332,6 +338,7 @@ public class ReprisalHandler {
         current = returned;
         striking = true;
         try {
+            boolean returnedByMeans = false;
             if (attack.contains(WEAPON_KEY)) {
                 // 覚えた後に、その武器を追加していたmodが外されていることもある
                 ItemStack weapon = ItemStack.OPTIONAL_CODEC
@@ -340,10 +347,11 @@ public class ReprisalHandler {
                                 attack.get(WEAPON_KEY))
                         .result()
                         .orElse(ItemStack.EMPTY);
-                attackWith(weapon, hit);
-            } else if (!attack.contains(PROJECTILE_KEY) || !hitWithProjectile(level, returned)) {
-                hurtWithType(level, hit, attack, returned.damage);
+                returnedByMeans = tryReturn(returned, WEAPON_KEY, () -> attackWith(weapon, hit));
+            } else if (attack.contains(PROJECTILE_KEY)) {
+                returnedByMeans = tryReturn(returned, PROJECTILE_KEY, () -> hitWithProjectile(level, returned));
             }
+            if (!returnedByMeans) hurtWithType(level, hit, attack, returned.damage);
             current = null;
             if (returned.landed && !target.isRemoved() && !target.isDeadOrDying()) {
                 inflictInstantEffects(level, returned);
@@ -357,8 +365,25 @@ public class ReprisalHandler {
         }
     }
 
+    /** 作り直した弾や他のmodの武器は、想定外の使い方をされて例外を出すことがある */
+    private static boolean tryReturn(Return returned, String key, Runnable action) {
+        float health = returned.target.getHealth();
+        try {
+            action.run();
+        } catch (RuntimeException e) {
+            Constants.LOGGER.warn(
+                    "Could not return {}",
+                    returned.attack.getCompoundOrEmpty(key).get("id"),
+                    e);
+        }
+        // 独自の方法で当たりを調べる弾や、独自の殴り方をする武器は、ここまでで何も起こさない
+        if (returned.attempted || !returned.effects.isEmpty() || returned.target.getHealth() != health) return true;
+        returned.projectile = null;
+        return false;
+    }
+
     /** 弾の「当たった処理」だけを動かす。飛ばすと、外れたり、途中で別のものに当たったりする */
-    private static boolean hitWithProjectile(ServerLevel level, Return returned) {
+    private static void hitWithProjectile(ServerLevel level, Return returned) {
         ServerPlayer attacker = returned.attacker;
         LivingEntity target = returned.target;
         CompoundTag data = returned.attack.getCompoundOrEmpty(PROJECTILE_KEY).copy();
@@ -372,7 +397,8 @@ public class ReprisalHandler {
                         level,
                         EntitySpawnReason.LOAD)
                 .orElse(null);
-        if (!(entity instanceof Projectile projectile)) return false;
+        // 保存できない弾は、読み込むと自分で消える
+        if (!(entity instanceof Projectile projectile) || projectile.isRemoved()) return;
 
         Vec3 eye = attacker.getEyePosition();
         Vec3 center = target.getBoundingBox().getCenter();
@@ -388,7 +414,6 @@ public class ReprisalHandler {
         if (projectile instanceof AbstractArrow arrow) arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
 
         returned.projectile = projectile;
-        float health = target.getHealth();
         var result = new EntityHitResult(target, position);
         if (!EventHooks.onProjectileImpact(projectile, result)) {
             ((IProjectileInvoker) projectile).astralenchant$onHit(result);
@@ -396,10 +421,6 @@ public class ReprisalHandler {
             returned.attempted = true;
         }
         projectile.discard();
-        // 独自の方法で当たりを調べる弾は、ここまでで何も起こさない
-        if (returned.attempted || !returned.effects.isEmpty() || target.getHealth() != health) return true;
-        returned.projectile = null;
-        return false;
     }
 
     private static void replaceUUID(CompoundTag data, UUID from, UUID to) {
