@@ -5,8 +5,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.ReactiveArmorHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ReprisalHandler;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
@@ -25,7 +25,7 @@ public class EntityMixin {
         var self = (Entity) (Object) this;
         ((IDamageSourceExtension) source).astralenchant$clearTagOverrides();
         ReactiveArmorHandler.disableDamageTag(self, source);
-        MimicryHandler.disableProjectileTag(source);
+        ReprisalHandler.disableProjectileTag(self, source);
     }
 
     /** 狭い所で匍匐になるのを防ぐ */
@@ -41,6 +41,6 @@ public class EntityMixin {
     /** 火炎耐性などで短くなる前の長さを記録する */
     @Inject(method = "setSecondsOnFire", at = @At("HEAD"))
     private void astralenchant$recordFire(int seconds, CallbackInfo ci) {
-        if ((Object) this instanceof ServerPlayer player) MimicryHandler.recordFire(player, seconds * 20);
+        if ((Object) this instanceof ServerPlayer player) ReprisalHandler.recordFire(player, seconds * 20);
     }
 }

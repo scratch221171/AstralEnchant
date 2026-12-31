@@ -149,7 +149,7 @@ public class AEEnchantments {
             OVER_MENDING = create(ID.OVER_MENDING, Target.DURABILITY, 5, 16, Slots.ANY),
             ALMIGHTY = create(ID.ALMIGHTY, Target.MINING_TOOL, 4, 16, Slots.MAINHAND),
             CURSE_OF_INTANGIBILITY = createCurse(ID.CURSE_OF_INTANGIBILITY, Target.FOOT_ARMOR, 32, Slots.FEET, false),
-            MIMICRY = create(ID.MIMICRY, Target.WEAPON, 3, 32, Slots.MAINHAND),
+            REPRISAL = create(ID.REPRISAL, Target.WEAPON, 3, 32, Slots.MAINHAND),
             RENOWN = create(ID.RENOWN, Target.HEAD_ARMOR, 3, 16, Slots.HEAD);
 
     private static ResourceKey<Enchantment> create(

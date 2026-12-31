@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ReprisalHandler;
 import net.scratch221171.astralenchant.common.entity.Familiar;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.AEUtil;
@@ -81,11 +81,11 @@ public class LivingEntityMixin {
 
     @Inject(method = "tickEffects", at = @At("HEAD"))
     private void astralenchant$startTickingEffects(CallbackInfo ci) {
-        if (!((LivingEntity) (Object) this).level().isClientSide) MimicryHandler.setTickingEffects(true);
+        if (!((LivingEntity) (Object) this).level().isClientSide) ReprisalHandler.setTickingEffects(true);
     }
 
     @Inject(method = "tickEffects", at = @At("RETURN"))
     private void astralenchant$stopTickingEffects(CallbackInfo ci) {
-        if (!((LivingEntity) (Object) this).level().isClientSide) MimicryHandler.setTickingEffects(false);
+        if (!((LivingEntity) (Object) this).level().isClientSide) ReprisalHandler.setTickingEffects(false);
     }
 }

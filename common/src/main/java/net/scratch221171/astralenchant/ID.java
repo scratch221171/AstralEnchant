@@ -60,7 +60,7 @@ public final class ID {
             ALMIGHTY = "almighty",
             CURSE_OF_INTANGIBILITY = "curse_of_intangibility",
             OVER_MENDING = "over_mending",
-            MIMICRY = "mimicry",
+            REPRISAL = "reprisal",
             RENOWN = "renown",
 
             // Attribute

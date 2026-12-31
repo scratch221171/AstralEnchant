@@ -2,12 +2,12 @@
   "neoforge:conditions": [
     {
       "type": "astralenchant:config_condition",
-      "config_id": "mimicry"
+      "config_id": "reprisal"
     }
   ],
   "anvil_cost": 32,
   "description": {
-    "translate": "enchantment.astralenchant.mimicry"
+    "translate": "enchantment.astralenchant.reprisal"
   },
   "max_cost": {
     "base": 0,

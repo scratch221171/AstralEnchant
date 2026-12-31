@@ -709,8 +709,8 @@ public class AERecipeProvider extends RecipeProvider {
                     });
 
             enchantedBookRecipe(
-                    withConditions(output, new ConfigCondition(ConfigID.MIMICRY)),
-                    AEEnchantments.MIMICRY,
+                    withConditions(output, new ConfigCondition(ConfigID.REPRISAL)),
+                    AEEnchantments.REPRISAL,
                     builder -> builder.unlockedBy(
                                     getHasName(AEItems.RESONANT_VESSEL.get()), has(AEItems.RESONANT_VESSEL.get()))
                             .pattern("123")

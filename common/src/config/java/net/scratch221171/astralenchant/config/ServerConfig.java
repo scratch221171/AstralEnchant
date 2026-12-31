@@ -176,23 +176,17 @@ public class ServerConfig {
             public static final ConfigEntries ENTRIES = BUILDER.build();
         }
 
-        public static final ConfigEntries MIMICRY =
-                BUILDER.comment("Mimicry").category(ConfigID.MIMICRY, Mimicry.ENTRIES);
+        public static final ConfigEntries REPRISAL =
+                BUILDER.comment("Reprisal").category(ConfigID.REPRISAL, Reprisal.ENTRIES);
 
-        public static final class Mimicry {
+        public static final class Reprisal {
             private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
-
-            public static final ConfigEntry.DoubleEntry DAMAGE_RATIO =
-                    BUILDER.defineInRange(ConfigID.DAMAGE_RATIO, 0.1, 0.0, Double.MAX_VALUE);
 
             public static final ConfigEntry.DoubleEntry RETURNED_DAMAGE_RATIO =
                     BUILDER.defineInRange(ConfigID.RETURNED_DAMAGE_RATIO, 0.5, 0.0, Double.MAX_VALUE);
 
-            public static final ConfigEntry.DoubleEntry RECEIVED_DAMAGE_WEIGHT =
-                    BUILDER.defineInRange(ConfigID.RECEIVED_DAMAGE_WEIGHT, 0.5, 0.0, 1.0);
-
-            public static final ConfigEntry.IntEntry TYPES_PER_LEVEL =
-                    BUILDER.defineInRange(ConfigID.TYPES_PER_LEVEL, 3, 0, 1000);
+            public static final ConfigEntry.IntEntry ATTACKS_PER_LEVEL =
+                    BUILDER.defineInRange(ConfigID.ATTACKS_PER_LEVEL, 1, 1, 10);
 
             public static final ConfigEntries ENTRIES = BUILDER.build();
         }

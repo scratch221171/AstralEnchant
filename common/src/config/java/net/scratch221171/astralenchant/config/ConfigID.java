@@ -35,11 +35,9 @@ public class ConfigID {
             EFFECTIVE_FOR_ALL_BLOCKS = "effective_for_all_blocks",
             CAN_BREAK_UNBREAKABLE = "can_break_unbreakable",
             UNBREAKABLE_BLOCK_HARDNESS = "unbreakable_block_hardness",
-            // Mimicry
-            DAMAGE_RATIO = "damage_ratio",
+            // Reprisal
             RETURNED_DAMAGE_RATIO = "returned_damage_ratio",
-            RECEIVED_DAMAGE_WEIGHT = "received_damage_weight",
-            TYPES_PER_LEVEL = "types_per_level",
+            ATTACKS_PER_LEVEL = "attacks_per_level",
             // Renown
             HEALTH_DIVISOR = "health_divisor",
             // Item Settings
@@ -68,7 +66,7 @@ public class ConfigID {
             OVER_MENDING = "over_mending",
             ALMIGHTY = "almighty",
             CURSE_OF_INTANGIBILITY = "curse_of_intangibility",
-            MIMICRY = "mimicry",
+            REPRISAL = "reprisal",
             RENOWN = "renown",
             // Recipe Toggling
             VANILLA_ENCHANTED_BOOKS = "vanilla_enchanted_books",

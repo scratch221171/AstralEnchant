@@ -53,7 +53,7 @@ import net.scratch221171.astralenchant.mixin.ILivingEntityAccessor;
 import net.scratch221171.astralenchant.mixin.IProjectileInvoker;
 import org.jspecify.annotations.Nullable;
 
-public class MimicryHandler {
+public class ReprisalHandler {
     /** 新しいものが先頭。この場所のデータは、死ぬと引き継がれずに消える */
     private static final String LEARNED_KEY = ModUtils.loc("learned_attacks").toString();
 
@@ -67,7 +67,7 @@ public class MimicryHandler {
     private static final String WEAPON_KEY = "weapon";
     private static final String ATTACKER_KEY = "attacker";
 
-    private static final int MAX_STORED = 16;
+    private static final int MAX_STORED = 32;
     private static final int MAX_DATA_BYTES = 0x10000;
 
     private static final Map<ServerPlayer, Window> WINDOWS = new IdentityHashMap<>();
@@ -127,11 +127,13 @@ public class MimicryHandler {
     }
 
     public static void learn(LivingDamageEvent.Post event) {
-        if (event.getNewDamage() <= 0 || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (event.getOriginalDamage() <= 0 || !(event.getEntity() instanceof ServerPlayer player)) return;
+        // 耐性や衝撃吸収で0になった攻撃は覚えるが、盾で防ぎきった攻撃は受けていないものとする
+        if (event.getNewDamage() <= 0 && event.getBlockedDamage() > 0) return;
         DamageSource source = event.getSource();
         if (source.getEntity() == null && source.getDirectEntity() == null) return;
         if (tickingEffects || isReturned(source, player)) return;
-        if (AEUtil.getEnchantmentHolder(AEEnchantments.MIMICRY, player).isEmpty()) return;
+        if (AEUtil.getEnchantmentHolder(AEEnchantments.REPRISAL, player).isEmpty()) return;
         var type = source.typeHolder();
         if (type.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         type.unwrapKey().ifPresent(key -> {
@@ -156,10 +158,6 @@ public class MimicryHandler {
         // 矢や火の玉は当てる前に火を付け、モブは殴った後に火を付ける
         Entity direct = source.getDirectEntity();
         int fire = direct == null || direct instanceof Projectile ? window.fireTicks : 0;
-        // 火の中に居続けている間は、火を付け直す処理が呼ばれない
-        if (direct == null && source.is(DamageTypeTags.IS_FIRE) && !source.is(DamageTypes.ON_FIRE)) {
-            fire = Math.max(fire, player.getRemainingFireTicks());
-        }
         if (fire > 0) attack.putInt(FIRE_KEY, fire);
         if (source.is(DamageTypeTags.IS_FREEZING)) attack.putInt(FROZEN_KEY, player.getTicksFrozen());
     }
@@ -274,7 +272,7 @@ public class MimicryHandler {
         if (isReturned(source, target)) return;
         if (target == attacker || target.level().isClientSide) return;
 
-        int level = WeaponUtil.getEnchantmentLevel(AEEnchantments.MIMICRY, source);
+        int level = WeaponUtil.getEnchantmentLevel(AEEnchantments.REPRISAL, source);
         if (level <= 0) return;
         if (event.getOriginalDamage() > 0) HITS.add(new Hit(source, attacker, target, level));
     }
@@ -282,7 +280,7 @@ public class MimicryHandler {
     public static void strike(ServerTickEvent.Post event) {
         var hits = List.copyOf(HITS);
         HITS.clear();
-        hits.forEach(MimicryHandler::strike);
+        hits.forEach(ReprisalHandler::strike);
         WINDOWS.clear();
     }
 
@@ -293,7 +291,7 @@ public class MimicryHandler {
         if (attacker.isRemoved() || attacker.isDeadOrDying() || attacker.level() != target.level()) return;
 
         ListTag learned = getLearned(attacker);
-        while (learned.size() > hit.level) learned.remove(learned.size() - 1);
+        while (learned.size() > getCapacity(hit.level)) learned.remove(learned.size() - 1);
         if (learned.isEmpty() || !(learned.remove(0) instanceof CompoundTag attack)) return;
 
         // 元の攻撃の無敵時間に阻まれないようにする
@@ -358,7 +356,9 @@ public class MimicryHandler {
         }
         projectile.discard();
         // 独自の方法で当たりを調べる弾は、ここまでで何も起こさない
-        return returned.attempted || !returned.effects.isEmpty() || target.getHealth() != health;
+        if (returned.attempted || !returned.effects.isEmpty() || target.getHealth() != health) return true;
+        returned.projectile = null;
+        return false;
     }
 
     private static void replaceUUID(CompoundTag data, UUID from, UUID to) {
@@ -413,8 +413,12 @@ public class MimicryHandler {
                 });
     }
 
+    private static int getCapacity(int level) {
+        return level * ServerConfig.EnchantmentSettings.Reprisal.ATTACKS_PER_LEVEL.getAsInt();
+    }
+
     private static double getRatio() {
-        return ServerConfig.EnchantmentSettings.Mimicry.RETURNED_DAMAGE_RATIO.getAsDouble();
+        return ServerConfig.EnchantmentSettings.Reprisal.RETURNED_DAMAGE_RATIO.getAsDouble();
     }
 
     private static boolean isReturned(DamageSource source, LivingEntity target) {

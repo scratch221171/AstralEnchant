@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ReprisalHandler;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.init.AETags;
 import net.scratch221171.astralenchant.mixin.AbstractArrowAccessor;
@@ -21,12 +21,12 @@ import net.scratch221171.astralenchant.mixin.AbstractArrowAccessor;
 /** 1.21以降のDamageSource#getWeaponItemの代わり */
 public final class WeaponUtil {
     private static final List<ResourceKey<Enchantment>> PROJECTILE_ENCHANTMENTS =
-            List.of(AEEnchantments.NULLIFICATION, AEEnchantments.MIMICRY);
+            List.of(AEEnchantments.NULLIFICATION, AEEnchantments.REPRISAL);
 
     private WeaponUtil() {}
 
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, DamageSource source) {
-        if (source instanceof MimicryHandler.FollowUpSource followUp) {
+        if (source instanceof ReprisalHandler.FollowUpSource followUp) {
             return getEnchantmentLevel(key, followUp.getOriginal());
         }
         if (!(source.getEntity() instanceof LivingEntity owner) || owner.level().isClientSide) return 0;

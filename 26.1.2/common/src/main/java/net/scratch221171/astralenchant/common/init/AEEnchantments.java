@@ -223,9 +223,9 @@ public class AEEnchantments {
                                     MAX_COST,
                                     32,
                                     EquipmentSlotGroup.FEET))),
-            MIMICRY =
+            REPRISAL =
                     create(
-                            ID.MIMICRY,
+                            ID.REPRISAL,
                             lookups -> Enchantment.enchantment(Enchantment.definition(
                                     lookups.items().getOrThrow(ItemTags.WEAPON_ENCHANTABLE),
                                     1,

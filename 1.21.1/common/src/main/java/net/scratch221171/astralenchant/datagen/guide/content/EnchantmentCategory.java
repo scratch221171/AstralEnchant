@@ -42,7 +42,7 @@ public class EnchantmentCategory extends AECategoryProvider {
         add(new OverMendingEntry(this).generate());
         add(new AlmightyEntry(this).generate());
         add(new CurseOfIntangibilityEntry(this).generate());
-        add(new MimicryEntry(this).generate());
+        add(new ReprisalEntry(this).generate());
         add(new RenownEntry(this).generate());
     }
 

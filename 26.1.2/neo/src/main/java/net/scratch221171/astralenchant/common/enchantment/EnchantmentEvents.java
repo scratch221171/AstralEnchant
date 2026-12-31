@@ -20,7 +20,9 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
+import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.scratch221171.astralenchant.Constants;
@@ -71,12 +73,12 @@ public class EnchantmentEvents {
     @SubscribeEvent
     private static void onTickPost(ServerTickEvent.Post e) {
         FeatherTouchHandler.clearCache(e);
-        MimicryHandler.strike(e);
+        ReprisalHandler.strike(e);
     }
 
     @SubscribeEvent
     private static void onEnderTeleport(EntityTeleportEvent.EnderEntity e) {
-        MimicryHandler.preventDodge(e);
+        ReprisalHandler.preventDodge(e);
     }
 
     // 倒れたときに持ち物を預かるmodが防具を取り除いてしまう前に復活させる
@@ -102,7 +104,7 @@ public class EnchantmentEvents {
         ((IDamageSourceExtension) e.getSource()).astralenchant$clearTagOverrides();
         NullificationHandler.recheckInvulnerability(e);
         ReactiveArmorHandler.disableDamageTag(e);
-        MimicryHandler.disableProjectileTag(e);
+        ReprisalHandler.disableProjectileTag(e);
     }
 
     @SubscribeEvent
@@ -110,25 +112,47 @@ public class EnchantmentEvents {
         NullificationHandler.spawnParticles(e);
     }
 
+    // 他のmodがダメージを増やした後に、返す攻撃のダメージに揃える
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onIncomingDamageLast(LivingIncomingDamageEvent e) {
+        ReprisalHandler.reduceDamage(e);
+    }
+
+    @SubscribeEvent
+    private static void onSweepAttack(SweepAttackEvent e) {
+        ReprisalHandler.preventSweep(e);
+    }
+
+    @SubscribeEvent
+    private static void onExplosionDetonate(ExplosionEvent.Detonate e) {
+        ReprisalHandler.protectBlocks(e);
+    }
+
     @SubscribeEvent
     private static void onDamagePost(LivingDamageEvent.Post e) {
-        MimicryHandler.learn(e);
-        MimicryHandler.prepare(e);
+        ReprisalHandler.confirmReturn(e);
+        ReprisalHandler.learn(e);
+        ReprisalHandler.prepare(e);
+    }
+
+    @SubscribeEvent
+    private static void onEffectApplicable(MobEffectEvent.Applicable e) {
+        ReprisalHandler.protectAttacker(e);
     }
 
     @SubscribeEvent
     private static void onEffectAdded(MobEffectEvent.Added e) {
-        MimicryHandler.recordEffect(e);
+        ReprisalHandler.recordEffect(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     private static void onKnockback(LivingKnockBackEvent e) {
-        MimicryHandler.recordKnockback(e);
+        ReprisalHandler.recordKnockback(e);
     }
 
     @SubscribeEvent
     private static void onPlayerClone(PlayerEvent.Clone e) {
-        MimicryHandler.keepLearned(e);
+        ReprisalHandler.keepLearned(e);
     }
 
     @SubscribeEvent

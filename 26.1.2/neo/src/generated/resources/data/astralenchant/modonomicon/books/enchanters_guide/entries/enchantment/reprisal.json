@@ -9,12 +9,12 @@
   "condition": {
     "type": "modonomicon:none"
   },
-  "description": "enchantment.astralenchant.mimicry.desc",
+  "description": "enchantment.astralenchant.reprisal.desc",
   "icon": {
     "id": "minecraft:pointed_dripstone"
   },
-  "id": "astralenchant:enchantment/mimicry",
-  "name": "enchantment.astralenchant.mimicry",
+  "id": "astralenchant:enchantment/reprisal",
+  "name": "enchantment.astralenchant.reprisal",
   "sort_number": 18,
   "x": 0,
   "y": 0

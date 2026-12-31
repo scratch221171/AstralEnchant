@@ -10,18 +10,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ReprisalHandler;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.init.AETags;
 
 public final class WeaponUtil {
     private static final List<ResourceKey<Enchantment>> PROJECTILE_ENCHANTMENTS =
-            List.of(AEEnchantments.NULLIFICATION, AEEnchantments.MIMICRY);
+            List.of(AEEnchantments.NULLIFICATION, AEEnchantments.REPRISAL);
 
     private WeaponUtil() {}
 
     public static int getEnchantmentLevel(ResourceKey<Enchantment> key, DamageSource source) {
-        if (source instanceof MimicryHandler.FollowUpSource followUp) {
+        if (source instanceof ReprisalHandler.FollowUpSource followUp) {
             return getEnchantmentLevel(key, followUp.getOriginal());
         }
         if (!(source.getEntity() instanceof LivingEntity attacker)

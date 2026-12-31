@@ -6,6 +6,6 @@
   "id": "desc",
   "show_title_separator": true,
   "sort_number": 0,
-  "text": "book.astralenchant.enchanters_guide.enchantment.mimicry.desc.text",
-  "title": "enchantment.astralenchant.mimicry"
+  "text": "book.astralenchant.enchanters_guide.enchantment.reprisal.desc.text",
+  "title": "enchantment.astralenchant.reprisal"
 }

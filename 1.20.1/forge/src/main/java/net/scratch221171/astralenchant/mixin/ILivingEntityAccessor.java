@@ -11,4 +11,10 @@ public interface ILivingEntityAccessor {
 
     @Accessor("lastHurt")
     void astralenchant$setLastHurt(float lastHurt);
+
+    @Accessor("attackStrengthTicker")
+    int astralenchant$getAttackStrengthTicker();
+
+    @Accessor("attackStrengthTicker")
+    void astralenchant$setAttackStrengthTicker(int ticks);
 }

@@ -22,6 +22,7 @@
     "ForgeHooksMixin",
     "IExperienceOrbAccessor",
     "ILivingEntityAccessor",
+    "IProjectileInvoker",
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",

@@ -116,7 +116,9 @@ public class AEEnglishLangProvider extends AELangProvider {
         addEnchantmentWithDesc(
                 AEEnchantments.OVER_MENDING, "Over Mending", "Converts experience orbs into extra durability.");
         addEnchantmentWithDesc(
-                AEEnchantments.MIMICRY, "Mimicry", "Adds follow-up hits that mimic the attacks you have taken.");
+                AEEnchantments.REPRISAL,
+                "Reprisal",
+                "Stores the attacks you take and returns them one at a time to whatever you hit next.");
         addEnchantmentWithDesc(
                 AEEnchantments.RENOWN,
                 "Renown",
@@ -239,21 +241,13 @@ public class AEEnglishLangProvider extends AELangProvider {
                 "The hardness value applied when mining unbreakable blocks, such as bedrock.");
 
         addConfigWithDesc(
-                ConfigID.DAMAGE_RATIO,
-                "Follow-up Damage Ratio",
-                "The damage of each follow-up hit, relative to the damage worked out from the attack you took and your own.");
-        addConfigWithDesc(
                 ConfigID.RETURNED_DAMAGE_RATIO,
                 "Returned Damage Ratio",
-                "Prototype setting (1.21.1 only). The damage multiplier of a returned attack. Applies to the projectile's own damage, or to the damage you took for other attacks.");
+                "The damage multiplier of a returned attack. Applies to the projectile's own damage, or to the damage you took for other attacks.");
         addConfigWithDesc(
-                ConfigID.RECEIVED_DAMAGE_WEIGHT,
-                "Received Damage Weight",
-                "Follow-up damage is (ratio) * (damage taken)^(weight) * (your damage)^(1 - weight). At 0 only your own attack counts, and at 1 only the attack you took.");
-        addConfigWithDesc(
-                ConfigID.TYPES_PER_LEVEL,
-                "Damage Types per Level",
-                "At level n, follow-up hits use up to n * (types) of the most recently taken damage types.");
+                ConfigID.ATTACKS_PER_LEVEL,
+                "Attacks per Level",
+                "At level n, up to the n * (attacks) most recently taken attacks are stored.");
         addConfigWithDesc(
                 ConfigID.HEALTH_DIVISOR,
                 "Maximum Health Divisor",

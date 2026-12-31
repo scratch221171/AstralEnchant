@@ -2,12 +2,12 @@
   "background_u_index": 0,
   "background_v_index": 0,
   "category": "enchantment",
-  "description": "enchantment.astralenchant.mimicry.desc",
+  "description": "enchantment.astralenchant.reprisal.desc",
   "hide_while_locked": false,
   "icon": {
     "item": "minecraft:pointed_dripstone"
   },
-  "name": "enchantment.astralenchant.mimicry",
+  "name": "enchantment.astralenchant.reprisal",
   "pages": [
     {
       "type": "modonomicon:text",
@@ -16,8 +16,8 @@
         "type": "modonomicon:none"
       },
       "show_title_separator": true,
-      "text": "book.astralenchant.enchanters_guide.enchantment.mimicry.desc.text",
-      "title": "enchantment.astralenchant.mimicry",
+      "text": "book.astralenchant.enchanters_guide.enchantment.reprisal.desc.text",
+      "title": "enchantment.astralenchant.reprisal",
       "use_markdown_in_title": false
     },
     {
@@ -26,8 +26,8 @@
       "condition": {
         "type": "modonomicon:none"
       },
-      "recipe_id_1": "astralenchant:enchanted_book_mimicry",
-      "text": "book.astralenchant.enchanters_guide.enchantment.mimicry.detail.text",
+      "recipe_id_1": "astralenchant:enchanted_book_reprisal",
+      "text": "book.astralenchant.enchanters_guide.enchantment.reprisal.detail.text",
       "title1": "",
       "title2": ""
     }

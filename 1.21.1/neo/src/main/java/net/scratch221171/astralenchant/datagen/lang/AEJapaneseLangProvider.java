@@ -81,7 +81,7 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addEnchantmentWithDesc(AEEnchantments.ALMIGHTY, "オールマイティ", "ツールの採掘レベルを増加させ、全てのブロックに対して適正にします。");
         addEnchantmentWithDesc(AEEnchantments.CURSE_OF_INTANGIBILITY, "無実体の呪い", "ブロックを貫通します。");
         addEnchantmentWithDesc(AEEnchantments.OVER_MENDING, "過修繕", "経験値オーブを追加の耐久値に変換します。");
-        addEnchantmentWithDesc(AEEnchantments.MIMICRY, "擬写", "これまでに受けた攻撃を真似て、追撃を与えます。");
+        addEnchantmentWithDesc(AEEnchantments.REPRISAL, "擬写", "受けた攻撃をためて、次に攻撃を当てた相手に1回ずつそっくり返します。");
         addEnchantmentWithDesc(AEEnchantments.RENOWN, "威名", "達成した進捗の数に応じて、弱いモブが襲ってこなくなります。");
 
         addAttributeWithDesc(AEAttributes.COOLDOWN_DURATION, "クールダウン時間", "アイテム使用のクールダウン時間の倍率");
@@ -135,16 +135,9 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
                 ConfigID.CAN_BREAK_UNBREAKABLE, "破壊不能ブロックを破壊可能", "レベル4で岩盤などを破壊できます。プレイヤー以外が使ったときの効果は保証できません。");
         addConfigWithDesc(ConfigID.UNBREAKABLE_BLOCK_HARDNESS, "破壊不能なブロックの硬さ", "岩盤など破壊不能なブロックを採掘する際に適用される硬さ。");
 
-        addConfigWithDesc(ConfigID.DAMAGE_RATIO, "追撃のダメージ割合", "受けた攻撃と自分の攻撃から求めたダメージに対する、追撃1回あたりのダメージの割合。");
         addConfigWithDesc(
-                ConfigID.RETURNED_DAMAGE_RATIO,
-                "返す攻撃のダメージ割合",
-                "試作中の設定です(1.21.1のみ)。返す攻撃のダメージの割合。飛び道具はその弾自身のダメージ、それ以外は受けたダメージに掛けます。");
-        addConfigWithDesc(
-                ConfigID.RECEIVED_DAMAGE_WEIGHT,
-                "受けたダメージの比重",
-                "追撃のダメージは (割合) * (受けたダメージ)^(比重) * (自分のダメージ)^(1 - 比重) です。0なら自分の攻撃だけ、1なら受けた攻撃だけで決まります。");
-        addConfigWithDesc(ConfigID.TYPES_PER_LEVEL, "レベルごとの種類数", "レベルnのとき、最近受けた順に n * (種類数) 種類までが追撃に使われます。");
+                ConfigID.RETURNED_DAMAGE_RATIO, "返す攻撃のダメージ割合", "返す攻撃のダメージの割合。飛び道具はその弾自身のダメージ、それ以外は受けたダメージに掛けます。");
+        addConfigWithDesc(ConfigID.ATTACKS_PER_LEVEL, "レベルごとの攻撃数", "レベルnのとき、最近受けた順に n * (攻撃数) 回分までためられます。");
         addConfigWithDesc(
                 ConfigID.HEALTH_DIVISOR, "最大体力の除数", "レベルnのとき、襲ってこなくなるモブの最大体力の上限は以下の計算式で表されます：n * (進捗の数)^2 / (除数)");
         addConfig("item_settings", "アイテムの設定");

@@ -49,10 +49,6 @@
       "required": false
     },
     {
-      "id": "astralenchant:mimicry",
-      "required": false
-    },
-    {
       "id": "astralenchant:mystic_remnants",
       "required": false
     },
@@ -74,6 +70,10 @@
     },
     {
       "id": "astralenchant:renown",
+      "required": false
+    },
+    {
+      "id": "astralenchant:reprisal",
       "required": false
     },
     {

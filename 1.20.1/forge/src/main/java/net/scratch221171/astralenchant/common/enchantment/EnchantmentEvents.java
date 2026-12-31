@@ -17,6 +17,7 @@ import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -26,10 +27,10 @@ import net.scratch221171.astralenchant.common.enchantment.handler.AttributeEffec
 import net.scratch221171.astralenchant.common.enchantment.handler.CurseOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.FeatherTouchHandler;
-import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.RenownHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ReprisalHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.util.WeaponUtil;
 
@@ -54,12 +55,12 @@ public class EnchantmentEvents {
     public static void onServerTick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         FeatherTouchHandler.clearCache();
-        MimicryHandler.strike();
+        ReprisalHandler.strike();
     }
 
     @SubscribeEvent
     public static void onEnderTeleport(EntityTeleportEvent.EnderEntity e) {
-        MimicryHandler.preventDodge(e);
+        ReprisalHandler.preventDodge(e);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -77,31 +78,49 @@ public class EnchantmentEvents {
         NullificationHandler.spawnParticles(e);
     }
 
+    // 他のmodがダメージを増やした後に、返す攻撃のダメージに揃える
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHurtLast(LivingHurtEvent e) {
+        ReprisalHandler.reduceDamage(e);
+    }
+
+    @SubscribeEvent
+    public static void onExplosionDetonate(ExplosionEvent.Detonate e) {
+        ReprisalHandler.protectBlocks(e);
+    }
+
+    @SubscribeEvent
+    public static void onEffectApplicable(MobEffectEvent.Applicable e) {
+        ReprisalHandler.protectAttacker(e);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingAttack(LivingAttackEvent e) {
-        MimicryHandler.prepare(e);
+        ReprisalHandler.confirmAttempt(e);
+        ReprisalHandler.prepare(e);
     }
 
     // 他のmodがダメージを変えたり無効にしたりした後の結果を使う
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDamage(LivingDamageEvent e) {
-        MimicryHandler.learn(e);
-        MimicryHandler.confirm(e);
+        ReprisalHandler.confirmReturn(e);
+        ReprisalHandler.learn(e);
+        ReprisalHandler.confirm(e);
     }
 
     @SubscribeEvent
     public static void onEffectAdded(MobEffectEvent.Added e) {
-        MimicryHandler.recordEffect(e);
+        ReprisalHandler.recordEffect(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onKnockback(LivingKnockBackEvent e) {
-        MimicryHandler.recordKnockback(e);
+        ReprisalHandler.recordKnockback(e);
     }
 
     @SubscribeEvent
     public static void onPlayerClone(PlayerEvent.Clone e) {
-        MimicryHandler.keepLearned(e);
+        ReprisalHandler.keepLearned(e);
     }
 
     @SubscribeEvent

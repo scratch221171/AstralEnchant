@@ -34,7 +34,7 @@ public class NullificationHandler {
     }
 
     public static void spawnParticles(LivingHurtEvent event) {
-        if (MimicryHandler.isStriking()) return;
+        if (ReprisalHandler.isStriking()) return;
         var entity = event.getEntity();
         if (!(entity.level() instanceof ServerLevel serverLevel) || !isNullifying(event.getSource())) return;
         serverLevel.sendParticles(

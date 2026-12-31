@@ -40,7 +40,7 @@ public class CommonConfig {
                 OVER_MENDING = defineToggle(ConfigID.OVER_MENDING),
                 ALMIGHTY = defineToggle(ConfigID.ALMIGHTY),
                 CURSE_OF_INTANGIBILITY = defineToggle(ConfigID.CURSE_OF_INTANGIBILITY),
-                MIMICRY = defineToggle(ConfigID.MIMICRY),
+                REPRISAL = defineToggle(ConfigID.REPRISAL),
                 RENOWN = defineToggle(ConfigID.RENOWN);
 
         private static ConfigEntry.BooleanEntry defineToggle(String configId) {

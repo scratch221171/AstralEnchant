@@ -1,17 +1,19 @@
 {
-  "neoforge:conditions": [
+  "parent": "minecraft:recipes/root",
+  "conditions": [
     {
       "type": "astralenchant:config_condition",
-      "config_id": "mimicry"
+      "config_id": "reprisal"
     }
   ],
-  "parent": "minecraft:recipes/root",
   "criteria": {
     "has_resonant_vessel": {
       "conditions": {
         "items": [
           {
-            "items": "astralenchant:resonant_vessel"
+            "items": [
+              "astralenchant:resonant_vessel"
+            ]
           }
         ]
       },
@@ -19,20 +21,21 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "astralenchant:enchanted_book_mimicry"
+        "recipe": "astralenchant:enchanted_book_reprisal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_the_recipe",
-      "has_resonant_vessel"
+      "has_resonant_vessel",
+      "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "astralenchant:enchanted_book_mimicry"
+      "astralenchant:enchanted_book_reprisal"
     ]
-  }
+  },
+  "sends_telemetry_event": false
 }

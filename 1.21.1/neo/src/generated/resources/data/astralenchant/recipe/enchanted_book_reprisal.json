@@ -1,12 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "astralenchant:config_condition",
-      "config_id": "mimicry"
+      "config_id": "reprisal"
     }
   ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "key": {
     "1": {
       "item": "minecraft:cactus"
@@ -30,20 +30,26 @@
       "item": "minecraft:wither_rose"
     },
     "8": {
-      "item": "astralenchant:resonant_vessel"
+      "item": "astralenchant:enchantment_vessel"
     },
     "9": {
       "item": "minecraft:pointed_dripstone"
     }
   },
   "pattern": [
-    "123",
-    "456",
-    "789"
+    "723",
+    "659",
+    "184"
   ],
   "result": {
-    "item": "minecraft:enchanted_book",
-    "nbt": "{StoredEnchantments:[{id:\"astralenchant:mimicry\",lvl:1s}]}"
-  },
-  "show_notification": true
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "astralenchant:reprisal": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  }
 }
