@@ -22,7 +22,9 @@ public class ArcaneQuartzTinyDustEntry extends ItemEntry {
 
     @Override
     protected void generatePages() {
-        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+        page("desc", BookSpotlightPageModel::create)
+                .withItem(item())
+                .withText(pageText("""
                 Perfectly good {0}, ground to bits. No sneezing.
                 """, """
                 　*せっかくの{0}を粉々にしたもの。くしゃみは厳禁。*

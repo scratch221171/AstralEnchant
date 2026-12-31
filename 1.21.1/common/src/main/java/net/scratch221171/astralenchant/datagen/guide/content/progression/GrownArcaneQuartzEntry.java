@@ -21,7 +21,9 @@ public class GrownArcaneQuartzEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+        page("desc", BookSpotlightPageModel::create)
+                .withItem(item())
+                .withText(pageText("""
                 Fully grown {0}, with an ingot as its seedbed. The alloy has been completely drained as nourishment, and not a sliver of it is left.
                 """, """
                 　*インゴットを苗床にして、育ちきった{0}。合金は養分としてすっかり吸い尽くされ、もうひとかけらも残っていない。*

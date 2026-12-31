@@ -723,6 +723,29 @@ public class AERecipeProvider extends RecipeProvider {
                             .define('4', Items.GOAT_HORN)
                             .define('5', AEItems.ENCHANTMENT_VESSEL));
         }
+
+        {
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.PROTECTION, AEItems.ENCHANTMENT_SHARD, Items.IRON_INGOT);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.FEATHER_FALLING, AEItems.ENCHANTMENT_SHARD, Items.FEATHER);
+            vanillaBookRecipe(output, holderLookup, Enchantments.RESPIRATION, AEItems.ENCHANTMENT_SHARD, Items.KELP);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.DEPTH_STRIDER, AEItems.ENCHANTMENT_SHARD, Items.SALMON);
+            vanillaBookRecipe(output, holderLookup, Enchantments.UNBREAKING, AEItems.ENCHANTMENT_SHARD, Items.OBSIDIAN);
+            vanillaBookRecipe(output, holderLookup, Enchantments.EFFICIENCY, AEItems.ENCHANTMENT_SHARD, Items.REDSTONE);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.FORTUNE, AEItems.ENCHANTMENT_SHARD, Items.LAPIS_LAZULI);
+            vanillaBookRecipe(output, holderLookup, Enchantments.SILK_TOUCH, AEItems.ENCHANTMENT_SHARD, Items.STRING);
+            vanillaBookRecipe(output, holderLookup, Enchantments.SHARPNESS, AEItems.ENCHANTMENT_SHARD, Items.FLINT);
+            vanillaBookRecipe(output, holderLookup, Enchantments.SMITE, AEItems.ENCHANTMENT_SHARD, Items.ROTTEN_FLESH);
+            vanillaBookRecipe(output, holderLookup, Enchantments.LOOTING, AEItems.ENCHANTMENT_SHARD, Items.GOLD_INGOT);
+            vanillaBookRecipe(output, holderLookup, Enchantments.FIRE_ASPECT, AEItems.ENCHANTMENT_SHARD, Items.COAL);
+            vanillaBookRecipe(output, holderLookup, Enchantments.POWER, AEItems.ENCHANTMENT_SHARD, Items.ARROW);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.INFINITY, AEItems.ENCHANTMENT_SHARD, Items.WATER_BUCKET);
+            vanillaBookRecipe(output, holderLookup, Enchantments.MENDING, AEItems.ARCANE_QUARTZ, Items.DIAMOND);
+        }
     }
 
     private static String getPath(Item item) {
@@ -763,14 +786,33 @@ public class AERecipeProvider extends RecipeProvider {
             int level,
             Consumer<ShapedRecipeBuilder> consumer) {
         Holder<Enchantment> holder = provider.holderOrThrow(key);
-        var result = new ItemStackTemplate(
+        ShapedRecipeBuilder builder =
+                ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, enchantedBookResult(holder, level));
+        consumer.accept(builder);
+        builder.save(output, key("enchanted_book_" + key.identifier().getPath()));
+    }
+
+    private static ItemStackTemplate enchantedBookResult(Holder<Enchantment> holder, int level) {
+        return new ItemStackTemplate(
                 Items.ENCHANTED_BOOK,
                 DataComponentPatch.builder()
                         .set(DataComponents.STORED_ENCHANTMENTS, enchantments(holder, level))
                         .build());
-        ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, result);
-        consumer.accept(builder);
-        builder.save(output, key("enchanted_book_" + key.identifier().getPath()));
+    }
+
+    private void vanillaBookRecipe(
+            RecipeOutput output,
+            HolderLookup.Provider provider,
+            ResourceKey<Enchantment> key,
+            ItemLike catalyst,
+            ItemLike material) {
+        ShapelessRecipeBuilder.shapeless(
+                        items, RecipeCategory.MISC, enchantedBookResult(provider.holderOrThrow(key), 1))
+                .requires(catalyst)
+                .requires(Items.BOOK)
+                .requires(material)
+                .unlockedBy(getHasName(catalyst), has(catalyst))
+                .save(output, key("enchanted_book_" + key.identifier().getPath()));
     }
 
     private static ResourceKey<Recipe<?>> key(String path) {

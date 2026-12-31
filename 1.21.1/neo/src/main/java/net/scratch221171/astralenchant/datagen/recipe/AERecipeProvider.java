@@ -733,6 +733,29 @@ public class AERecipeProvider extends RecipeProvider {
         }
 
         {
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.PROTECTION, AEItems.ENCHANTMENT_SHARD, Items.IRON_INGOT);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.FEATHER_FALLING, AEItems.ENCHANTMENT_SHARD, Items.FEATHER);
+            vanillaBookRecipe(output, holderLookup, Enchantments.RESPIRATION, AEItems.ENCHANTMENT_SHARD, Items.KELP);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.DEPTH_STRIDER, AEItems.ENCHANTMENT_SHARD, Items.SALMON);
+            vanillaBookRecipe(output, holderLookup, Enchantments.UNBREAKING, AEItems.ENCHANTMENT_SHARD, Items.OBSIDIAN);
+            vanillaBookRecipe(output, holderLookup, Enchantments.EFFICIENCY, AEItems.ENCHANTMENT_SHARD, Items.REDSTONE);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.FORTUNE, AEItems.ENCHANTMENT_SHARD, Items.LAPIS_LAZULI);
+            vanillaBookRecipe(output, holderLookup, Enchantments.SILK_TOUCH, AEItems.ENCHANTMENT_SHARD, Items.STRING);
+            vanillaBookRecipe(output, holderLookup, Enchantments.SHARPNESS, AEItems.ENCHANTMENT_SHARD, Items.FLINT);
+            vanillaBookRecipe(output, holderLookup, Enchantments.SMITE, AEItems.ENCHANTMENT_SHARD, Items.ROTTEN_FLESH);
+            vanillaBookRecipe(output, holderLookup, Enchantments.LOOTING, AEItems.ENCHANTMENT_SHARD, Items.GOLD_INGOT);
+            vanillaBookRecipe(output, holderLookup, Enchantments.FIRE_ASPECT, AEItems.ENCHANTMENT_SHARD, Items.COAL);
+            vanillaBookRecipe(output, holderLookup, Enchantments.POWER, AEItems.ENCHANTMENT_SHARD, Items.ARROW);
+            vanillaBookRecipe(
+                    output, holderLookup, Enchantments.INFINITY, AEItems.ENCHANTMENT_SHARD, Items.WATER_BUCKET);
+            vanillaBookRecipe(output, holderLookup, Enchantments.MENDING, AEItems.ARCANE_QUARTZ, Items.DIAMOND);
+        }
+
+        {
             InscriberRecipeBuilder.inscribe(AETags.Items.GEMS_ARCANE_QUARTZ, AEItems.ARCANE_QUARTZ_TINY_DUST, 1)
                     .save(
                             output.withConditions(new ModLoadedCondition("ae2")),
@@ -838,5 +861,21 @@ public class AERecipeProvider extends RecipeProvider {
                         ItemSubPredicates.STORED_ENCHANTMENTS,
                         ItemEnchantmentsPredicate.storedEnchantments(List.of(
                                 new EnchantmentPredicate(HolderSet.direct(holder), MinMaxBounds.Ints.atLeast(1))))));
+    }
+
+    private void vanillaBookRecipe(
+            RecipeOutput output,
+            HolderLookup.Provider provider,
+            ResourceKey<Enchantment> key,
+            ItemLike catalyst,
+            ItemLike material) {
+        ItemStack result = new ItemStack(Items.ENCHANTED_BOOK);
+        result.enchant(provider.holderOrThrow(key), 1);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result)
+                .requires(catalyst)
+                .requires(Items.BOOK)
+                .requires(material)
+                .unlockedBy(getHasName(catalyst), has(catalyst))
+                .save(output, ModUtils.loc("enchanted_book_" + key.location().getPath()));
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralenchant:arcane_quartz",
+    "minecraft:book",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "minecraft:mending": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

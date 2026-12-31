@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralenchant:enchantment_shard",
+    "minecraft:book",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "minecraft:efficiency": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

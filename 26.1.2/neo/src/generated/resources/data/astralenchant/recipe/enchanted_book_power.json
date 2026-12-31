@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralenchant:enchantment_shard",
+    "minecraft:book",
+    "minecraft:arrow"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "minecraft:power": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

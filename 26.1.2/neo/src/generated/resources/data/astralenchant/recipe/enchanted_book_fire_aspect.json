@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astralenchant:enchantment_shard",
+    "minecraft:book",
+    "minecraft:coal"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "minecraft:fire_aspect": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

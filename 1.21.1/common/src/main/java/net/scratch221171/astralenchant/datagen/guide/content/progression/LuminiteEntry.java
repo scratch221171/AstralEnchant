@@ -22,7 +22,9 @@ public class LuminiteEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+        page("desc", BookSpotlightPageModel::create)
+                .withItem(item())
+                .withText(pageText("""
                 A crystal in which the heat of lava and {0} have fused into one. Inside, energy with nowhere to go is still swirling.
                 """, """
                 　*溶岩の熱と{0}が、ひとつに融け合った結晶。その中では、行き場のないエネルギーが今も渦巻いている。*

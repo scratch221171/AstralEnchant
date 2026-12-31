@@ -184,7 +184,7 @@
   "book.astralenchant.enchanters_guide.progression.enchanters_workbench.desc.text": "　<t>block.astralenchant.enchanters_workbench<t>では[](item://astralenchant:luminite)を消費することで、アイテムの既存のエンチャントを切り替えることができます。    \n　競合するエンチャント同士でも、片方を無効化すれば共存でき、目的に応じて切り替えることができます。    \n　<t>[enchantment.astralenchant.affinity](entry://enchantment/affinity)<t>が付いている場合は上記の制限を無視できます。    \n　なお、呪いエンチャントを切り替えることはできません。\n",
   "book.astralenchant.enchanters_guide.progression.enchanters_workbench.name": "enchanters workbench",
   "book.astralenchant.enchanters_guide.progression.enchantment_shard.desc.text": "　*本を燃やすなんてもったいない、と思っただろうか？心配はいらない。大事なところは、ちゃんとこの欠片に残っている。*\n",
-  "book.astralenchant.enchanters_guide.progression.enchantment_shard.grindstone.text": "　エンチャントの付いたアイテムを[](item://minecraft:grindstone)にかけて、エンチャントを剥がしたときにも1つ手に入ります。呪いしか付いていないアイテムからは出ません。\n",
+  "book.astralenchant.enchanters_guide.progression.enchantment_shard.grindstone.text": "　エンチャントの付いたアイテムを[](item://minecraft:grindstone)にかけて、エンチャントを剥がしたときにも1つ手に入ります。[](item://minecraft:enchanted_book)と、呪いしか付いていないアイテムからは出ません。\n",
   "book.astralenchant.enchanters_guide.progression.enchantment_shard.name": "enchantment shard",
   "book.astralenchant.enchanters_guide.progression.enchantment_shard.recipe.text": "　任意の[](item://minecraft:enchanted_book)を[](item://minecraft:furnace)や[](item://minecraft:blast_furnace)で精錬することで作れます。\n",
   "book.astralenchant.enchanters_guide.progression.enchantment_vessel.desc.text": "　*何も書かれていない本。読むためではなく、エンチャントを宿すためのものだ。何が宿るかは、あなたが選ぶ素材しだい。*\n",

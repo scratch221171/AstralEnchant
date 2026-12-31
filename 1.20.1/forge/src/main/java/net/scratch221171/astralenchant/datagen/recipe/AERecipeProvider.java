@@ -31,6 +31,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.PartialNBTIngredient;
@@ -742,6 +743,26 @@ public class AERecipeProvider extends RecipeProvider {
         }
 
         {
+            vanillaBookRecipe(
+                    output, Enchantments.ALL_DAMAGE_PROTECTION, AEItems.ENCHANTMENT_SHARD.get(), Items.IRON_INGOT);
+            vanillaBookRecipe(output, Enchantments.FALL_PROTECTION, AEItems.ENCHANTMENT_SHARD.get(), Items.FEATHER);
+            vanillaBookRecipe(output, Enchantments.RESPIRATION, AEItems.ENCHANTMENT_SHARD.get(), Items.KELP);
+            vanillaBookRecipe(output, Enchantments.DEPTH_STRIDER, AEItems.ENCHANTMENT_SHARD.get(), Items.SALMON);
+            vanillaBookRecipe(output, Enchantments.UNBREAKING, AEItems.ENCHANTMENT_SHARD.get(), Items.OBSIDIAN);
+            vanillaBookRecipe(output, Enchantments.BLOCK_EFFICIENCY, AEItems.ENCHANTMENT_SHARD.get(), Items.REDSTONE);
+            vanillaBookRecipe(output, Enchantments.BLOCK_FORTUNE, AEItems.ENCHANTMENT_SHARD.get(), Items.LAPIS_LAZULI);
+            vanillaBookRecipe(output, Enchantments.SILK_TOUCH, AEItems.ENCHANTMENT_SHARD.get(), Items.STRING);
+            vanillaBookRecipe(output, Enchantments.SHARPNESS, AEItems.ENCHANTMENT_SHARD.get(), Items.FLINT);
+            vanillaBookRecipe(output, Enchantments.SMITE, AEItems.ENCHANTMENT_SHARD.get(), Items.ROTTEN_FLESH);
+            vanillaBookRecipe(output, Enchantments.MOB_LOOTING, AEItems.ENCHANTMENT_SHARD.get(), Items.GOLD_INGOT);
+            vanillaBookRecipe(output, Enchantments.FIRE_ASPECT, AEItems.ENCHANTMENT_SHARD.get(), Items.COAL);
+            vanillaBookRecipe(output, Enchantments.POWER_ARROWS, AEItems.ENCHANTMENT_SHARD.get(), Items.ARROW);
+            vanillaBookRecipe(
+                    output, Enchantments.INFINITY_ARROWS, AEItems.ENCHANTMENT_SHARD.get(), Items.WATER_BUCKET);
+            vanillaBookRecipe(output, Enchantments.MENDING, AEItems.ARCANE_QUARTZ.get(), Items.DIAMOND);
+        }
+
+        {
             InscriberRecipeBuilder.inscribe(AETags.Items.GEMS_ARCANE_QUARTZ, AEItems.ARCANE_QUARTZ_TINY_DUST.get(), 1)
                     .save(
                             withConditions(output, new ModLoadedCondition("ae2")),
@@ -816,6 +837,21 @@ public class AERecipeProvider extends RecipeProvider {
         builder.save(
                 withResultTag(output, storedEnchantment(AEEnchantmentRegistry.get(key), 1)),
                 ModUtils.loc("enchanted_book_" + key.location().getPath()));
+    }
+
+    private void vanillaBookRecipe(
+            Consumer<FinishedRecipe> output, Enchantment enchantment, ItemLike catalyst, ItemLike material) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ENCHANTED_BOOK)
+                .requires(catalyst)
+                .requires(Items.BOOK)
+                .requires(material)
+                .unlockedBy(getHasName(catalyst), has(catalyst))
+                .save(
+                        withResultTag(output, storedEnchantment(enchantment, 1)),
+                        ModUtils.loc("enchanted_book_"
+                                + ForgeRegistries.ENCHANTMENTS
+                                        .getKey(enchantment)
+                                        .getPath()));
     }
 
     private static Consumer<FinishedRecipe> withConditions(Consumer<FinishedRecipe> output, ICondition... conditions) {

@@ -46,9 +46,9 @@ public class EnchantmentShardEntry extends ItemEntry {
         page("grindstone", () -> BookTextPageModel.create()
                 .withTitle(CommonUtil.getAEItemLangKey(id()))
                 .withText(pageText("""
-                        Stripping an enchanted item at a {0} also drops one. Items with nothing but curses give none.
+                        Stripping an enchanted item at a {0} also drops one. An {1} or an item with nothing but curses gives none.
                         """, """
-                        　エンチャントの付いたアイテムを{0}にかけて、エンチャントを剥がしたときにも1つ手に入ります。呪いしか付いていないアイテムからは出ません。
-                        """, itemLink(Items.GRINDSTONE))));
+                        　エンチャントの付いたアイテムを{0}にかけて、エンチャントを剥がしたときにも1つ手に入ります。{1}と、呪いしか付いていないアイテムからは出ません。
+                        """, itemLink(Items.GRINDSTONE), itemLink(Items.ENCHANTED_BOOK))));
     }
 }

@@ -22,7 +22,9 @@ public class ResonantVesselEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+        page("desc", BookSpotlightPageModel::create)
+                .withItem(item())
+                .withText(pageText("""
                 A vessel imbued with {0}. It picks up even the faint resonance of enchantments that an ordinary vessel would miss. Please keep quiet while you work.
                 """, """
                 　*{0}を宿した依代。普通の依代では拾えない、かすかなエンチャントの響きまで聞き取ってくれる。作業中は、なるべくお静かに。*
