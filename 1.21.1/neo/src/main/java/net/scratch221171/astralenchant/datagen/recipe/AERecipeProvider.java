@@ -469,7 +469,7 @@ public class AERecipeProvider extends RecipeProvider {
                                 .define('2', Items.AMETHYST_BLOCK)
                                 .define('3', Items.DEEPSLATE)
                                 .define('4', enchantedBook(silk_touch, 1))
-                                .define('5', Items.ECHO_SHARD)
+                                .define('5', Items.BRUSH)
                                 .define('6', AEItems.ENCHANTMENT_VESSEL);
                     });
 

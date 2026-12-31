@@ -52,6 +52,6 @@ public class FeatherTouchEntry extends EnchantmentEntry {
 
     @Override
     protected BookIconModel entryIcon() {
-        return BookIconModel.create(Items.ECHO_SHARD);
+        return BookIconModel.create(Items.BRUSH);
     }
 }

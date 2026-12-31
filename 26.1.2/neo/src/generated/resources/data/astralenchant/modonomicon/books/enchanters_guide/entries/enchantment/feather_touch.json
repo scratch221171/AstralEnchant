@@ -11,7 +11,7 @@
   },
   "description": "enchantment.astralenchant.feather_touch.desc",
   "icon": {
-    "id": "minecraft:echo_shard"
+    "id": "minecraft:brush"
   },
   "id": "astralenchant:enchantment/feather_touch",
   "name": "enchantment.astralenchant.feather_touch",
