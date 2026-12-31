@@ -59,7 +59,11 @@ public class MimicryHandler {
         private DamageSource source;
         private CompoundTag attack;
         private int fireTicks;
+        private final List<EarlyEffect> earlyEffects = new ArrayList<>();
     }
+
+    private record EarlyEffect(
+            MobEffectInstance effect, @Nullable Entity cause) {}
 
     private record Hit(DamageSource source, ServerPlayer attacker, LivingEntity target, float damage, int types) {}
 
@@ -93,6 +97,11 @@ public class MimicryHandler {
             attack.putString(TYPE_KEY, key.location().toString());
             attack.putFloat(DAMAGE_KEY, event.getOriginalDamage());
             recordState(player, source, window, attack);
+            // 攻撃が当たる前に効果を付けるmodもある
+            for (var early : window.earlyEffects) {
+                if (isFromAttack(early.effect, early.cause, source)) saveEffect(attack, early.effect);
+            }
+            window.earlyEffects.clear();
             learn(player, attack);
             window.source = source;
             window.attack = attack;
@@ -143,21 +152,31 @@ public class MimicryHandler {
     }
 
     public static void recordEffect(MobEffectEvent.Added event) {
-        Window window = getAttackedWindow(event.getEntity());
-        if (window == null) return;
-        MobEffectInstance effect = event.getEffectInstance();
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        var window = WINDOWS.computeIfAbsent(player, p -> new Window());
+        var effect = new MobEffectInstance(event.getEffectInstance());
         Entity cause = event.getEffectSource();
-        // 攻撃を受けたことで発動した、自分の装備などの効果は含めない
-        boolean fromAttack = cause == null
+        if (window.attack != null && isFromAttack(effect, cause, window.source)) {
+            saveEffect(window.attack, effect);
+        } else {
+            window.earlyEffects.add(new EarlyEffect(effect, cause));
+        }
+    }
+
+    /** 攻撃を受けたことで発動した、自分の装備などの効果は含めない */
+    private static boolean isFromAttack(MobEffectInstance effect, @Nullable Entity cause, DamageSource source) {
+        return cause == null
                 ? effect.getEffect().value().getCategory() != MobEffectCategory.BENEFICIAL
-                : cause == window.source.getEntity() || cause == window.source.getDirectEntity();
-        if (!fromAttack) return;
-        CompoundTag effects = window.attack.getCompound(EFFECTS_KEY);
+                : cause == source.getEntity() || cause == source.getDirectEntity();
+    }
+
+    private static void saveEffect(CompoundTag attack, MobEffectInstance effect) {
+        CompoundTag effects = attack.getCompound(EFFECTS_KEY);
         effect.getEffect().unwrapKey().ifPresent(key -> MobEffectInstance.CODEC
                 .encodeStart(NbtOps.INSTANCE, effect)
                 .result()
                 .ifPresent(tag -> effects.put(key.location().toString(), tag)));
-        window.attack.put(EFFECTS_KEY, effects);
+        attack.put(EFFECTS_KEY, effects);
     }
 
     public static void recordKnockback(LivingKnockBackEvent event) {
