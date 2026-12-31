@@ -84,6 +84,8 @@
   "astralenchant.configuration.recover_health.tooltip": "The player's health after being revived by the effect. If set to 0, the player will die again on the next tick.",
   "astralenchant.configuration.renown": "Renown",
   "astralenchant.configuration.resilience": "Resilience",
+  "astralenchant.configuration.returned_damage_ratio": "Returned Damage Ratio",
+  "astralenchant.configuration.returned_damage_ratio.tooltip": "Prototype setting (1.21.1 only). The damage of a returned attack, relative to the damage worked out from the attack you took and your own.",
   "astralenchant.configuration.save_block_entity": "Preserve Block Entity",
   "astralenchant.configuration.save_block_entity.tooltip": "Converts blocks into items while preserving their block entity data, such as the contents of a chest.",
   "astralenchant.configuration.save_block_state": "Preserve Block State",

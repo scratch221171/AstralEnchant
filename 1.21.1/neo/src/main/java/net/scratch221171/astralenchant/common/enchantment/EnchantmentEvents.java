@@ -20,8 +20,10 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
+import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.enchantment.handler.*;
@@ -60,6 +62,7 @@ public class EnchantmentEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         WeaponUtil.markProjectile(e);
+        MimicryHandler.discardUnloaded(e);
     }
 
     // 落ちたアイテムを直接回収するmodより先に、中身を入れておく
@@ -103,6 +106,7 @@ public class EnchantmentEvents {
         NullificationHandler.recheckInvulnerability(e);
         ReactiveArmorHandler.disableDamageTag(e);
         MimicryHandler.disableProjectileTag(e);
+        MimicryHandler.ignoreInvulnerableTime(e);
     }
 
     @SubscribeEvent
@@ -110,8 +114,25 @@ public class EnchantmentEvents {
         NullificationHandler.spawnParticles(e);
     }
 
+    // 他のmodがダメージを増やした後に、返す攻撃のダメージに揃える
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onIncomingDamageLast(LivingIncomingDamageEvent e) {
+        MimicryHandler.reduceDamage(e);
+    }
+
+    @SubscribeEvent
+    private static void onSweepAttack(SweepAttackEvent e) {
+        MimicryHandler.preventSweep(e);
+    }
+
+    @SubscribeEvent
+    private static void onExplosionDetonate(ExplosionEvent.Detonate e) {
+        MimicryHandler.protectBlocks(e);
+    }
+
     @SubscribeEvent
     private static void onDamagePost(LivingDamageEvent.Post e) {
+        MimicryHandler.confirmReturn(e);
         MimicryHandler.learn(e);
         MimicryHandler.prepare(e);
     }

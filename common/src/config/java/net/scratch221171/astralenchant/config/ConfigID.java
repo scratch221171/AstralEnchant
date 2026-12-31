@@ -37,6 +37,7 @@ public class ConfigID {
             UNBREAKABLE_BLOCK_HARDNESS = "unbreakable_block_hardness",
             // Mimicry
             DAMAGE_RATIO = "damage_ratio",
+            RETURNED_DAMAGE_RATIO = "returned_damage_ratio",
             RECEIVED_DAMAGE_WEIGHT = "received_damage_weight",
             TYPES_PER_LEVEL = "types_per_level",
             // Renown

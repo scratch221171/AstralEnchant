@@ -139,6 +139,10 @@ public class AEJapaneseLangProvider extends AELangProvider {
 
         addConfigWithDesc(ConfigID.DAMAGE_RATIO, "追撃のダメージ割合", "受けた攻撃と自分の攻撃から求めたダメージに対する、追撃1回あたりのダメージの割合。");
         addConfigWithDesc(
+                ConfigID.RETURNED_DAMAGE_RATIO,
+                "返す攻撃のダメージ割合",
+                "試作中の設定です(1.21.1のみ)。受けた攻撃と自分の攻撃から求めたダメージに対する、返す攻撃のダメージの割合。");
+        addConfigWithDesc(
                 ConfigID.RECEIVED_DAMAGE_WEIGHT,
                 "受けたダメージの比重",
                 "追撃のダメージは (割合) * (受けたダメージ)^(比重) * (自分のダメージ)^(1 - 比重) です。0なら自分の攻撃だけ、1なら受けた攻撃だけで決まります。");

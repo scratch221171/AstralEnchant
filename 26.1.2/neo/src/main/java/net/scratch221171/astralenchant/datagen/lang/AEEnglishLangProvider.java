@@ -238,6 +238,10 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "Follow-up Damage Ratio",
                 "The damage of each follow-up hit, relative to the damage worked out from the attack you took and your own.");
         addConfigWithDesc(
+                ConfigID.RETURNED_DAMAGE_RATIO,
+                "Returned Damage Ratio",
+                "Prototype setting (1.21.1 only). The damage of a returned attack, relative to the damage worked out from the attack you took and your own.");
+        addConfigWithDesc(
                 ConfigID.RECEIVED_DAMAGE_WEIGHT,
                 "Received Damage Weight",
                 "Follow-up damage is (ratio) * (damage taken)^(weight) * (your damage)^(1 - weight). At 0 only your own attack counts, and at 1 only the attack you took.");
