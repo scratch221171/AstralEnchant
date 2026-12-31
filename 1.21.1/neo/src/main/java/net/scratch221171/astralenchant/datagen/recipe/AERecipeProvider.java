@@ -707,7 +707,7 @@ public class AERecipeProvider extends RecipeProvider {
                             .pattern("343")
                             .pattern("565")
                             .define('1', Items.SLIME_BLOCK)
-                            .define('2', Items.OBSERVER)
+                            .define('2', Items.TARGET)
                             .define('3', Items.STICKY_PISTON)
                             .define('4', Items.REPEATER)
                             .define('5', Items.WIND_CHARGE)

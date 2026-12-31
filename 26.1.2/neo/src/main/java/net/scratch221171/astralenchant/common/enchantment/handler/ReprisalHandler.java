@@ -307,7 +307,7 @@ public class ReprisalHandler {
     private static void strike(Hit hit) {
         LivingEntity target = hit.target;
         ServerPlayer attacker = hit.attacker;
-        if (getRatio() <= 0 || target.isRemoved() || target.isDeadOrDying()) return;
+        if (getRatio() <= 0) return;
         if (!(target.level() instanceof ServerLevel level)) return;
         if (attacker.isRemoved() || attacker.isDeadOrDying() || attacker.level() != target.level()) return;
 
