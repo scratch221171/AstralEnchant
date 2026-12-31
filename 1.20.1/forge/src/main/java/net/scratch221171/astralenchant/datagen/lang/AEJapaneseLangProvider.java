@@ -148,6 +148,10 @@ public class AEJapaneseLangProvider extends AELangProvider {
 
         addConfigWithDesc("enchantment_toggling", "エンチャントの切り替え", "サーバーの再起動が必要です！");
 
+        addConfig("recipe_toggling", "レシピの切り替え");
+        addConfigWithDesc(
+                ConfigID.VANILLA_ENCHANTED_BOOKS, "バニラのエンチャント本", "オフにすると、バニラのエンチャント本のレシピをすべて無効にします。サーバーの再起動が必要です！");
+
         addConfigWithDesc("food_level_display", "満腹度表示", "appleskinと互換性があります！");
         addConfigWithDesc(ConfigID.DISPLAY_CONDITION, "表示条件", "ALWAYS: 常に表示 CONDITIONAL: 満腹度上限倍率が1以外のとき表示 NEVER: 非表示");
         addConfigWithDesc(ConfigID.SHOW_CAP, "上限を表示", "パーセンテージ表示の場合は無視されます！");

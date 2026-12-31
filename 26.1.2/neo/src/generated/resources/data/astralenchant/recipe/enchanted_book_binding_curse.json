@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:gems/arcane_quartz",
+    "minecraft:book",
+    "#c:chains"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "minecraft:binding_curse": 1
+      }
+    },
+    "id": "minecraft:enchanted_book"
+  }
+}

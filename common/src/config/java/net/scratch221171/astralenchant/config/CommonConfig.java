@@ -52,5 +52,21 @@ public class CommonConfig {
         public static final ConfigEntries ENTRIES = BUILDER.build();
     }
 
+    public static final ConfigEntries RECIPE_TOGGLING =
+            BUILDER.comment("Recipe Toggling").category("recipe_toggling", RecipeToggling.ENTRIES);
+
+    public static final class RecipeToggling {
+        private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
+
+        public static final ConfigEntry.BooleanEntry VANILLA_ENCHANTED_BOOKS =
+                BUILDER.worldRestart().define(ConfigID.VANILLA_ENCHANTED_BOOKS, true);
+
+        static {
+            CONDITION_ENTRIES.put(ConfigID.VANILLA_ENCHANTED_BOOKS, VANILLA_ENCHANTED_BOOKS);
+        }
+
+        public static final ConfigEntries ENTRIES = BUILDER.build();
+    }
+
     public static final ConfigEntries ENTRIES = BUILDER.build();
 }

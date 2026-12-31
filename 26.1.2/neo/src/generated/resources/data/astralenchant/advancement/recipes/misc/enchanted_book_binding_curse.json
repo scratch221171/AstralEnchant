@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_arcane_quartz": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:gems/arcane_quartz"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "astralenchant:enchanted_book_binding_curse"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_arcane_quartz"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "astralenchant:enchanted_book_binding_curse"
+    ]
+  }
+}

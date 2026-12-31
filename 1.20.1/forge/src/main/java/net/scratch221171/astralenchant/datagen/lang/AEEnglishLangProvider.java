@@ -265,6 +265,12 @@ public class AEEnglishLangProvider extends AELangProvider {
 
         addConfigWithDesc("enchantment_toggling", "Enchantment Toggling", "REQUIRES A SERVER RESTART!");
 
+        addConfig("recipe_toggling", "Recipe Toggling");
+        addConfigWithDesc(
+                ConfigID.VANILLA_ENCHANTED_BOOKS,
+                "Vanilla Enchanted Books",
+                "Turn off to disable every recipe for vanilla enchanted books. REQUIRES A SERVER RESTART!");
+
         addConfigWithDesc("food_level_display", "Food Level Display", "Compatible with appleskin!");
         addConfigWithDesc(
                 ConfigID.DISPLAY_CONDITION,

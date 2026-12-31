@@ -1,15 +1,21 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
   "ingredients": [
     {
-      "item": "astralenchant:arcane_quartz"
+      "tag": "forge:gems/arcane_quartz"
     },
     {
       "item": "minecraft:book"
     },
     {
-      "item": "minecraft:diamond"
+      "tag": "forge:gems/diamond"
     }
   ],
   "result": {

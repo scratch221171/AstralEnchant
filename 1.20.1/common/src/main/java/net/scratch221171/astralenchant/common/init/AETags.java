@@ -23,6 +23,10 @@ public final class AETags {
 
     public static final class Items {
         public static final TagKey<Item> GEMS_ARCANE_QUARTZ = createItem(commonId("gems/arcane_quartz"));
+        /** ネザークォーツのほか、AE2のケルタスクォーツなども含む */
+        public static final TagKey<Item> QUARTZES = createItem(ModUtils.loc("quartzes"));
+
+        public static final TagKey<Item> GEMS_CERTUS_QUARTZ = createItem(commonId("gems/certus_quartz"));
         public static final TagKey<Item> GEMS_LUMINITE = createItem(commonId("gems/luminite"));
         public static final TagKey<Item> DUSTS_ARCANE_QUARTZ = createItem(commonId("dusts/arcane_quartz"));
         public static final TagKey<Item> TINY_DUSTS = createItem(commonId("tiny_dusts"));

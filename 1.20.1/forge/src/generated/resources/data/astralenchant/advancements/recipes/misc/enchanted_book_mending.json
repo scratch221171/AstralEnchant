@@ -1,13 +1,17 @@
 {
   "parent": "minecraft:recipes/root",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
   "criteria": {
     "has_arcane_quartz": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "astralenchant:arcane_quartz"
-            ]
+            "tag": "forge:gems/arcane_quartz"
           }
         ]
       },

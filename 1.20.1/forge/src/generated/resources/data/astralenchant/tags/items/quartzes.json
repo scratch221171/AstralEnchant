@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#forge:gems/quartz",
+    {
+      "id": "#forge:gems/certus_quartz",
+      "required": false
+    }
+  ]
+}

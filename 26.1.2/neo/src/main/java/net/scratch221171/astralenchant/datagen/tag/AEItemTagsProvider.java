@@ -26,6 +26,8 @@ public class AEItemTagsProvider extends BlockTagCopyingItemTagProvider {
         tag(AETags.Items.GEMS_ARCANE_QUARTZ).add(AEItems.ARCANE_QUARTZ.get());
         tag(Tags.Items.GEMS).addTag(AETags.Items.GEMS_ARCANE_QUARTZ);
 
+        tag(AETags.Items.QUARTZES).addTag(Tags.Items.GEMS_QUARTZ).addOptionalTag(AETags.Items.GEMS_CERTUS_QUARTZ);
+
         tag(AETags.Items.GEMS_LUMINITE).add(AEItems.LUMINITE.get());
         tag(Tags.Items.GEMS).addTag(AETags.Items.GEMS_LUMINITE);
 

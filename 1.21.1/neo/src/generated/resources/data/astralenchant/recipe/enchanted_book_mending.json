@@ -1,15 +1,21 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     {
-      "item": "astralenchant:arcane_quartz"
+      "tag": "c:gems/arcane_quartz"
     },
     {
       "item": "minecraft:book"
     },
     {
-      "item": "minecraft:diamond"
+      "tag": "c:gems/diamond"
     }
   ],
   "result": {

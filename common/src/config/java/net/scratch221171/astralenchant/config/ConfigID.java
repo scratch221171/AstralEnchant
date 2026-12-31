@@ -68,6 +68,8 @@ public class ConfigID {
             CURSE_OF_INTANGIBILITY = "curse_of_intangibility",
             MIMICRY = "mimicry",
             RENOWN = "renown",
+            // Recipe Toggling
+            VANILLA_ENCHANTED_BOOKS = "vanilla_enchanted_books",
             DISPLAY_CONDITION = "display_condition",
             SHOW_CAP = "show_cap",
             PERCENTAGE_STYLE = "percentage_style";

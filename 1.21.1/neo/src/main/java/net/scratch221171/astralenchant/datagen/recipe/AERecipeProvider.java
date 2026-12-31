@@ -733,26 +733,44 @@ public class AERecipeProvider extends RecipeProvider {
         }
 
         {
+            var vanillaBooks = output.withConditions(new ConfigCondition(ConfigID.VANILLA_ENCHANTED_BOOKS));
             vanillaBookRecipe(
-                    output, holderLookup, Enchantments.PROTECTION, AEItems.ENCHANTMENT_SHARD, Items.IRON_INGOT);
+                    vanillaBooks, holderLookup, Enchantments.PROTECTION, false, Ingredient.of(Tags.Items.INGOTS_IRON));
             vanillaBookRecipe(
-                    output, holderLookup, Enchantments.FEATHER_FALLING, AEItems.ENCHANTMENT_SHARD, Items.FEATHER);
-            vanillaBookRecipe(output, holderLookup, Enchantments.RESPIRATION, AEItems.ENCHANTMENT_SHARD, Items.KELP);
+                    vanillaBooks,
+                    holderLookup,
+                    Enchantments.FEATHER_FALLING,
+                    false,
+                    Ingredient.of(Tags.Items.FEATHERS));
+            vanillaBookRecipe(vanillaBooks, holderLookup, Enchantments.RESPIRATION, false, Ingredient.of(Items.KELP));
             vanillaBookRecipe(
-                    output, holderLookup, Enchantments.DEPTH_STRIDER, AEItems.ENCHANTMENT_SHARD, Items.SALMON);
-            vanillaBookRecipe(output, holderLookup, Enchantments.UNBREAKING, AEItems.ENCHANTMENT_SHARD, Items.OBSIDIAN);
-            vanillaBookRecipe(output, holderLookup, Enchantments.EFFICIENCY, AEItems.ENCHANTMENT_SHARD, Items.REDSTONE);
+                    vanillaBooks, holderLookup, Enchantments.DEPTH_STRIDER, false, Ingredient.of(ItemTags.FISHES));
             vanillaBookRecipe(
-                    output, holderLookup, Enchantments.FORTUNE, AEItems.ENCHANTMENT_SHARD, Items.LAPIS_LAZULI);
-            vanillaBookRecipe(output, holderLookup, Enchantments.SILK_TOUCH, AEItems.ENCHANTMENT_SHARD, Items.STRING);
-            vanillaBookRecipe(output, holderLookup, Enchantments.SHARPNESS, AEItems.ENCHANTMENT_SHARD, Items.FLINT);
-            vanillaBookRecipe(output, holderLookup, Enchantments.SMITE, AEItems.ENCHANTMENT_SHARD, Items.ROTTEN_FLESH);
-            vanillaBookRecipe(output, holderLookup, Enchantments.LOOTING, AEItems.ENCHANTMENT_SHARD, Items.GOLD_INGOT);
-            vanillaBookRecipe(output, holderLookup, Enchantments.FIRE_ASPECT, AEItems.ENCHANTMENT_SHARD, Items.COAL);
-            vanillaBookRecipe(output, holderLookup, Enchantments.POWER, AEItems.ENCHANTMENT_SHARD, Items.ARROW);
+                    vanillaBooks, holderLookup, Enchantments.UNBREAKING, false, Ingredient.of(Tags.Items.OBSIDIANS));
             vanillaBookRecipe(
-                    output, holderLookup, Enchantments.INFINITY, AEItems.ENCHANTMENT_SHARD, Items.WATER_BUCKET);
-            vanillaBookRecipe(output, holderLookup, Enchantments.MENDING, AEItems.ARCANE_QUARTZ, Items.DIAMOND);
+                    vanillaBooks,
+                    holderLookup,
+                    Enchantments.EFFICIENCY,
+                    false,
+                    Ingredient.of(Tags.Items.DUSTS_REDSTONE));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.FORTUNE, false, Ingredient.of(Tags.Items.GEMS_LAPIS));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.SILK_TOUCH, false, Ingredient.of(AETags.Items.QUARTZES));
+            vanillaBookRecipe(vanillaBooks, holderLookup, Enchantments.SHARPNESS, false, Ingredient.of(Items.FLINT));
+            vanillaBookRecipe(vanillaBooks, holderLookup, Enchantments.SMITE, false, Ingredient.of(Items.ROTTEN_FLESH));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.LOOTING, false, Ingredient.of(Tags.Items.INGOTS_GOLD));
+            vanillaBookRecipe(vanillaBooks, holderLookup, Enchantments.FIRE_ASPECT, false, Ingredient.of(Items.TORCH));
+            vanillaBookRecipe(vanillaBooks, holderLookup, Enchantments.POWER, false, Ingredient.of(ItemTags.ARROWS));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.INFINITY, false, Ingredient.of(Tags.Items.TOOLS_BOW));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.MENDING, true, Ingredient.of(Tags.Items.GEMS_DIAMOND));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.BINDING_CURSE, true, Ingredient.of(Tags.Items.CHAINS));
+            vanillaBookRecipe(
+                    vanillaBooks, holderLookup, Enchantments.VANISHING_CURSE, true, Ingredient.of(Items.FIRE_CHARGE));
         }
 
         {
@@ -867,15 +885,19 @@ public class AERecipeProvider extends RecipeProvider {
             RecipeOutput output,
             HolderLookup.Provider provider,
             ResourceKey<Enchantment> key,
-            ItemLike catalyst,
-            ItemLike material) {
+            boolean treasure,
+            Ingredient material) {
+        Ingredient arcaneQuartz = Ingredient.of(AETags.Items.GEMS_ARCANE_QUARTZ);
+        Ingredient shard = Ingredient.of(AEItems.ENCHANTMENT_SHARD);
         ItemStack result = new ItemStack(Items.ENCHANTED_BOOK);
         result.enchant(provider.holderOrThrow(key), 1);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result)
-                .requires(catalyst)
+                .requires(treasure ? arcaneQuartz : shard)
                 .requires(Items.BOOK)
                 .requires(material)
-                .unlockedBy(getHasName(catalyst), has(catalyst))
+                .unlockedBy(
+                        getHasName(treasure ? AEItems.ARCANE_QUARTZ : AEItems.ENCHANTMENT_SHARD),
+                        treasure ? has(AETags.Items.GEMS_ARCANE_QUARTZ) : has(AEItems.ENCHANTMENT_SHARD))
                 .save(output, ModUtils.loc("enchanted_book_" + key.location().getPath()));
     }
 }

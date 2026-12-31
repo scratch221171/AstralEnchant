@@ -1,10 +1,16 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
     "astralenchant:enchantment_shard",
     "minecraft:book",
-    "minecraft:lapis_lazuli"
+    "#c:gems/lapis"
   ],
   "result": {
     "components": {

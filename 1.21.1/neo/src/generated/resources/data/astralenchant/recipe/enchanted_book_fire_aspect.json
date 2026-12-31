@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "vanilla_enchanted_books"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
@@ -9,7 +15,7 @@
       "item": "minecraft:book"
     },
     {
-      "item": "minecraft:coal"
+      "item": "minecraft:torch"
     }
   ],
   "result": {
