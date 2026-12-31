@@ -5,6 +5,7 @@ import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageMo
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSpotlightPageModel;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
+import net.scratch221171.astralenchant.common.util.CommonUtil;
 import net.scratch221171.astralenchant.datagen.util.ItemEntry;
 
 public class ResonantVesselEntry extends ItemEntry {
@@ -22,12 +23,10 @@ public class ResonantVesselEntry extends ItemEntry {
     protected void generatePages() {
 
         page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
-                A tome that uses the power of Sculk to maximize its resonance with enchantments.   \s
-                It is likely indispensable for drawing in higher-tier, more delicate enchantments.
+                A vessel imbued with {0}. It picks up even the faint resonance of enchantments that an ordinary vessel would miss. Please keep quiet while you work.
                 """, """
-                　*スカルクの力を用いて、エンチャントとの共鳴を極限まで高めた書物。*   \s
-                　*より高位で繊細なエンチャントを引き寄せるには必要不可欠だろう。*
-                """));
+                　*{0}を宿した依代。普通の依代では拾えない、かすかなエンチャントの響きまで聞き取ってくれる。作業中は、なるべくお静かに。*
+                """, itemLink(CommonUtil.getAEItem(ID.RESONANT_ARCANE_QUARTZ))));
 
         page("recipe", () -> BookCraftingRecipePageModel.create().withRecipeId1(ModUtils.loc(id())));
     }

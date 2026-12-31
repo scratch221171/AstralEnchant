@@ -22,15 +22,11 @@ public class ArcaneQuartzTinyDustEntry extends ItemEntry {
 
     @Override
     protected void generatePages() {
-        page("desc", BookSpotlightPageModel::create)
-                .withItem(item())
-                .withText(pageText("""
-                        A fine purple powder obtained by crushing {0} into tiny pieces.   \s
-                        Each grain gives off a faint glow. Though not a trace of its original form remains, the wisdom within it has never been lost.
-                        """, """
-                        　*{0}を粉々に粉砕して得られる、きめ細かな紫色の粉。*   \s
-                        　*一粒一粒が淡く輝きを放っている。原型を微塵も留めていないが、その叡智は決して失われてはいない。*
-                        """, itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ))));
+        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+                Perfectly good {0}, ground to bits. No sneezing.
+                """, """
+                　*せっかくの{0}を粉々にしたもの。くしゃみは厳禁。*
+                """, itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ))));
 
         page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ModUtils.loc(id()))

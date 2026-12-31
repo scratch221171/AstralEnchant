@@ -22,15 +22,11 @@ public class ArcaneQuartzDustEntry extends ItemEntry {
 
     @Override
     protected void generatePages() {
-        page("desc", BookSpotlightPageModel::create)
-                .withItem(item())
-                .withText(pageText("""
-                        A high-purity powder made by gathering and refining {0}.   \s
-                        It has lost its crystalline form, but thanks to its enormous surface area, it is even more reactive than the crystal itself.
-                        """, """
-                        　*{0}を集め、精製して作られた高純度の粉末。*   \s
-                        　*結晶としての形は失われたが、その膨大な表面積によって反応性は結晶以上に優れる。*
-                        """, itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ_TINY_DUST))));
+        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+                What was once ground to bits, gathered up again. It will never go back to being a crystal, but as a material it is simpler and easier to handle this way.
+                """, """
+                　*粉々にしたものを、もう一度集めたもの。結晶には戻らないが、素材としてはこちらのほうが素直で扱いやすい。*
+                """));
 
         page("recipe", () -> BookCraftingRecipePageModel.create()
                 .withRecipeId1(ModUtils.loc(id()))

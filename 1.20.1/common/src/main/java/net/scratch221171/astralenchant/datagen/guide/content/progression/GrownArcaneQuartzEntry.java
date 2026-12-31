@@ -21,19 +21,11 @@ public class GrownArcaneQuartzEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create)
-                .withItem(item())
-                .withText(pageText(
-                        """
-                        {1} that has fully grown, using a potion as a catalyst to completely absorb {0}.
-                        Its cool touch and heavy weight speak to its rarity.
-                        """,
-                        """
-                        　*ポーションを触媒として{0}を完全に吸収し、成長しきった{1}。*
-                        　*ひんやりとした触感とずしりとした重量感が、その貴重さを物語っている。*
-                        """,
-                        itemLink(CommonUtil.getAEItem(ID.ARCANIUM_INGOT)),
-                        itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ))));
+        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+                Fully grown {0}, with an ingot as its seedbed. The alloy has been completely drained as nourishment, and not a sliver of it is left.
+                """, """
+                　*インゴットを苗床にして、育ちきった{0}。合金は養分としてすっかり吸い尽くされ、もうひとかけらも残っていない。*
+                """, itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ))));
 
         page("recipe", () -> BookSpotlightPageModel.create()
                 .withItem(Items.BREWING_STAND)

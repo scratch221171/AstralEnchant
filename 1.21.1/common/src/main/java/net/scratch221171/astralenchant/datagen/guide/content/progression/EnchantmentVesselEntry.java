@@ -3,7 +3,6 @@ package net.scratch221171.astralenchant.datagen.guide.content.progression;
 import com.klikli_dev.modonomicon.api.datagen.CategoryProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSpotlightPageModel;
-import net.minecraft.world.item.Items;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
 import net.scratch221171.astralenchant.datagen.util.ItemEntry;
@@ -22,15 +21,11 @@ public class EnchantmentVesselEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create)
-                .withItem(item())
-                .withText(pageText("""
-                        A tome that, by abandoning the purpose of storing information, has become more compatible with enchantments than a {0}.
-                        By using various materials as catalysts, it can draw in specific kinds of enchantments.
-                        """, """
-                        　*情報を保存するという目的を切り捨てたことで、エンチャントとの相性に関しては{0}よりも優れるようになった書物。*
-                        　*様々な素材を触媒として使うことで、決まった種類のエンチャントを呼び寄せることができる。*
-                        """, itemLink(Items.BOOK)));
+        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+                A book with nothing written in it. It is not meant for reading, but for holding enchantments. Which one it ends up holding depends on the materials you choose.
+                """, """
+                　*何も書かれていない本。読むためではなく、エンチャントを宿すためのものだ。何が宿るかは、あなたが選ぶ素材しだい。*
+                """));
 
         page("recipe", () -> BookCraftingRecipePageModel.create().withRecipeId1(ModUtils.loc(id())));
     }

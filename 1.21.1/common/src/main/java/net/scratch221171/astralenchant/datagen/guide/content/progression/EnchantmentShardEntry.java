@@ -25,9 +25,9 @@ public class EnchantmentShardEntry extends ItemEntry {
     protected void generatePages() {
 
         page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
-                Even when a book is burned to nothing, the knowledge within it does not vanish. The paper turns to ash and the letters disappear, but the wisdom at its core is only refined by the flame, transformed into a pure shard.
+                Did burning a book seem like a waste? Don't worry. The part that matters is still right here in this shard.
                 """, """
-                　*本を焼き尽くしても、知識が消え去ることはない。紙は灰となり、文字は消え失せても、その本質たる叡智だけは炎によって磨かれ、純粋な欠片へと姿を変える。*
+                　*本を燃やすなんてもったいない、と思っただろうか？心配はいらない。大事なところは、ちゃんとこの欠片に残っている。*
                 """));
 
         page("recipe", () -> BookSmeltingRecipePageModel.create()

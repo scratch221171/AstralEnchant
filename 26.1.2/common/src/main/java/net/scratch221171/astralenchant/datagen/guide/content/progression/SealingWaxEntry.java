@@ -23,9 +23,9 @@ public class SealingWaxEntry extends ItemEntry {
     @Override
     protected void generatePages() {
         page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
-                Wax with a shard kneaded into it. Whatever it seals looks as if it were enchanted, and if it truly is, the wax will gladly keep the secret instead.
+                Wax with a shard kneaded into it. Whatever it seals looks as if it were enchanted. It might just make your weapon look a little cooler.
                 """, """
-                　*欠片を練り込んだ蝋。これで封をした品は、まるで魔法がかかっているかのように見える。もし本当にかかっているなら、逆にそれを隠し通してくれる。*
+                　*欠片を練り込んだ蝋。これで封をした品は、まるで魔法がかかっているかのように見える。あなたの武器がちょっぴりかっこよくなるかもしれない。*
                 """));
 
         page("recipe", () -> BookCraftingRecipePageModel.create()

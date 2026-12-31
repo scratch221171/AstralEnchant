@@ -26,9 +26,9 @@ public class RottenBoneEntry extends ItemEntry {
     protected void generatePages() {
 
         page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
-                A bone fragment that retains an unnatural strength even as it decays. Ancient civilizations incorporated it into deepslate reinforcement techniques, prizing it as a valuable material.
+                A bone that rotted long ago, yet stubbornly refuses to break. Its owner must have been stubborn too.
                 """, """
-                　*朽ち果ててなお異様な強度を保ち続ける骨片。古代文明では深層岩の補強技術に組み込まれ、貴重な素材として重宝された。*
+                　*とっくに朽ちているのに、折れることだけは頑なに拒んでいる骨。持ち主もきっと頑固だったのだろう。*
                 """));
 
         page("entity", () -> BookEntityPageModel.create()

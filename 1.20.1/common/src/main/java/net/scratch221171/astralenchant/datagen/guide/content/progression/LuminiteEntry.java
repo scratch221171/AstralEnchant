@@ -22,15 +22,11 @@ public class LuminiteEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create)
-                .withItem(item())
-                .withText(pageText("""
-                        A crystal with a beautiful gradient, formed by treating {0} with lava.
-                        Intense heat has altered its crystal structure, and with the right handling, energy could likely be drawn out from within.
-                        """, """
-                        　*{0}を溶岩で処理して出来上がる、美しいグラデーションを持つ結晶。*
-                        　*高熱により結晶構造が変化していて、うまく扱えば内部からエネルギーを取り出せるだろう。*
-                        """, itemLink(CommonUtil.getAEItem(ID.LAVAPROOF_ARCANE_QUARTZ))));
+        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+                A crystal in which the heat of lava and {0} have fused into one. Inside, energy with nowhere to go is still swirling.
+                """, """
+                　*溶岩の熱と{0}が、ひとつに融け合った結晶。その中では、行き場のないエネルギーが今も渦巻いている。*
+                """, itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ))));
 
         page("recipe", () -> BookCraftingRecipePageModel.create().withRecipeId1(ModUtils.loc(id())));
     }

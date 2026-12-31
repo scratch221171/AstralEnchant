@@ -5,7 +5,6 @@ import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageMo
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookSpotlightPageModel;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
-import net.scratch221171.astralenchant.common.util.CommonUtil;
 import net.scratch221171.astralenchant.datagen.util.ItemEntry;
 
 public class BuddingArcaniumIngotEntry extends ItemEntry {
@@ -22,17 +21,11 @@ public class BuddingArcaniumIngotEntry extends ItemEntry {
     @Override
     protected void generatePages() {
 
-        page("desc", BookSpotlightPageModel::create)
-                .withItem(item())
-                .withText(pageText(
-                        """
-                        {1}, quietly continuing to grow while feeding on {0} as nourishment. Its outward appearance shows little change, but inside, alloy and crystal are steadily merging and growing.
-                        """,
-                        """
-                        　*{0}を養分としながら静かに成長を続ける{1}。外見に大きな変化はないものの、その内部では合金と結晶が溶け合い、着実に成長してゆく。*
-                        """,
-                        itemLink(CommonUtil.getAEItem(ID.ARCANIUM_INGOT)),
-                        itemLink(CommonUtil.getAEItem(ID.ARCANE_QUARTZ))));
+        page("desc", BookSpotlightPageModel::create).withItem(item()).withText(pageText("""
+                It looks like little more than a plain ingot, but inside, the crystal is slowly spreading. All it needs now is potions and a little patience.
+                """, """
+                　*見た目はほとんどただのインゴットだが、中では結晶が少しずつ広がっている。あとに必要なのは、ポーションと少しの根気だ。*
+                """));
 
         page("recipe", () -> BookCraftingRecipePageModel.create().withRecipeId1(ModUtils.loc(id())));
     }
