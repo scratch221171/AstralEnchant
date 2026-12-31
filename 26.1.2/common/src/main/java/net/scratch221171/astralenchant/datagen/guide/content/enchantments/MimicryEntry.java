@@ -32,13 +32,13 @@ public class MimicryEntry extends EnchantmentEntry {
         page("desc", () -> BookTextPageModel.create()
                 .withTitle(CommonUtil.getLangKey(key()))
                 .withText(pageText("""
-                        {0} mimics the types of damage you have taken so far and adds small follow-up hits to your attacks. By default, each type deals 10%% of the original damage.   \s
-                        The most recently taken types are used, up to **(level\\*3) types**. Types that bypass armor, such as poison and magic, still do so as follow-up hits.   \s
-                        You keep what you have learned even after death. Damage that bypasses invulnerability, such as the void or /kill, can't be learned.
+                        {0} mimics the attacks you have taken so far and adds small follow-up hits to your own. Fire, potion effects and knockback that came with an attack are mimicked too.   \s
+                        By default, each follow-up deals 10%% of the geometric mean of the damage you took and the damage you deal. The most recently taken types are used, up to **(level\\*3) types**, and only the latest attack of each type is remembered.   \s
+                        Dying makes you forget everything. Damage that bypasses invulnerability, such as the void or /kill, can't be learned.
                         """, """
-                        　{0}は、これまでに受けたダメージの種類を真似て、攻撃に小さな追撃を重ねます。デフォルトでは、1種類につき元のダメージの10%%を与えます。   \s
-                        　追撃に使われるのは、最近受けた種類から順に、(レベル\\*3)種類までです。毒や魔法など、防具を貫通する種類は追撃でも貫通します。   \s
-                        　覚えた種類は死んでも失われません。奈落や/killなど、無敵を貫通するダメージは覚えられません。
+                        　{0}は、これまでに受けた攻撃を真似て、自分の攻撃に小さな追撃を重ねます。攻撃と一緒に受けた炎上やポーション効果、ノックバックも真似ます。   \s
+                        　追撃1回のダメージは、デフォルトでは、受けたダメージと自分が与えるダメージの相乗平均の10%%です。使われるのは、最近受けた種類から順に(レベル\\*3)種類までです。同じ種類の攻撃は、最後に受けたものだけを覚えます。   \s
+                        　死ぬと、覚えた攻撃をすべて忘れます。奈落や/killなど、無敵を貫通するダメージは覚えられません。
                         """, translatedName())));
 
         addDetails(lookups);

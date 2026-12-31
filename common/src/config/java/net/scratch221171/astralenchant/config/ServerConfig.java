@@ -185,6 +185,9 @@ public class ServerConfig {
             public static final ConfigEntry.DoubleEntry DAMAGE_RATIO =
                     BUILDER.defineInRange(ConfigID.DAMAGE_RATIO, 0.1, 0.0, Double.MAX_VALUE);
 
+            public static final ConfigEntry.DoubleEntry RECEIVED_DAMAGE_WEIGHT =
+                    BUILDER.defineInRange(ConfigID.RECEIVED_DAMAGE_WEIGHT, 0.5, 0.0, 1.0);
+
             public static final ConfigEntry.IntEntry TYPES_PER_LEVEL =
                     BUILDER.defineInRange(ConfigID.TYPES_PER_LEVEL, 3, 0, 1000);
 

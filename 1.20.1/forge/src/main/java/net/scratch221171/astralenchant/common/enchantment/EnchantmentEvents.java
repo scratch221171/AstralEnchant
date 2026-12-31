@@ -11,7 +11,10 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
+import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -84,6 +87,21 @@ public class EnchantmentEvents {
     public static void onLivingDamage(LivingDamageEvent e) {
         MimicryHandler.learn(e);
         MimicryHandler.confirm(e);
+    }
+
+    @SubscribeEvent
+    public static void onEffectAdded(MobEffectEvent.Added e) {
+        MimicryHandler.recordEffect(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onKnockback(LivingKnockBackEvent e) {
+        MimicryHandler.recordKnockback(e);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone e) {
+        MimicryHandler.keepLearned(e);
     }
 
     @SubscribeEvent

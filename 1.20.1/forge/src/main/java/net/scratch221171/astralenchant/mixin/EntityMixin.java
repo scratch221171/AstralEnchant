@@ -1,6 +1,7 @@
 package net.scratch221171.astralenchant.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -12,6 +13,7 @@ import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
@@ -34,5 +36,11 @@ public class EntityMixin {
                 || self.noPhysics
                         && self instanceof Player player
                         && AEUtil.isEquippedWith(AEEnchantments.CURSE_OF_INTANGIBILITY, player);
+    }
+
+    /** 火炎耐性などで短くなる前の長さを記録する */
+    @Inject(method = "setSecondsOnFire", at = @At("HEAD"))
+    private void astralenchant$recordFire(int seconds, CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player) MimicryHandler.recordFire(player, seconds * 20);
     }
 }

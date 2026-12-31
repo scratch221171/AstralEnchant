@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import java.util.Stack;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
@@ -13,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.scratch221171.astralenchant.common.enchantment.handler.MimicryHandler;
 import net.scratch221171.astralenchant.common.entity.Familiar;
 import net.scratch221171.astralenchant.common.init.AEAttributes;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
@@ -106,5 +108,21 @@ public class LivingEntityMixin {
     @ModifyReturnValue(method = "canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("RETURN"))
     private boolean astralenchant$ignoreFamiliar(boolean canAttack, LivingEntity target) {
         return canAttack && !Familiar.isIgnoredBy((LivingEntity) (Object) this, target);
+    }
+
+    @Inject(method = "tickEffects", at = @At("HEAD"))
+    private void astralenchant$startTickingEffects(CallbackInfo ci) {
+        if (!((LivingEntity) (Object) this).level().isClientSide) MimicryHandler.setTickingEffects(true);
+    }
+
+    @Inject(method = "tickEffects", at = @At("RETURN"))
+    private void astralenchant$stopTickingEffects(CallbackInfo ci) {
+        if (!((LivingEntity) (Object) this).level().isClientSide) MimicryHandler.setTickingEffects(false);
+    }
+
+    /** 火炎耐性などで短くなる前の長さを記録する */
+    @Inject(method = "igniteForTicks", at = @At("HEAD"))
+    private void astralenchant$recordFire(int ticks, CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player) MimicryHandler.recordFire(player, ticks);
     }
 }

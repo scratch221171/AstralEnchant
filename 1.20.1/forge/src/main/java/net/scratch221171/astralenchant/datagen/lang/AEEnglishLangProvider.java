@@ -116,9 +116,7 @@ public class AEEnglishLangProvider extends AELangProvider {
         addEnchantmentWithDesc(
                 AEEnchantments.OVER_MENDING, "Over Mending", "Converts experience orbs into extra durability.");
         addEnchantmentWithDesc(
-                AEEnchantments.MIMICRY,
-                "Mimicry",
-                "Adds follow-up hits that mimic the types of damage you have taken.");
+                AEEnchantments.MIMICRY, "Mimicry", "Adds follow-up hits that mimic the attacks you have taken.");
         addEnchantmentWithDesc(
                 AEEnchantments.RENOWN,
                 "Renown",
@@ -243,7 +241,11 @@ public class AEEnglishLangProvider extends AELangProvider {
         addConfigWithDesc(
                 ConfigID.DAMAGE_RATIO,
                 "Follow-up Damage Ratio",
-                "The damage of each follow-up hit, relative to the damage of the original attack.");
+                "The damage of each follow-up hit, relative to the damage worked out from the attack you took and your own.");
+        addConfigWithDesc(
+                ConfigID.RECEIVED_DAMAGE_WEIGHT,
+                "Received Damage Weight",
+                "Follow-up damage is (ratio) * (damage taken)^(weight) * (your damage)^(1 - weight). At 0 only your own attack counts, and at 1 only the attack you took.");
         addConfigWithDesc(
                 ConfigID.TYPES_PER_LEVEL,
                 "Damage Types per Level",

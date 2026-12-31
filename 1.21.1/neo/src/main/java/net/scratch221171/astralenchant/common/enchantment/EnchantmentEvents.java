@@ -15,7 +15,10 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -111,6 +114,21 @@ public class EnchantmentEvents {
     private static void onDamagePost(LivingDamageEvent.Post e) {
         MimicryHandler.learn(e);
         MimicryHandler.prepare(e);
+    }
+
+    @SubscribeEvent
+    private static void onEffectAdded(MobEffectEvent.Added e) {
+        MimicryHandler.recordEffect(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onKnockback(LivingKnockBackEvent e) {
+        MimicryHandler.recordKnockback(e);
+    }
+
+    @SubscribeEvent
+    private static void onPlayerClone(PlayerEvent.Clone e) {
+        MimicryHandler.keepLearned(e);
     }
 
     @SubscribeEvent
