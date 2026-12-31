@@ -30,9 +30,10 @@ import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -49,6 +50,7 @@ import net.scratch221171.astralenchant.common.util.IDamageSourceExtension;
 import net.scratch221171.astralenchant.common.util.WeaponUtil;
 import net.scratch221171.astralenchant.config.ServerConfig;
 import net.scratch221171.astralenchant.mixin.ILivingEntityAccessor;
+import net.scratch221171.astralenchant.mixin.IProjectileInvoker;
 import org.jspecify.annotations.Nullable;
 
 public class MimicryHandler {
@@ -65,17 +67,13 @@ public class MimicryHandler {
     private static final String WEAPON_KEY = "weapon";
     private static final String ATTACKER_KEY = "attacker";
 
-    private static final String RETURNED_KEY = ModUtils.loc("returned").toString();
     private static final int MAX_STORED = 16;
     private static final int MAX_DATA_BYTES = 0x10000;
-    private static final int PROJECTILE_LIFETIME = 60;
 
     private static final Map<ServerPlayer, Window> WINDOWS = new IdentityHashMap<>();
     private static final List<Hit> HITS = new ArrayList<>();
-    private static final List<ReturnedProjectile> PROJECTILES = new ArrayList<>();
-    private static final Map<LivingEntity, Return> RETURNS = new IdentityHashMap<>();
     private static boolean striking = false;
-    private static @Nullable Return meleeReturn;
+    private static @Nullable Return current;
     private static boolean tickingEffects = false;
 
     /** 攻撃に伴う炎上や効果は、ダメージとは別に、同じtickの間に与えられる */
@@ -89,26 +87,24 @@ public class MimicryHandler {
     private record EarlyEffect(
             MobEffectInstance effect, @Nullable Entity cause) {}
 
-    private record Hit(DamageSource source, ServerPlayer attacker, LivingEntity target, float damage, int level) {}
+    private record Hit(DamageSource source, ServerPlayer attacker, LivingEntity target, int level) {}
 
-    private record ReturnedProjectile(
-            Projectile projectile, ServerPlayer attacker, CompoundTag attack, float damage, long expiresAt) {}
-
-    /** 攻撃を返している相手。元の攻撃の無敵時間に阻まれないよう、tickの終わりまで無敵時間を消しておく */
+    /** 返している最中の攻撃 */
     private static class Return {
         private final LivingEntity target;
-        private final int invulnerableTime;
-        private final float lastHurt;
+        private final ServerPlayer attacker;
+        private final CompoundTag attack;
+        private final float damage;
         private final Set<Holder<MobEffect>> effects = new HashSet<>();
-        private ServerPlayer attacker;
-        private CompoundTag attack;
-        private float damage;
+        private @Nullable Projectile projectile;
+        private boolean attempted;
         private boolean landed;
 
-        private Return(LivingEntity target) {
-            this.target = target;
-            this.invulnerableTime = target.invulnerableTime;
-            this.lastHurt = ((ILivingEntityAccessor) target).astralenchant$getLastHurt();
+        private Return(Hit hit, CompoundTag attack) {
+            this.target = hit.target;
+            this.attacker = hit.attacker;
+            this.attack = attack;
+            this.damage = (float) (attack.getFloat(DAMAGE_KEY) * getRatio());
         }
     }
 
@@ -222,8 +218,9 @@ public class MimicryHandler {
     }
 
     public static void recordEffect(MobEffectEvent.Added event) {
-        Return returned = RETURNS.get(event.getEntity());
-        if (returned != null) returned.effects.add(event.getEffectInstance().getEffect());
+        if (current != null && current.target == event.getEntity()) {
+            current.effects.add(event.getEffectInstance().getEffect());
+        }
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         var window = WINDOWS.computeIfAbsent(player, p -> new Window());
         var effect = new MobEffectInstance(event.getEffectInstance());
@@ -279,84 +276,89 @@ public class MimicryHandler {
 
         int level = WeaponUtil.getEnchantmentLevel(AEEnchantments.MIMICRY, source);
         if (level <= 0) return;
-        if (event.getOriginalDamage() > 0)
-            HITS.add(new Hit(source, attacker, target, event.getOriginalDamage(), level));
+        if (event.getOriginalDamage() > 0) HITS.add(new Hit(source, attacker, target, level));
     }
 
     public static void strike(ServerTickEvent.Post event) {
-        long time = event.getServer().overworld().getGameTime();
-        PROJECTILES.removeIf(returned -> {
-            if (time >= returned.expiresAt) returned.projectile.discard();
-            return returned.projectile.isRemoved();
-        });
         var hits = List.copyOf(HITS);
         HITS.clear();
-        for (Hit hit : hits) strike(hit, time);
-        List.copyOf(RETURNS.values()).forEach(MimicryHandler::finish);
-        RETURNS.clear();
+        hits.forEach(MimicryHandler::strike);
         WINDOWS.clear();
     }
 
-    private static void strike(Hit hit, long time) {
+    private static void strike(Hit hit) {
         LivingEntity target = hit.target;
         ServerPlayer attacker = hit.attacker;
-        if (target.isRemoved() || target.isDeadOrDying()) return;
+        if (getRatio() <= 0 || target.isRemoved() || target.isDeadOrDying()) return;
         if (attacker.isRemoved() || attacker.isDeadOrDying() || attacker.level() != target.level()) return;
 
         ListTag learned = getLearned(attacker);
         while (learned.size() > hit.level) learned.remove(learned.size() - 1);
         if (learned.isEmpty() || !(learned.remove(0) instanceof CompoundTag attack)) return;
-        float damage = getDamage(hit, attack);
-        if (damage <= 0 || !Float.isFinite(damage)) return;
 
-        if (attack.contains(PROJECTILE_KEY) && shoot(hit, attack, damage, time)) return;
-
-        var returned = RETURNS.computeIfAbsent(target, Return::new);
-        returned.attacker = attacker;
-        returned.attack = attack;
-        returned.damage = damage;
-        meleeReturn = returned;
+        // 元の攻撃の無敵時間に阻まれないようにする
+        int invulnerableTime = target.invulnerableTime;
+        float lastHurt = ((ILivingEntityAccessor) target).astralenchant$getLastHurt();
+        target.invulnerableTime = 0;
+        var returned = new Return(hit, attack);
+        current = returned;
         striking = true;
         try {
-            target.invulnerableTime = 0;
             if (attack.contains(WEAPON_KEY)) {
                 attackWith(ItemStack.parseOptional(attacker.registryAccess(), attack.getCompound(WEAPON_KEY)), hit);
-            } else {
-                hurtWithType(hit, attack, damage);
+            } else if (!attack.contains(PROJECTILE_KEY) || !hitWithProjectile(returned)) {
+                hurtWithType(hit, attack, returned.damage);
+            }
+            current = null;
+            if (returned.landed && !target.isRemoved() && !target.isDeadOrDying()) {
+                inflictInstantEffects(returned);
+                inflict(returned);
             }
         } finally {
+            current = null;
             striking = false;
-            meleeReturn = null;
+            target.invulnerableTime = invulnerableTime;
+            ((ILivingEntityAccessor) target).astralenchant$setLastHurt(lastHurt);
         }
     }
 
-    private static boolean shoot(Hit hit, CompoundTag attack, float damage, long time) {
-        ServerPlayer attacker = hit.attacker;
-        LivingEntity target = hit.target;
-        CompoundTag data = attack.getCompound(PROJECTILE_KEY).copy();
+    /** 弾の「当たった処理」だけを動かす。飛ばすと、外れたり、途中で別のものに当たったりする */
+    private static boolean hitWithProjectile(Return returned) {
+        ServerPlayer attacker = returned.attacker;
+        LivingEntity target = returned.target;
+        CompoundTag data = returned.attack.getCompound(PROJECTILE_KEY).copy();
         // 撃った相手を追う弾は、追う相手も入れ替える
         replaceUUID(data, attacker.getUUID(), target.getUUID());
-        if (attack.hasUUID(ATTACKER_KEY)) replaceUUID(data, attack.getUUID(ATTACKER_KEY), attacker.getUUID());
+        if (returned.attack.hasUUID(ATTACKER_KEY)) {
+            replaceUUID(data, returned.attack.getUUID(ATTACKER_KEY), attacker.getUUID());
+        }
         var entity = EntityType.create(data, target.level()).orElse(null);
         if (!(entity instanceof Projectile projectile)) return false;
 
+        Vec3 eye = attacker.getEyePosition();
         Vec3 center = target.getBoundingBox().getCenter();
-        Vec3 path = center.subtract(attacker.getEyePosition());
+        Vec3 path = center.subtract(eye);
         Vec3 direction = path.lengthSqr() < 1.0E-4 ? attacker.getLookAngle() : path.normalize();
-        Vec3 start = center.subtract(direction.scale(Math.min(path.length(), 2 + target.getBbWidth() / 2)));
-        double speed = Math.max(1, projectile.getDeltaMovement().length());
-        projectile.setPos(start.x, start.y - projectile.getBbHeight() / 2, start.z);
+        Vec3 position = target.getBoundingBox().clip(eye, center).orElse(center);
+        projectile.setPos(position);
         projectile.setOldPosAndRot();
-        projectile.setDeltaMovement(direction.scale(speed));
+        // 矢のダメージは速さで決まるので、速さは変えない
+        projectile.setDeltaMovement(
+                direction.scale(projectile.getDeltaMovement().length()));
         projectile.setOwner(attacker);
-        projectile.getPersistentData().putBoolean(RETURNED_KEY, true);
         if (projectile instanceof AbstractArrow arrow) arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
 
-        var returned = new ReturnedProjectile(projectile, attacker, attack, damage, time + PROJECTILE_LIFETIME);
-        PROJECTILES.add(returned);
-        if (target.level().addFreshEntity(projectile)) return true;
-        PROJECTILES.remove(returned);
-        return false;
+        returned.projectile = projectile;
+        float health = target.getHealth();
+        var result = new EntityHitResult(target, position);
+        if (!EventHooks.onProjectileImpact(projectile, result)) {
+            ((IProjectileInvoker) projectile).astralenchant$onHit(result);
+        } else {
+            returned.attempted = true;
+        }
+        projectile.discard();
+        // 独自の方法で当たりを調べる弾は、ここまでで何も起こさない
+        return returned.attempted || !returned.effects.isEmpty() || target.getHealth() != health;
     }
 
     private static void replaceUUID(CompoundTag data, UUID from, UUID to) {
@@ -411,70 +413,45 @@ public class MimicryHandler {
                 });
     }
 
+    private static double getRatio() {
+        return ServerConfig.EnchantmentSettings.Mimicry.RETURNED_DAMAGE_RATIO.getAsDouble();
+    }
+
     private static boolean isReturned(DamageSource source, LivingEntity target) {
-        return meleeReturn != null && meleeReturn.target == target
-                || source.getDirectEntity() instanceof Projectile projectile && isReturned(projectile);
+        return current != null && (current.target == target || isFromProjectile(source));
     }
 
-    private static boolean isReturned(Entity projectile) {
-        return projectile.getPersistentData().getBoolean(RETURNED_KEY);
-    }
-
-    private static @Nullable ReturnedProjectile findProjectile(@Nullable Entity entity) {
-        for (var returned : PROJECTILES) {
-            if (returned.projectile == entity) return returned;
-        }
-        return null;
-    }
-
-    public static void ignoreInvulnerableTime(EntityInvulnerabilityCheckEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity target) || target.level().isClientSide) return;
-        if (findProjectile(event.getSource().getDirectEntity()) == null) return;
-        RETURNS.computeIfAbsent(target, Return::new);
-        target.invulnerableTime = 0;
+    private static boolean isFromProjectile(DamageSource source) {
+        return current != null && current.projectile != null && source.getDirectEntity() == current.projectile;
     }
 
     public static void reduceDamage(LivingIncomingDamageEvent event) {
-        if (meleeReturn != null && meleeReturn.target == event.getEntity()) {
-            event.setAmount(meleeReturn.damage);
-            return;
-        }
-        var returned = findProjectile(event.getSource().getDirectEntity());
-        if (returned == null) return;
-        if (event.getEntity() == returned.attacker) {
+        LivingEntity target = event.getEntity();
+        if (!isReturned(event.getSource(), target)) return;
+        if (target == current.attacker) {
             event.setCanceled(true);
-        } else if (event.getSource().is(DamageTypeTags.IS_EXPLOSION)) {
-            // 爆発から離れているほど弱くなるのは、そのままにする
-            event.setAmount(Math.min(event.getAmount(), returned.damage));
+        } else if (current.projectile == null && !current.attempted) {
+            // 敵の強さは武器だけでは決まらないので、受けたダメージを基準にする
+            event.setAmount(current.damage);
         } else {
-            event.setAmount(returned.damage);
+            event.setAmount((float) (event.getAmount() * getRatio()));
         }
+        if (target == current.target) current.attempted = true;
     }
 
     public static void confirmReturn(LivingDamageEvent.Post event) {
-        LivingEntity target = event.getEntity();
-        Return returned = RETURNS.get(target);
-        if (returned == null || !isReturned(event.getSource(), target)) return;
-        var projectile = findProjectile(event.getSource().getDirectEntity());
-        if (projectile != null) {
-            returned.attacker = projectile.attacker;
-            returned.attack = projectile.attack;
-            // 矢はエンダーマンに当たっても消えないので、何度も当たらないようにする
-            if (target instanceof EnderMan) projectile.projectile.discard();
-        }
-        returned.landed = true;
-        target.invulnerableTime = 0;
+        if (current == null || current.target != event.getEntity()) return;
+        current.landed = true;
+        // 直撃の後の爆発なども当たるようにする
+        current.target.invulnerableTime = 0;
     }
 
-    /** 弾や武器が自分で与えなかった分だけを、記録から補う */
-    private static void finish(Return returned) {
-        LivingEntity target = returned.target;
-        if (returned.landed && returned.attack != null && !target.isRemoved() && !target.isDeadOrDying()) {
-            inflictInstantEffects(returned);
-            inflict(returned);
+    /** 毒の瓶などを近くの相手に返しても、自分は巻き込まれない */
+    public static void protectAttacker(MobEffectEvent.Applicable event) {
+        if (current == null || current.projectile == null || event.getEntity() != current.attacker) return;
+        if (event.getEffectInstance().getEffect().value().getCategory() == MobEffectCategory.HARMFUL) {
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
-        target.invulnerableTime = returned.invulnerableTime;
-        ((ILivingEntityAccessor) target).astralenchant$setLastHurt(returned.lastHurt);
     }
 
     /** 弾や武器が付けた即時効果は次のtickに発動し、無敵時間に弱められてしまうので、先に発動させる */
@@ -485,13 +462,6 @@ public class MimicryHandler {
             returned.target.removeEffect(type);
             inflict(returned.attacker, returned.target, effect);
         }
-    }
-
-    private static float getDamage(Hit hit, CompoundTag attack) {
-        double weight = ServerConfig.EnchantmentSettings.Mimicry.RECEIVED_DAMAGE_WEIGHT.getAsDouble();
-        return (float) (ServerConfig.EnchantmentSettings.Mimicry.RETURNED_DAMAGE_RATIO.getAsDouble()
-                * Math.pow(attack.getFloat(DAMAGE_KEY), weight)
-                * Math.pow(hit.damage, 1 - weight));
     }
 
     private static void inflict(Return returned) {
@@ -527,8 +497,7 @@ public class MimicryHandler {
     /** 飛び道具の扱いのままだと、エンダーマンが攻撃されるたびに逃げてしまう */
     public static void disableProjectileTag(EntityInvulnerabilityCheckEvent event) {
         if (event.getSource() instanceof FollowUpSource
-                || event.getEntity() instanceof EnderMan
-                        && findProjectile(event.getSource().getDirectEntity()) != null) {
+                || event.getEntity() instanceof EnderMan && isFromProjectile(event.getSource())) {
             ((IDamageSourceExtension) event.getSource()).astralenchant$addDisabledTag(DamageTypeTags.IS_PROJECTILE);
         }
     }
@@ -540,15 +509,8 @@ public class MimicryHandler {
 
     /** 火の玉などを返しても、周りのブロックは壊さない */
     public static void protectBlocks(ExplosionEvent.Detonate event) {
-        Entity source = event.getExplosion().getDirectSourceEntity();
-        if (source != null && isReturned(source)) event.getAffectedBlocks().clear();
-    }
-
-    /** 返した弾の残り時間は保存されないので、読み込み直されたら消す */
-    public static void discardUnloaded(EntityJoinLevelEvent event) {
-        if (event.loadedFromDisk() && event.getEntity() instanceof Projectile projectile && isReturned(projectile)) {
-            event.setCanceled(true);
-        }
+        if (striking && !event.getLevel().isClientSide)
+            event.getAffectedBlocks().clear();
     }
 
     /** 攻撃されるたびに瞬間移動で避けるモブに、追撃の数だけ避ける機会を与えない */

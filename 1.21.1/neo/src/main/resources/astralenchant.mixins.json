@@ -16,6 +16,7 @@
     "FoodDataMixin",
     "IExperienceOrbAccessor",
     "ILivingEntityAccessor",
+    "IProjectileInvoker",
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",

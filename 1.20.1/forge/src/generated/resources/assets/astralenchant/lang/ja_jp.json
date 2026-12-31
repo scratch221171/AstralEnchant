@@ -85,7 +85,7 @@
   "astralenchant.configuration.renown": "威名",
   "astralenchant.configuration.resilience": "復調",
   "astralenchant.configuration.returned_damage_ratio": "返す攻撃のダメージ割合",
-  "astralenchant.configuration.returned_damage_ratio.tooltip": "試作中の設定です(1.21.1のみ)。受けた攻撃と自分の攻撃から求めたダメージに対する、返す攻撃のダメージの割合。",
+  "astralenchant.configuration.returned_damage_ratio.tooltip": "試作中の設定です(1.21.1のみ)。返す攻撃のダメージの割合。飛び道具はその弾自身のダメージ、それ以外は受けたダメージに掛けます。",
   "astralenchant.configuration.save_block_entity": "ブロックエンティティを保存",
   "astralenchant.configuration.save_block_entity.tooltip": "チェストのようなブロックエンティティの中身を含めてアイテム化します。",
   "astralenchant.configuration.save_block_state": "ブロック状態を保存",

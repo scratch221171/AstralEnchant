@@ -240,7 +240,7 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
         addConfigWithDesc(
                 ConfigID.RETURNED_DAMAGE_RATIO,
                 "Returned Damage Ratio",
-                "Prototype setting (1.21.1 only). The damage of a returned attack, relative to the damage worked out from the attack you took and your own.");
+                "Prototype setting (1.21.1 only). The damage multiplier of a returned attack. Applies to the projectile's own damage, or to the damage you took for other attacks.");
         addConfigWithDesc(
                 ConfigID.RECEIVED_DAMAGE_WEIGHT,
                 "Received Damage Weight",

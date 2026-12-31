@@ -141,7 +141,7 @@ public class AEJapaneseLangProvider extends AELangProvider {
         addConfigWithDesc(
                 ConfigID.RETURNED_DAMAGE_RATIO,
                 "返す攻撃のダメージ割合",
-                "試作中の設定です(1.21.1のみ)。受けた攻撃と自分の攻撃から求めたダメージに対する、返す攻撃のダメージの割合。");
+                "試作中の設定です(1.21.1のみ)。返す攻撃のダメージの割合。飛び道具はその弾自身のダメージ、それ以外は受けたダメージに掛けます。");
         addConfigWithDesc(
                 ConfigID.RECEIVED_DAMAGE_WEIGHT,
                 "受けたダメージの比重",

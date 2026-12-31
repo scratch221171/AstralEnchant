@@ -62,7 +62,6 @@ public class EnchantmentEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         WeaponUtil.markProjectile(e);
-        MimicryHandler.discardUnloaded(e);
     }
 
     // 落ちたアイテムを直接回収するmodより先に、中身を入れておく
@@ -106,7 +105,6 @@ public class EnchantmentEvents {
         NullificationHandler.recheckInvulnerability(e);
         ReactiveArmorHandler.disableDamageTag(e);
         MimicryHandler.disableProjectileTag(e);
-        MimicryHandler.ignoreInvulnerableTime(e);
     }
 
     @SubscribeEvent
@@ -135,6 +133,11 @@ public class EnchantmentEvents {
         MimicryHandler.confirmReturn(e);
         MimicryHandler.learn(e);
         MimicryHandler.prepare(e);
+    }
+
+    @SubscribeEvent
+    private static void onEffectApplicable(MobEffectEvent.Applicable e) {
+        MimicryHandler.protectAttacker(e);
     }
 
     @SubscribeEvent
