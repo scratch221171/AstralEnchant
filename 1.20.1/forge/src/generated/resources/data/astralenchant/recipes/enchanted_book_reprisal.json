@@ -21,7 +21,7 @@
       "item": "minecraft:repeater"
     },
     "5": {
-      "item": "minecraft:phantom_membrane"
+      "tag": "forge:tools/crossbows"
     },
     "6": {
       "item": "astralenchant:enchantment_vessel"

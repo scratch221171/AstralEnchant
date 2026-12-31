@@ -12,7 +12,7 @@
     "2": "minecraft:target",
     "3": "minecraft:sticky_piston",
     "4": "minecraft:repeater",
-    "5": "minecraft:wind_charge",
+    "5": "#c:tools/crossbow",
     "6": "astralenchant:enchantment_vessel"
   },
   "pattern": [

@@ -703,7 +703,7 @@ public class AERecipeProvider extends RecipeProvider {
                             .define('2', Items.TARGET)
                             .define('3', Items.STICKY_PISTON)
                             .define('4', Items.REPEATER)
-                            .define('5', Items.WIND_CHARGE)
+                            .define('5', Tags.Items.TOOLS_CROSSBOW)
                             .define('6', AEItems.ENCHANTMENT_VESSEL));
 
             enchantedBookRecipe(

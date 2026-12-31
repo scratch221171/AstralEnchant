@@ -21,7 +21,7 @@
       "item": "minecraft:repeater"
     },
     "5": {
-      "item": "minecraft:wind_charge"
+      "tag": "c:tools/crossbow"
     },
     "6": {
       "item": "astralenchant:enchantment_vessel"
