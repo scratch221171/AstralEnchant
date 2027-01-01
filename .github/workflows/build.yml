@@ -155,3 +155,4 @@ jobs:
           mc-runtime-test: ${{ matrix.mc_runtime_test }}
           java: ${{ matrix.java }}
           fabric-api: ${{ matrix.fabric_api }}
+          headlessmc-command: '--jvm "-Djava.awt.headless=true -DMcRuntimeGameTest=${{ matrix.run_mc_runtime_game_tests }}"'

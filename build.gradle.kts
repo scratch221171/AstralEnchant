@@ -58,6 +58,10 @@ tasks.register("writeCiBuildMatrix") {
             ?.toString()
             ?.toBooleanStrictOrNull()
             ?: true
+        val runMcRuntimeGameTests = targetProject.findProperty("ciMcRuntimeGameTests")
+            ?.toString()
+            ?.toBooleanStrictOrNull()
+            ?: true
         val requiresCommon = targetProject.findProperty("ciRequiresCommon")
             ?.toString()
             ?.toBooleanStrictOrNull()
@@ -99,6 +103,7 @@ tasks.register("writeCiBuildMatrix") {
             "run_game_test_server" to (supportsGameTestServer && loader in setOf("forge", "neo")),
             "run_server" to !supportsGameTestServer,
             "run_mc_runtime_test" to runMcRuntimeTest,
+            "run_mc_runtime_game_tests" to runMcRuntimeGameTests,
             "modloader" to artifacts.modLoader,
             "mc_runtime_test" to mcRuntimeTest,
             "archive_base_name" to artifacts.archiveBaseName,
