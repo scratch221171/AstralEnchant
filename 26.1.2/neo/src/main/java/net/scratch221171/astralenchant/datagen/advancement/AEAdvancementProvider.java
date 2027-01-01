@@ -33,7 +33,7 @@ public class AEAdvancementProvider extends AdvancementProvider {
                             AEItems.ARCANE_QUARTZ,
                             Component.translatable("advancements.astralenchant.root.title"),
                             Component.translatable("advancements.astralenchant.root.description"),
-                            Identifier.withDefaultNamespace("textures/block/obsidian.png"),
+                            Identifier.withDefaultNamespace("block/obsidian"),
                             AdvancementType.TASK,
                             false,
                             true,
