@@ -231,8 +231,16 @@ subprojects {
             }
         }
 
-        maven {
-            url = uri("https://maven.ryanliptak.com/")
+        // appleskin
+        exclusiveContent {
+            forRepository {
+                maven {
+                    url = uri("https://maven.ryanliptak.com/")
+                }
+            }
+            filter {
+                includeGroup("squeek.appleskin")
+            }
         }
 
     }
