@@ -62,6 +62,7 @@ public final class ID {
             OVER_MENDING = "over_mending",
             REPRISAL = "reprisal",
             RENOWN = "renown",
+            ENGINEERING = "engineering",
 
             // Attribute
             COOLDOWN_DURATION = "cooldown_duration",

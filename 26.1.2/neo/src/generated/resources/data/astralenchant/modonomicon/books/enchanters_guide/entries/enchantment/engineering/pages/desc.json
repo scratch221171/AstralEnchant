@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "desc",
+  "show_title_separator": true,
+  "sort_number": 0,
+  "text": "book.astralenchant.enchanters_guide.enchantment.engineering.desc.text",
+  "title": "enchantment.astralenchant.engineering"
+}

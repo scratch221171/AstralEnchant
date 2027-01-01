@@ -21,6 +21,7 @@
     "ItemStackMixin",
     "LivingEntityMixin",
     "PlayerMixin",
+    "RegistryDataLoaderMixin",
     "compat.curios.CurioAttributeModifiersMixin"
   ],
   "injectors": {

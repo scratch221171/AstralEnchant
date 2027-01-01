@@ -83,6 +83,7 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addEnchantmentWithDesc(AEEnchantments.OVER_MENDING, "過修繕", "経験値オーブを追加の耐久値に変換します。");
         addEnchantmentWithDesc(AEEnchantments.REPRISAL, "擬写", "受けた攻撃をためて、次に攻撃を当てた相手にまとめてそっくり返します。");
         addEnchantmentWithDesc(AEEnchantments.RENOWN, "威名", "達成した進捗の数に応じて、弱いモブが襲ってこなくなります。");
+        addEnchantmentWithDesc(AEEnchantments.ENGINEERING, "整備", "他のmodのレンチとしても使えるようにします。");
 
         addAttributeWithDesc(AEAttributes.COOLDOWN_DURATION, "クールダウン時間", "アイテム使用のクールダウン時間の倍率");
         addAttributeWithDesc(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER, "満腹度上限", "満腹度の上限の倍率");

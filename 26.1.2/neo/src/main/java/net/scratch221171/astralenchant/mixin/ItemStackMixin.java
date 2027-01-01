@@ -8,11 +8,14 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -21,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.EngineeringHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
@@ -35,7 +39,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemStack.class)
-public abstract class ItemStackMixin implements IItemStackExtension {
+public abstract class ItemStackMixin implements IItemStackExtension, ItemInstance {
 
     // 実際のステータス計算に関わる方
     @ModifyVariable(
@@ -89,6 +93,12 @@ public abstract class ItemStackMixin implements IItemStackExtension {
                 .isCanceled()) {
             cir.setReturnValue(null);
         }
+    }
+
+    // この版のItemStackは、インターフェースのメソッドをそのまま使っている
+    @Override
+    public boolean is(TagKey<Item> tag) {
+        return ItemInstance.super.is(tag) || EngineeringHandler.isWrench((ItemStack) (Object) this, tag);
     }
 
     @ModifyReturnValue(method = "isCorrectToolForDrops", at = @At("RETURN"))

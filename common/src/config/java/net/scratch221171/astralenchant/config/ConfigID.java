@@ -68,6 +68,7 @@ public class ConfigID {
             CURSE_OF_INTANGIBILITY = "curse_of_intangibility",
             REPRISAL = "reprisal",
             RENOWN = "renown",
+            ENGINEERING = "engineering",
             // Recipe Toggling
             VANILLA_ENCHANTED_BOOKS = "vanilla_enchanted_books",
             DISPLAY_CONDITION = "display_condition",

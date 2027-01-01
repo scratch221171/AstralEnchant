@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Map;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -20,6 +21,7 @@ import net.minecraftforge.common.extensions.IForgeItemStack;
 import net.scratch221171.astralenchant.common.component.AEItemData;
 import net.scratch221171.astralenchant.common.enchantment.handler.AffinityHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.EngineeringHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverloadHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
@@ -89,6 +91,11 @@ public abstract class ItemStackMixin implements IForgeItemStack {
 
     @Unique private boolean astralenchant$canSetEnchantments(Map<Enchantment, Integer> enchantments) {
         return !MinecraftForge.EVENT_BUS.post(new ItemSetEnchantmentEvent((ItemStack) (Object) this, enchantments));
+    }
+
+    @ModifyReturnValue(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("RETURN"))
+    private boolean astralenchant$actAsWrench(boolean original, TagKey<Item> tag) {
+        return original || EngineeringHandler.isWrench((ItemStack) (Object) this, tag);
     }
 
     @ModifyReturnValue(method = "isCorrectToolForDrops", at = @At("RETURN"))

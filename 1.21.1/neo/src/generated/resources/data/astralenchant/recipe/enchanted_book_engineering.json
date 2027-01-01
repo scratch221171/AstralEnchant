@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "engineering"
+    },
+    {
+      "type": "astralenchant:wrench_exists"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "astralenchant:wrenches"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "2": {
+      "item": "minecraft:smithing_table"
+    },
+    "3": {
+      "item": "minecraft:piston"
+    },
+    "4": {
+      "tag": "astralenchant:wrenches"
+    },
+    "5": {
+      "item": "astralenchant:enchantment_vessel"
+    }
+  },
+  "pattern": [
+    "121",
+    "343",
+    "151"
+  ],
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "astralenchant:engineering": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  }
+}

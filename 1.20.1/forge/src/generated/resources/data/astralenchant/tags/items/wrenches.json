@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#forge:tools/wrench",
+      "required": false
+    },
+    {
+      "id": "#forge:wrenches",
+      "required": false
+    },
+    {
+      "id": "#forge:tools/wrenches",
+      "required": false
+    },
+    {
+      "id": "#mekanism:configurators",
+      "required": false
+    },
+    {
+      "id": "#immersiveengineering:tools/hammers",
+      "required": false
+    },
+    {
+      "id": "thermal:wrench",
+      "required": false
+    },
+    {
+      "id": "refinedstorage:wrench",
+      "required": false
+    }
+  ]
+}

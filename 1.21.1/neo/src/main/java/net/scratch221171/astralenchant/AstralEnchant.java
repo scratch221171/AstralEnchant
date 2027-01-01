@@ -13,16 +13,24 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.scratch221171.astralenchant.common.condition.ConfigCondition;
+import net.scratch221171.astralenchant.common.condition.WrenchCondition;
+import net.scratch221171.astralenchant.common.enchantment.WrenchAvailability;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.registry.*;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.compat.clumps.ClumpsCompat;
 import net.scratch221171.astralenchant.compat.curios.CuriosCompat;
+import net.scratch221171.astralenchant.compat.gregtech.GregTechCompat;
+import net.scratch221171.astralenchant.compat.immersiveengineering.ImmersiveEngineeringCompat;
+import net.scratch221171.astralenchant.compat.justdirethings.JustDireThingsCompat;
+import net.scratch221171.astralenchant.compat.oritech.OritechCompat;
+import net.scratch221171.astralenchant.compat.powah.PowahCompat;
 import net.scratch221171.astralenchant.config.ModConfigs;
 import net.scratch221171.astralenchant.mdk.config.PlatformConfigRegistrar;
 import net.scratch221171.astralenchant.mdk.config.VersionedConfigSpec;
@@ -37,6 +45,7 @@ public class AstralEnchant {
         modEventBus.addListener(this::registerCreativeTabs);
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::commonSetup);
+        NeoForge.EVENT_BUS.addListener(WrenchAvailability::onTagsUpdated);
 
         AEItems.register(modEventBus);
         AEArmorMaterials.register(modEventBus);
@@ -54,6 +63,21 @@ public class AstralEnchant {
         if (ModList.get().isLoaded("clumps")) {
             ClumpsCompat.registerClumpsEvents();
         }
+        if (ModList.get().isLoaded("justdirethings")) {
+            JustDireThingsCompat.registerJustDireThingsEvents();
+        }
+        if (ModList.get().isLoaded("oritech")) {
+            OritechCompat.registerOritechEvents();
+        }
+        if (ModList.get().isLoaded("gtceu")) {
+            GregTechCompat.registerGregTechEvents();
+        }
+        if (ModList.get().isLoaded("immersiveengineering")) {
+            ImmersiveEngineeringCompat.registerImmersiveEngineeringEvents();
+        }
+        if (ModList.get().isLoaded("powah")) {
+            PowahCompat.registerPowahEvents();
+        }
 
         NeoForgeMod.enableMergedAttributeTooltips();
     }
@@ -61,6 +85,7 @@ public class AstralEnchant {
     private void registerMisc(RegisterEvent event) {
         event.register(NeoForgeRegistries.Keys.CONDITION_CODECS, helper -> {
             helper.register(ModUtils.loc("config_condition"), ConfigCondition.CODEC);
+            helper.register(ModUtils.loc("wrench_exists"), WrenchCondition.CODEC);
         });
     }
 

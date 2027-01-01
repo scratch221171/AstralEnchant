@@ -21,6 +21,7 @@ public final class EnchantmentToggles {
 
     public static boolean isEnabled(ResourceKey<Enchantment> key) {
         if (key.equals(AEEnchantments.EXPANSE) && !ModList.get().isLoaded("curios")) return false;
+        if (key.equals(AEEnchantments.ENGINEERING) && !WrenchAvailability.isPresent()) return false;
         if (!configLoaded) return true;
         var entry = CommonConfig.getConditionEntries().get(key.location().getPath());
         return entry == null || entry.getAsBoolean();

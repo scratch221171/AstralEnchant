@@ -33,6 +33,19 @@ public final class AETags {
         public static final TagKey<Item> TINY_DUSTS_ARCANE_QUARTZ = createItem(commonId("tiny_dusts/arcane_quartz"));
         public static final TagKey<Item> INGOTS_ARCANIUM = createItem(commonId("ingots/arcanium"));
         public static final TagKey<Item> STORAGE_BLOCKS_ARCANIUM = createItem(commonId("storage_blocks/arcanium"));
+
+        public static final TagKey<Item> TOOLS_WRENCH = createItem(commonId("tools/wrench"));
+        public static final TagKey<Item> WRENCHES = createItem(commonId("wrenches"));
+        /** GregTechのレンチのタグ */
+        public static final TagKey<Item> TOOLS_WRENCHES = createItem(commonId("tools/wrenches"));
+
+        public static final TagKey<Item> MEKANISM_CONFIGURATORS =
+                createItem(new ResourceLocation("mekanism", "configurators"));
+        public static final TagKey<Item> IMMERSIVE_ENGINEERING_HAMMERS =
+                createItem(new ResourceLocation("immersiveengineering", "tools/hammers"));
+
+        /** 他のmodのレンチとして登録されているアイテム。整備を付けたツールは含まれない */
+        public static final TagKey<Item> KNOWN_WRENCHES = createItem(ModUtils.loc("wrenches"));
     }
 
     public static final class Entities {

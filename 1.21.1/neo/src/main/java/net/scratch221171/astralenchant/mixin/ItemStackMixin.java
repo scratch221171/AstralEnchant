@@ -8,11 +8,13 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.EngineeringHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
@@ -87,6 +90,11 @@ public abstract class ItemStackMixin implements IItemStackExtension {
                 .isCanceled()) {
             cir.setReturnValue(null);
         }
+    }
+
+    @ModifyReturnValue(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("RETURN"))
+    private boolean astralenchant$actAsWrench(boolean original, TagKey<Item> tag) {
+        return original || EngineeringHandler.isWrench((ItemStack) (Object) this, tag);
     }
 
     @ModifyReturnValue(method = "isCorrectToolForDrops", at = @At("RETURN"))

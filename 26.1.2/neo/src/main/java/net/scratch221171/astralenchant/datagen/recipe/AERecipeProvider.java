@@ -28,10 +28,13 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
 import net.scratch221171.astralenchant.common.condition.ConfigCondition;
+import net.scratch221171.astralenchant.common.condition.WrenchCondition;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.init.AETags;
 import net.scratch221171.astralenchant.common.recipe.SealingWaxRecipe;
@@ -719,6 +722,24 @@ public class AERecipeProvider extends RecipeProvider {
                             .define('2', Items.GOLDEN_HELMET)
                             .define('3', ItemTags.BANNERS)
                             .define('4', Items.GOAT_HORN)
+                            .define('5', AEItems.ENCHANTMENT_VESSEL));
+
+            enchantedBookRecipe(
+                    output.withConditions(
+                            new ConfigCondition(ConfigID.ENGINEERING),
+                            WrenchCondition.INSTANCE,
+                            new NotCondition(new TagEmptyCondition<>(AETags.Items.KNOWN_WRENCHES))),
+                    holderLookup,
+                    AEEnchantments.ENGINEERING,
+                    builder -> builder.unlockedBy(
+                                    getHasName(AEItems.ENCHANTMENT_VESSEL), has(AEItems.ENCHANTMENT_VESSEL))
+                            .pattern("121")
+                            .pattern("343")
+                            .pattern("151")
+                            .define('1', Tags.Items.STORAGE_BLOCKS_COPPER)
+                            .define('2', Items.SMITHING_TABLE)
+                            .define('3', Items.PISTON)
+                            .define('4', AETags.Items.KNOWN_WRENCHES)
                             .define('5', AEItems.ENCHANTMENT_VESSEL));
         }
 

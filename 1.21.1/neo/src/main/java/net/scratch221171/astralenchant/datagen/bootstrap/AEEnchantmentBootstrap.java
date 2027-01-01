@@ -15,6 +15,7 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.registries.holdersets.AnyHolderSet;
 import net.scratch221171.astralenchant.common.condition.ConfigCondition;
+import net.scratch221171.astralenchant.common.condition.WrenchCondition;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import net.scratch221171.astralenchant.common.util.EnchantmentLookups;
 import net.scratch221171.astralenchant.config.ConfigID;
@@ -41,6 +42,9 @@ public class AEEnchantmentBootstrap {
         consumer.accept(AEEnchantments.CURSE_OF_INTANGIBILITY, new ConfigCondition(ConfigID.CURSE_OF_INTANGIBILITY));
         consumer.accept(AEEnchantments.REPRISAL, new ConfigCondition(ConfigID.REPRISAL));
         consumer.accept(AEEnchantments.RENOWN, new ConfigCondition(ConfigID.RENOWN));
+        consumer.accept(
+                AEEnchantments.ENGINEERING,
+                new AndCondition(List.of(new ConfigCondition(ConfigID.ENGINEERING), WrenchCondition.INSTANCE)));
 
         consumer.accept(
                 AEEnchantments.EXPANSE,

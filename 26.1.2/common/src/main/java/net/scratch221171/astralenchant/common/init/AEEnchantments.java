@@ -244,7 +244,18 @@ public class AEEnchantments {
                                     MIN_COST,
                                     MAX_COST,
                                     16,
-                                    EquipmentSlotGroup.HEAD)));
+                                    EquipmentSlotGroup.HEAD))),
+            ENGINEERING =
+                    create(
+                            ID.ENGINEERING,
+                            lookups -> Enchantment.enchantment(Enchantment.definition(
+                                    lookups.items().getOrThrow(ItemTags.MINING_LOOT_ENCHANTABLE),
+                                    1,
+                                    1,
+                                    MIN_COST,
+                                    MAX_COST,
+                                    16,
+                                    EquipmentSlotGroup.MAINHAND)));
 
     private static ResourceKey<Enchantment> create(
             String name, Function<EnchantmentLookups, Enchantment.Builder> func) {

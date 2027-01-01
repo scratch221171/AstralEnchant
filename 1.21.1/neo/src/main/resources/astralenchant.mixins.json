@@ -20,7 +20,8 @@
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
-    "PlayerMixin"
+    "PlayerMixin",
+    "RegistryDataLoaderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -36,6 +36,8 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.PartialNBTIngredient;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
+import net.minecraftforge.common.crafting.conditions.NotCondition;
+import net.minecraftforge.common.crafting.conditions.TagEmptyCondition;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.scratch221171.astralenchant.ID;
 import net.scratch221171.astralenchant.ModUtils;
@@ -735,6 +737,23 @@ public class AERecipeProvider extends RecipeProvider {
                             .define('2', Items.GOLDEN_HELMET)
                             .define('3', ItemTags.BANNERS)
                             .define('4', Items.GOAT_HORN)
+                            .define('5', AEItems.ENCHANTMENT_VESSEL.get()));
+
+            enchantedBookRecipe(
+                    withConditions(
+                            output,
+                            new ConfigCondition(ConfigID.ENGINEERING),
+                            new NotCondition(new TagEmptyCondition(AETags.Items.KNOWN_WRENCHES.location()))),
+                    AEEnchantments.ENGINEERING,
+                    builder -> builder.unlockedBy(
+                                    getHasName(AEItems.ENCHANTMENT_VESSEL.get()), has(AEItems.ENCHANTMENT_VESSEL.get()))
+                            .pattern("121")
+                            .pattern("343")
+                            .pattern("151")
+                            .define('1', Tags.Items.STORAGE_BLOCKS_COPPER)
+                            .define('2', Items.SMITHING_TABLE)
+                            .define('3', Items.PISTON)
+                            .define('4', AETags.Items.KNOWN_WRENCHES)
                             .define('5', AEItems.ENCHANTMENT_VESSEL.get()));
         }
 

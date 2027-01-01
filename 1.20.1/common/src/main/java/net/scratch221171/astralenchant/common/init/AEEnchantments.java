@@ -150,7 +150,8 @@ public class AEEnchantments {
             ALMIGHTY = create(ID.ALMIGHTY, Target.MINING_TOOL, 4, 16, Slots.MAINHAND),
             CURSE_OF_INTANGIBILITY = createCurse(ID.CURSE_OF_INTANGIBILITY, Target.FOOT_ARMOR, 32, Slots.FEET, false),
             REPRISAL = create(ID.REPRISAL, Target.WEAPON, 3, 32, Slots.MAINHAND),
-            RENOWN = create(ID.RENOWN, Target.HEAD_ARMOR, 3, 16, Slots.HEAD);
+            RENOWN = create(ID.RENOWN, Target.HEAD_ARMOR, 3, 16, Slots.HEAD),
+            ENGINEERING = create(ID.ENGINEERING, Target.MINING_TOOL, 1, 16, Slots.MAINHAND);
 
     private static ResourceKey<Enchantment> create(
             String name, Target target, int maxLevel, int anvilCost, Slots slots, AttributeEffect... effects) {

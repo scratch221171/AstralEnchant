@@ -33,6 +33,10 @@
       "required": false
     },
     {
+      "id": "astralenchant:engineering",
+      "required": false
+    },
+    {
       "id": "astralenchant:essence_of_enchantment",
       "required": false
     },

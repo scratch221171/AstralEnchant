@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.Tags;
@@ -30,6 +31,15 @@ public class AEItemTagsProvider extends ItemTagsProvider {
         tag(AETags.Items.QUARTZES)
                 .addTag(Tags.Items.GEMS_QUARTZ)
                 .addOptionalTag(AETags.Items.GEMS_CERTUS_QUARTZ.location());
+
+        tag(AETags.Items.KNOWN_WRENCHES)
+                .addOptionalTag(AETags.Items.TOOLS_WRENCH.location())
+                .addOptionalTag(AETags.Items.WRENCHES.location())
+                .addOptionalTag(AETags.Items.TOOLS_WRENCHES.location())
+                .addOptionalTag(AETags.Items.MEKANISM_CONFIGURATORS.location())
+                .addOptionalTag(AETags.Items.IMMERSIVE_ENGINEERING_HAMMERS.location())
+                .addOptional(new ResourceLocation("thermal", "wrench"))
+                .addOptional(new ResourceLocation("refinedstorage", "wrench"));
 
         tag(AETags.Items.GEMS_LUMINITE).add(AEItems.LUMINITE.get());
         tag(Tags.Items.GEMS).addTag(AETags.Items.GEMS_LUMINITE);

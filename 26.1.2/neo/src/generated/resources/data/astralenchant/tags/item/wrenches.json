@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:tools/wrench",
+      "required": false
+    },
+    {
+      "id": "#c:wrenches",
+      "required": false
+    },
+    {
+      "id": "#mekanism:configurators",
+      "required": false
+    },
+    {
+      "id": "#immersiveengineering:tools/hammers",
+      "required": false
+    }
+  ]
+}

@@ -41,7 +41,8 @@ public class CommonConfig {
                 ALMIGHTY = defineToggle(ConfigID.ALMIGHTY),
                 CURSE_OF_INTANGIBILITY = defineToggle(ConfigID.CURSE_OF_INTANGIBILITY),
                 REPRISAL = defineToggle(ConfigID.REPRISAL),
-                RENOWN = defineToggle(ConfigID.RENOWN);
+                RENOWN = defineToggle(ConfigID.RENOWN),
+                ENGINEERING = defineToggle(ConfigID.ENGINEERING);
 
         private static ConfigEntry.BooleanEntry defineToggle(String configId) {
             ConfigEntry.BooleanEntry entry = BUILDER.worldRestart().define(configId, true);

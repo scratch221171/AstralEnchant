@@ -124,6 +124,8 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 AEEnchantments.RENOWN,
                 "Renown",
                 "Keeps weaker mobs from attacking you, based on the number of advancements you have made.");
+        addEnchantmentWithDesc(
+                AEEnchantments.ENGINEERING, "Engineering", "Lets the tool also be used as other mods' wrenches.");
 
         addAttributeWithDesc(
                 AEAttributes.COOLDOWN_DURATION,

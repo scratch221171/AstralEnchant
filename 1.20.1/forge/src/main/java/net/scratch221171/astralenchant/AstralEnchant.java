@@ -2,6 +2,7 @@ package net.scratch221171.astralenchant;
 
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -15,6 +16,7 @@ import net.minecraftforge.registries.RegisterEvent;
 import net.scratch221171.astralenchant.client.AstralEnchantClient;
 import net.scratch221171.astralenchant.common.condition.ConfigCondition;
 import net.scratch221171.astralenchant.common.enchantment.EnchantmentToggles;
+import net.scratch221171.astralenchant.common.enchantment.WrenchAvailability;
 import net.scratch221171.astralenchant.common.recipe.handler.BrewingRecipeHandler;
 import net.scratch221171.astralenchant.common.registry.AEAttributes;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
@@ -26,7 +28,13 @@ import net.scratch221171.astralenchant.common.registry.AELootModifiers;
 import net.scratch221171.astralenchant.common.registry.AEMenuTypes;
 import net.scratch221171.astralenchant.common.registry.AERecipeSerializers;
 import net.scratch221171.astralenchant.compat.clumps.ClumpsCompat;
+import net.scratch221171.astralenchant.compat.create.CreateCompat;
 import net.scratch221171.astralenchant.compat.curios.CuriosCompat;
+import net.scratch221171.astralenchant.compat.gregtech.GregTechCompat;
+import net.scratch221171.astralenchant.compat.immersiveengineering.ImmersiveEngineeringCompat;
+import net.scratch221171.astralenchant.compat.powah.PowahCompat;
+import net.scratch221171.astralenchant.compat.refinedstorage.RefinedStorageCompat;
+import net.scratch221171.astralenchant.compat.thermal.ThermalCompat;
 import net.scratch221171.astralenchant.config.ModConfigs;
 import net.scratch221171.astralenchant.mdk.config.PlatformConfigRegistrar;
 import net.scratch221171.astralenchant.mdk.config.VersionedConfigSpec;
@@ -43,6 +51,7 @@ public class AstralEnchant {
         modEventBus.addListener(this::registerConditions);
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::commonSetup);
+        MinecraftForge.EVENT_BUS.addListener(WrenchAvailability::onTagsUpdated);
 
         AEItems.register(modEventBus);
         AEBlocks.register(modEventBus);
@@ -60,7 +69,26 @@ public class AstralEnchant {
         if (ModList.get().isLoaded("clumps")) {
             ClumpsCompat.registerClumpsEvents();
         }
+        if (ModList.get().isLoaded("create")) {
+            CreateCompat.registerCreateEvents();
+        }
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> AstralEnchantClient::init);
+        if (ModList.get().isLoaded("gtceu")) {
+            GregTechCompat.registerGregTechEvents();
+        }
+        if (ModList.get().isLoaded("immersiveengineering")) {
+            ImmersiveEngineeringCompat.registerImmersiveEngineeringEvents();
+        }
+        if (ModList.get().isLoaded("thermal")) {
+            ThermalCompat.registerThermalEvents();
+        }
+        if (ModList.get().isLoaded("powah")) {
+            PowahCompat.registerPowahEvents();
+        }
+
+        if (ModList.get().isLoaded("refinedstorage")) {
+            RefinedStorageCompat.registerRefinedStorageEvents();
+        }
     }
 
     // CraftingHelperの登録は、どれか一つのレジストリのタイミングで一度だけ行う

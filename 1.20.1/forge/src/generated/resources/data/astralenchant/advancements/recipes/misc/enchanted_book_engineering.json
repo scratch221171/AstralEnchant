@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "engineering"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "astralenchant:wrenches"
+      }
+    }
+  ],
+  "criteria": {
+    "has_enchantment_vessel": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "astralenchant:enchantment_vessel"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "astralenchant:enchanted_book_engineering"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_enchantment_vessel",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "astralenchant:enchanted_book_engineering"
+    ]
+  },
+  "sends_telemetry_event": false
+}

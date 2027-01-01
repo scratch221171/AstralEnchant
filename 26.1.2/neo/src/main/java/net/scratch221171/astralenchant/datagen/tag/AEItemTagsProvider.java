@@ -28,6 +28,12 @@ public class AEItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
         tag(AETags.Items.QUARTZES).addTag(Tags.Items.GEMS_QUARTZ).addOptionalTag(AETags.Items.GEMS_CERTUS_QUARTZ);
 
+        tag(AETags.Items.KNOWN_WRENCHES)
+                .addOptionalTag(AETags.Items.TOOLS_WRENCH)
+                .addOptionalTag(AETags.Items.WRENCHES)
+                .addOptionalTag(AETags.Items.MEKANISM_CONFIGURATORS)
+                .addOptionalTag(AETags.Items.IMMERSIVE_ENGINEERING_HAMMERS);
+
         tag(AETags.Items.GEMS_LUMINITE).add(AEItems.LUMINITE.get());
         tag(Tags.Items.GEMS).addTag(AETags.Items.GEMS_LUMINITE);
 
