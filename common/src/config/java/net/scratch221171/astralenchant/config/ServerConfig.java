@@ -171,7 +171,7 @@ public class ServerConfig {
                     BUILDER.define(ConfigID.CAN_BREAK_UNBREAKABLE, true);
 
             public static final ConfigEntry.DoubleEntry UNBREAKABLE_BLOCK_HARDNESS =
-                    BUILDER.defineInRange(ConfigID.UNBREAKABLE_BLOCK_HARDNESS, 100.0, 0.0, Double.MAX_VALUE);
+                    BUILDER.defineInRange(ConfigID.UNBREAKABLE_BLOCK_HARDNESS, 600.0, 0.0, Double.MAX_VALUE);
 
             public static final ConfigEntries ENTRIES = BUILDER.build();
         }
