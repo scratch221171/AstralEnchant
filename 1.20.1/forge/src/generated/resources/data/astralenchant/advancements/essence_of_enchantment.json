@@ -1,0 +1,49 @@
+{
+  "parent": "astralenchant:resonant_vessel",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "essence_of_enchantment"
+    }
+  ],
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:enchanted_book"
+            ],
+            "stored_enchantments": [
+              {
+                "enchantment": "astralenchant:essence_of_enchantment"
+              }
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.astralenchant.essence_of_enchantment.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "minecraft:enchanting_table"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.essence_of_enchantment.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

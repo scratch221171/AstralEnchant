@@ -1,0 +1,33 @@
+{
+  "parent": "astralenchant:root",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "astralenchant:luminite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.luminite.description"
+    },
+    "icon": {
+      "id": "astralenchant:luminite"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.luminite.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

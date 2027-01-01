@@ -23,6 +23,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.enchantment.handler.AffinityHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.AttributeEffectHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.CurseOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.ElectrificationHandler;
@@ -50,6 +51,12 @@ public class EnchantmentEvents {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBlockBreak(BlockEvent.BreakEvent e) {
         FeatherTouchHandler.createStack(e);
+    }
+
+    // 他のmodが取り消した破壊を数えない
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBlockBreakLast(BlockEvent.BreakEvent e) {
+        AlmightyHandler.triggerAdvancement(e);
     }
 
     @SubscribeEvent

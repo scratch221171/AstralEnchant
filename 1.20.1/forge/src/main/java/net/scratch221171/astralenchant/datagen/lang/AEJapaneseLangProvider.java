@@ -103,6 +103,15 @@ public class AEJapaneseLangProvider extends AELangProvider {
         addAdvancementWithDesc(ID.BUDDING_ARCANIUM_INGOT, "成長する結晶", "芽生えたアメジストブロックを回収し、アルカニウムインゴットに埋め込む。");
         addAdvancementWithDesc(ID.RESONANT_VESSEL, "神秘的な魔導書", "残響の依代を手に入れる。より素晴らしいエンチャントを作ろう！");
         addAdvancementWithDesc(ID.ENCHANTERS_WORKBENCH, "こいつを待ってたぜ", "エンチャンターのワークベンチを作る。自由に切り替えよう！");
+        addAdvancementWithDesc(ID.LUMINITE, "小さな太陽", "ルミナイトを手に入れる。まぶしさは保証付き！");
+        addAdvancementWithDesc(ID.MYSTIC_REMNANTS, "おまけつき", "神秘の残滓のエンチャント本を手に入れる。");
+        addAdvancementWithDesc(ID.FEATHER_TOUCH, "取扱注意", "フェザータッチのエンチャント本を手に入れる。");
+        addAdvancementWithDesc(ID.FAMILIAR, "昨日の敵は今日の使い魔", "使い魔を召喚する。");
+        addAdvancementWithDesc(ID.ESSENCE_OF_ENCHANTMENT, "塵も積もれば", "エンチャントの極意のエンチャント本を手に入れる。");
+        addAdvancementWithDesc(ID.AFFINITY, "混ぜるな危険？", "親和のエンチャント本を手に入れる。相性の話はもうおしまい！");
+        addAdvancementWithDesc(ID.OVERLOAD, "限界は飾り", "オーバーロードのエンチャント本を手に入れる。");
+        addAdvancementWithDesc(ID.LAST_STAND, "まだその時ではない", "ラストスタンドで死を回避する。");
+        addAdvancementWithDesc(ID.BREAK_UNBREAKABLE, "破壊不能とは何だったのか", "オールマイティで、壊せないはずのブロックを壊す。");
 
         addConfig("enchantment_settings", "エンチャントの設定");
         addConfigWithDesc(ConfigID.EXTRA_TAG, "適用されるダメージタグ", "攻撃に適用されるタグを管理します。無効な値が存在する場合はデフォルト値が使用されます。");

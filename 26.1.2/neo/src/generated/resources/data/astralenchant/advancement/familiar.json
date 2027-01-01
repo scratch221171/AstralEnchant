@@ -1,0 +1,37 @@
+{
+  "parent": "astralenchant:enchantment_vessel",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "astralenchant:familiar"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:summoned_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.familiar.description"
+    },
+    "icon": {
+      "id": "astralenchant:familiar_spawn_egg"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.familiar.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

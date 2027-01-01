@@ -1,0 +1,49 @@
+{
+  "parent": "astralenchant:enchantment_vessel",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mystic_remnants"
+    }
+  ],
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:enchanted_book"
+            ],
+            "stored_enchantments": [
+              {
+                "enchantment": "astralenchant:mystic_remnants"
+              }
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.astralenchant.mystic_remnants.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "astralenchant:allay_wing"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.mystic_remnants.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

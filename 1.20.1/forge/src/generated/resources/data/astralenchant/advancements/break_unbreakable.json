@@ -1,0 +1,36 @@
+{
+  "parent": "astralenchant:enchantment_vessel",
+  "conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "almighty"
+    }
+  ],
+  "criteria": {
+    "requirement": {
+      "conditions": {},
+      "trigger": "astralenchant:break_unbreakable"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.astralenchant.break_unbreakable.description"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "item": "minecraft:bedrock"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.astralenchant.break_unbreakable.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

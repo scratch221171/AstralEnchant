@@ -162,6 +162,21 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 ID.ENCHANTERS_WORKBENCH,
                 "Just What I Needed!",
                 "Craft an Enchanter's Workbench. Swap your enchantments at will!");
+        addAdvancementWithDesc(ID.LUMINITE, "Pocket Sun", "Obtain Luminite. Brightness guaranteed!");
+        addAdvancementWithDesc(
+                ID.MYSTIC_REMNANTS, "A Little Something Extra", "Obtain a Mystic Remnants enchanted book.");
+        addAdvancementWithDesc(ID.FEATHER_TOUCH, "Handle with Care", "Obtain a Feather Touch enchanted book.");
+        addAdvancementWithDesc(ID.FAMILIAR, "If You Can't Beat Them", "Summon a Familiar.");
+        addAdvancementWithDesc(
+                ID.ESSENCE_OF_ENCHANTMENT, "It All Adds Up", "Obtain an Essence of Enchantment enchanted book.");
+        addAdvancementWithDesc(
+                ID.AFFINITY, "Do Not Mix?", "Obtain an Affinity enchanted book. No more talk of incompatibility!");
+        addAdvancementWithDesc(ID.OVERLOAD, "Limits Are Decorative", "Obtain an Overload enchanted book.");
+        addAdvancementWithDesc(ID.LAST_STAND, "Not Today", "Cheat death with Last Stand.");
+        addAdvancementWithDesc(
+                ID.BREAK_UNBREAKABLE,
+                "Formerly Unbreakable",
+                "Use Almighty to break a block that was never meant to break.");
 
         addConfig("enchantment_settings", "Enchantment Settings");
         addConfigWithDesc(

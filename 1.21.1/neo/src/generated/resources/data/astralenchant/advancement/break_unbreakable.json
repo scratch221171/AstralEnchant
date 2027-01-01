@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "almighty"
+    }
+  ],
+  "parent": "astralenchant:enchantment_vessel",
+  "criteria": {
+    "requirement": {
+      "trigger": "astralenchant:break_unbreakable"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.break_unbreakable.description"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:bedrock"
+    },
+    "title": {
+      "translate": "advancements.astralenchant.break_unbreakable.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,10 +1,12 @@
 package net.scratch221171.astralenchant.common.item;
 
 import java.util.function.Consumer;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -44,6 +46,9 @@ public class FamiliarSpawnEggItem extends AEItem {
                 .spawn(level, setUp, pos, EntitySpawnReason.SPAWN_ITEM_USE, true, isOnGround);
         if (familiar == null) return InteractionResult.FAIL;
 
+        if (player instanceof ServerPlayer serverPlayer) {
+            CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, familiar);
+        }
         egg.shrink(1);
         level.gameEvent(player, GameEvent.ENTITY_PLACE, clicked);
         return InteractionResult.CONSUME;

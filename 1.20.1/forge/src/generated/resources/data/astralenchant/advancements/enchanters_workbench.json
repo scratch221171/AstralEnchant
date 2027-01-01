@@ -1,5 +1,5 @@
 {
-  "parent": "astralenchant:root",
+  "parent": "astralenchant:luminite",
   "criteria": {
     "requirement": {
       "conditions": {

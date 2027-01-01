@@ -55,6 +55,7 @@ public class AstralEnchant {
         AEAttributes.register(modEventBus);
         AEEntityTypes.register(modEventBus);
         AERecipeSerializers.register(modEventBus);
+        AECriteriaTriggers.register(modEventBus);
 
         if (ModList.get().isLoaded("curios")) {
             CuriosCompat.registerCuriosEvents();

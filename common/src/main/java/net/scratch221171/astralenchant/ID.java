@@ -71,6 +71,7 @@ public final class ID {
 
             // Advancement
             ROOT = "root",
+            BREAK_UNBREAKABLE = "break_unbreakable",
 
             // Loot Tables
             ENTITIES_NETHER_WART = "entities/nether_wart",

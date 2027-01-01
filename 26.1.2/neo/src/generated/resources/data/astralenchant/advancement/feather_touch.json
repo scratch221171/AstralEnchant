@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "feather_touch"
+    }
+  ],
+  "parent": "astralenchant:enchantment_vessel",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:enchanted_book",
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "astralenchant:feather_touch"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.feather_touch.description"
+    },
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.feather_touch.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

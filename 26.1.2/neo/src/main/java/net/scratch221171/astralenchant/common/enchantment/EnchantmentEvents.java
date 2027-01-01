@@ -49,6 +49,12 @@ public class EnchantmentEvents {
         FeatherTouchHandler.createStack(e);
     }
 
+    // 他のmodが取り消した破壊を数えない
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onBlockBreakLast(BreakBlockEvent e) {
+        AlmightyHandler.triggerAdvancement(e);
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     private static void onBlockDrops(BlockDropsEvent e) {
         FeatherTouchHandler.setDrop(e);

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "last_stand"
+    }
+  ],
+  "parent": "astralenchant:resonant_vessel",
+  "criteria": {
+    "requirement": {
+      "trigger": "astralenchant:last_stand"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.last_stand.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.astralenchant.last_stand.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

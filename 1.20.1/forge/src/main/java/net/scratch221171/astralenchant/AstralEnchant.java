@@ -21,6 +21,7 @@ import net.scratch221171.astralenchant.common.recipe.handler.BrewingRecipeHandle
 import net.scratch221171.astralenchant.common.registry.AEAttributes;
 import net.scratch221171.astralenchant.common.registry.AEBlocks;
 import net.scratch221171.astralenchant.common.registry.AECreativeTabs;
+import net.scratch221171.astralenchant.common.registry.AECriteriaTriggers;
 import net.scratch221171.astralenchant.common.registry.AEEnchantmentRegistry;
 import net.scratch221171.astralenchant.common.registry.AEEntityTypes;
 import net.scratch221171.astralenchant.common.registry.AEItems;
@@ -127,6 +128,7 @@ public class AstralEnchant {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             ModNetworking.register();
+            AECriteriaTriggers.register();
             BrewingRecipeHandler.registerBrewingRecipes();
         });
     }

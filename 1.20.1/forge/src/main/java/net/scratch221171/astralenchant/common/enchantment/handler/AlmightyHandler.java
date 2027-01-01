@@ -1,6 +1,7 @@
 package net.scratch221171.astralenchant.common.enchantment.handler;
 
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
@@ -11,7 +12,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GameMasterBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.TierSortingRegistry;
+import net.minecraftforge.event.level.BlockEvent;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
+import net.scratch221171.astralenchant.common.registry.AECriteriaTriggers;
 import net.scratch221171.astralenchant.common.util.AEUtil;
 import net.scratch221171.astralenchant.config.ServerConfig;
 
@@ -82,5 +85,13 @@ public class AlmightyHandler {
         int level = AEUtil.getEnchantmentLevel(AEEnchantments.ALMIGHTY, tool);
         if (level < 4) return hardness;
         return (float) ServerConfig.EnchantmentSettings.Almighty.UNBREAKABLE_BLOCK_HARDNESS.getAsDouble();
+    }
+
+    public static void triggerAdvancement(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
+        BlockState state = event.getState();
+        float hardness = state.getDestroySpeed(event.getLevel(), event.getPos());
+        if (hardness >= 0 || modifyDestroySpeed(hardness, state, player.getMainHandItem()) < 0) return;
+        AECriteriaTriggers.BREAK_UNBREAKABLE.trigger(player);
     }
 }

@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "astralenchant:config_condition",
+      "config_id": "mystic_remnants"
+    }
+  ],
+  "parent": "astralenchant:enchantment_vessel",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:enchanted_book",
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "astralenchant:mystic_remnants"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.astralenchant.mystic_remnants.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "astralenchant:allay_wing"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.astralenchant.mystic_remnants.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
