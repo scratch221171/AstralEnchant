@@ -24,6 +24,10 @@ public class AEDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> EXTRA_DURABILITY =
             register("extra_durability", builder -> builder.persistent(Codec.intRange(0, Integer.MAX_VALUE)));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STORED_ENERGY =
+            register("stored_energy", builder -> builder.persistent(Codec.intRange(0, Integer.MAX_VALUE))
+                    .ignoreSwapAnimation());
+
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(
             String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return REGISTER.register(

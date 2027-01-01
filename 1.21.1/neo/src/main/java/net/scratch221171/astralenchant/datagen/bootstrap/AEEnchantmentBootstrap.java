@@ -45,6 +45,7 @@ public class AEEnchantmentBootstrap {
         consumer.accept(
                 AEEnchantments.ENGINEERING,
                 new AndCondition(List.of(new ConfigCondition(ConfigID.ENGINEERING), WrenchCondition.INSTANCE)));
+        consumer.accept(AEEnchantments.ELECTRIFICATION, new ConfigCondition(ConfigID.ELECTRIFICATION));
 
         consumer.accept(
                 AEEnchantments.EXPANSE,

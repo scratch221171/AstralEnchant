@@ -63,6 +63,7 @@ public final class ID {
             REPRISAL = "reprisal",
             RENOWN = "renown",
             ENGINEERING = "engineering",
+            ELECTRIFICATION = "electrification",
 
             // Attribute
             COOLDOWN_DURATION = "cooldown_duration",

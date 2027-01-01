@@ -3,6 +3,7 @@ package net.scratch221171.astralenchant.compat.oritech;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.scratch221171.astralenchant.Constants;
+import net.scratch221171.astralenchant.compat.oritech.handler.OritechElectrificationHandler;
 import net.scratch221171.astralenchant.compat.oritech.handler.OritechEngineeringHandler;
 
 public class OritechCompat {
@@ -13,6 +14,7 @@ public class OritechCompat {
         } else {
             Constants.LOGGER.warn("This version of Oritech is not supported by the Engineering enchantment");
         }
+        NeoForge.EVENT_BUS.addListener(OritechElectrificationHandler::warnIfRailgunChanged);
     }
 
     private static boolean hasWrench() {

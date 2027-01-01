@@ -1,29 +1,39 @@
 package net.scratch221171.astralenchant.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.extensions.IItemStackExtension;
 import net.scratch221171.astralenchant.common.enchantment.handler.AlmightyHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ElectrificationHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EngineeringHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.event.ItemSetEnchantmentEvent;
@@ -36,6 +46,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemStack.class)
@@ -122,7 +133,72 @@ public abstract class ItemStackMixin implements IItemStackExtension, ItemInstanc
         ItemStack self = (ItemStack) (Object) this;
         if (enchantment.is(AEEnchantments.AFFINITY) || AEUtil.getEnchantmentLevel(AEEnchantments.AFFINITY, self) > 0)
             return true;
-        return IItemStackExtension.super.supportsEnchantment(enchantment);
+        return IItemStackExtension.super.supportsEnchantment(enchantment)
+                || enchantment.is(AEEnchantments.ELECTRIFICATION) && ElectrificationHandler.isElectricGear(self);
+    }
+
+    @WrapMethod(method = "mineBlock")
+    private void astralenchant$useStoredEnergy(
+            Level level, BlockState state, BlockPos pos, Player player, Operation<Void> original) {
+        ElectrificationHandler.mineBlock(
+                (ItemStack) (Object) this, level, state, pos, player, () -> original.call(level, state, pos, player));
+    }
+
+    @WrapMethod(method = "use")
+    private InteractionResult astralenchant$powerAttack(
+            Level level, Player player, InteractionHand hand, Operation<InteractionResult> original) {
+        return ElectrificationHandler.use(
+                (ItemStack) (Object) this, level, player, () -> original.call(level, player, hand));
+    }
+
+    @WrapMethod(method = "finishUsingItem")
+    private ItemStack astralenchant$powerAttack(Level level, LivingEntity user, Operation<ItemStack> original) {
+        return ElectrificationHandler.use((ItemStack) (Object) this, level, user, () -> original.call(level, user));
+    }
+
+    @WrapMethod(method = "releaseUsing")
+    private void astralenchant$powerAttack(Level level, LivingEntity user, int timeLeft, Operation<Void> original) {
+        ElectrificationHandler.use((ItemStack) (Object) this, level, user, () -> original.call(level, user, timeLeft));
+    }
+
+    @Inject(method = "inventoryTick", at = @At("HEAD"))
+    private void astralenchant$refillEnergy(Level level, Entity entity, @Nullable EquipmentSlot slot, CallbackInfo ci) {
+        ElectrificationHandler.refill((ItemStack) (Object) this, level);
+    }
+
+    /** 壊れないアイテムではすぐに処理が終わってしまうので、その前に電力を払わせる */
+    @WrapMethod(
+            method =
+                    "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V")
+    private void astralenchant$useStoredEnergy(
+            int damage,
+            ServerLevel level,
+            @Nullable LivingEntity entity,
+            Consumer<Item> onBreak,
+            Operation<Void> original) {
+        try {
+            original.call(
+                    ElectrificationHandler.startWearing((ItemStack) (Object) this, damage, entity),
+                    level,
+                    entity,
+                    onBreak);
+        } finally {
+            ElectrificationHandler.stopWearing();
+        }
+    }
+
+    /** トライデントを投げるときは、この処理で耐久値が減る */
+    @WrapMethod(method = "hurtWithoutBreaking")
+    private void astralenchant$useStoredEnergy(int damage, Player player, Operation<Void> original) {
+        if (player.level().isClientSide()) {
+            original.call(damage, player);
+            return;
+        }
+        try {
+            original.call(ElectrificationHandler.startWearing((ItemStack) (Object) this, damage, player), player);
+        } finally {
+            ElectrificationHandler.stopWearing();
+        }
     }
 
     @WrapOperation(

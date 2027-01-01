@@ -202,6 +202,39 @@ public class ServerConfig {
             public static final ConfigEntries ENTRIES = BUILDER.build();
         }
 
+        public static final ConfigEntries ELECTRIFICATION =
+                BUILDER.comment("Electrification").category(ConfigID.ELECTRIFICATION, Electrification.ENTRIES);
+
+        public static final class Electrification {
+            private static final ConfigEntryBuilder BUILDER = new ConfigEntryBuilder();
+
+            public static final ConfigEntry.ListEntry<Integer> PERFORMANCE_MULTIPLIERS = BUILDER.defineList(
+                    ConfigID.PERFORMANCE_MULTIPLIERS,
+                    List.of(2, 3, 5),
+                    () -> 1,
+                    e -> e instanceof Integer i && i >= 1 && i <= 1000);
+
+            public static final ConfigEntry.IntEntry MULTIPLIER_PER_EXTRA_LEVEL =
+                    BUILDER.defineInRange(ConfigID.MULTIPLIER_PER_EXTRA_LEVEL, 2, 0, 1000);
+
+            public static final ConfigEntry.DoubleEntry ARMOR_DIVISOR =
+                    BUILDER.defineInRange(ConfigID.ARMOR_DIVISOR, 4.0, 0.01, Double.MAX_VALUE);
+
+            public static final ConfigEntry.IntEntry ENERGY_PER_DURABILITY =
+                    BUILDER.defineInRange(ConfigID.ENERGY_PER_DURABILITY, 200, 0, 1_000_000);
+
+            public static final ConfigEntry.IntEntry UNBREAKABLE_ENERGY_PER_DURABILITY =
+                    BUILDER.defineInRange(ConfigID.UNBREAKABLE_ENERGY_PER_DURABILITY, 200, 0, 1_000_000);
+
+            public static final ConfigEntry.IntEntry BASE_CAPACITY =
+                    BUILDER.defineInRange(ConfigID.BASE_CAPACITY, 100_000, 1, Integer.MAX_VALUE);
+
+            public static final ConfigEntry.IntEntry CAPACITY_GROWTH =
+                    BUILDER.defineInRange(ConfigID.CAPACITY_GROWTH, 4, 1, 100);
+
+            public static final ConfigEntries ENTRIES = BUILDER.build();
+        }
+
         public static final ConfigEntries ENTRIES = BUILDER.build();
     }
 

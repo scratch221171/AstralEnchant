@@ -62,6 +62,7 @@ public class EnchantmentEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         WeaponUtil.markProjectile(e);
+        ElectrificationHandler.markProjectile(e);
     }
 
     // 落ちたアイテムを直接回収するmodより先に、中身を入れておく
@@ -74,6 +75,7 @@ public class EnchantmentEvents {
     private static void onTickPost(ServerTickEvent.Post e) {
         FeatherTouchHandler.clearCache(e);
         ReprisalHandler.strike(e);
+        ElectrificationHandler.endTick();
     }
 
     @SubscribeEvent
@@ -126,6 +128,17 @@ public class EnchantmentEvents {
     @SubscribeEvent
     private static void onExplosionDetonate(ExplosionEvent.Detonate e) {
         ReprisalHandler.protectBlocks(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onDamagePre(LivingDamageEvent.Pre e) {
+        ElectrificationHandler.reduceDamage(e);
+    }
+
+    // 他のmodの計算も含めた全体に掛ける
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    private static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
+        ElectrificationHandler.multiplyBreakSpeed(e);
     }
 
     @SubscribeEvent

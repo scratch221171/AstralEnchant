@@ -17,10 +17,12 @@
     "IExperienceOrbAccessor",
     "ILivingEntityAccessor",
     "IProjectileInvoker",
+    "ItemCapabilityMixin",
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
     "PlayerMixin",
+    "ProjectileWeaponItemMixin",
     "RegistryDataLoaderMixin"
   ],
   "injectors": {
@@ -30,7 +32,9 @@
     "requireAnnotations": true
   },
   "client": [
+    "client.ItemInHandRendererMixin",
     "client.LocalPlayerMixin",
+    "client.MultiPlayerGameModeMixin",
     "compat.client.appleskin.HUDOverlayHandlerAccessor"
   ]
 }

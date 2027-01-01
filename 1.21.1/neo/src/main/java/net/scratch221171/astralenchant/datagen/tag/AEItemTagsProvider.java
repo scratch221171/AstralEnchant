@@ -54,6 +54,14 @@ public class AEItemTagsProvider extends ItemTagsProvider {
         copy(AETags.Blocks.STORAGE_BLOCKS_ARCANIUM, AETags.Items.STORAGE_BLOCKS_ARCANIUM);
         tag(Tags.Items.STORAGE_BLOCKS).addTag(AETags.Items.STORAGE_BLOCKS_ARCANIUM);
 
+        tag(AETags.Items.ELECTRIFICATION_ENCHANTABLE)
+                .addOptionalTag(ItemTags.MINING_LOOT_ENCHANTABLE)
+                .addOptionalTag(ItemTags.WEAPON_ENCHANTABLE)
+                .addOptionalTag(ItemTags.BOW_ENCHANTABLE)
+                .addOptionalTag(ItemTags.CROSSBOW_ENCHANTABLE)
+                .addOptionalTag(ItemTags.TRIDENT_ENCHANTABLE)
+                .addOptionalTag(ItemTags.ARMOR_ENCHANTABLE);
+
         tag(ItemTags.HEAD_ARMOR).add(AEItems.ARCANIUM_HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(AEItems.ARCANIUM_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(AEItems.ARCANIUM_LEGGINGS.get());

@@ -9,11 +9,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.scratch221171.astralenchant.common.enchantment.handler.ElectrificationHandler;
 import net.scratch221171.astralenchant.common.init.AEEnchantments;
 import org.jetbrains.annotations.NotNull;
 
 public class AEEnchantment extends Enchantment {
     private static final EnchantmentCategory ANY_ITEM = EnchantmentCategory.create("ASTRALENCHANT_ANY", item -> true);
+    private static final EnchantmentCategory TOOL_WEAPON_ARMOR = EnchantmentCategory.create(
+            "ASTRALENCHANT_TOOL_WEAPON_ARMOR",
+            item -> EnchantmentCategory.DIGGER.canEnchant(item)
+                    || EnchantmentCategory.WEAPON.canEnchant(item)
+                    || EnchantmentCategory.BOW.canEnchant(item)
+                    || EnchantmentCategory.CROSSBOW.canEnchant(item)
+                    || EnchantmentCategory.TRIDENT.canEnchant(item)
+                    || EnchantmentCategory.ARMOR.canEnchant(item));
 
     private final ResourceKey<Enchantment> key;
     private final AEEnchantments.Definition definition;
@@ -41,6 +50,7 @@ public class AEEnchantment extends Enchantment {
             case CHEST_ARMOR -> EnchantmentCategory.ARMOR_CHEST;
             case LEG_ARMOR -> EnchantmentCategory.ARMOR_LEGS;
             case FOOT_ARMOR -> EnchantmentCategory.ARMOR_FEET;
+            case TOOL_WEAPON_ARMOR -> TOOL_WEAPON_ARMOR;
         };
     }
 
@@ -99,6 +109,7 @@ public class AEEnchantment extends Enchantment {
         if (key == AEEnchantments.AFFINITY) return true;
         // 1.20.1のWEAPONは剣だけなので、1.21と同じく斧にも付けられるようにする
         if (definition.target() == AEEnchantments.Target.WEAPON && stack.getItem() instanceof AxeItem) return true;
+        if (key == AEEnchantments.ELECTRIFICATION && ElectrificationHandler.isElectricGear(stack)) return true;
         return super.canEnchant(stack);
     }
 

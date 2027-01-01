@@ -748,6 +748,21 @@ public class AERecipeProvider extends RecipeProvider {
                             .define('3', Items.PISTON)
                             .define('4', AETags.Items.KNOWN_WRENCHES)
                             .define('5', AEItems.ENCHANTMENT_VESSEL));
+
+            enchantedBookRecipe(
+                    output.withConditions(new ConfigCondition(ConfigID.ELECTRIFICATION)),
+                    holderLookup,
+                    AEEnchantments.ELECTRIFICATION,
+                    builder -> builder.unlockedBy(
+                                    getHasName(AEItems.ENCHANTMENT_VESSEL), has(AEItems.ENCHANTMENT_VESSEL))
+                            .pattern("121")
+                            .pattern("343")
+                            .pattern("151")
+                            .define('1', Tags.Items.STORAGE_BLOCKS_REDSTONE)
+                            .define('2', Items.LIGHTNING_ROD)
+                            .define('3', Tags.Items.STORAGE_BLOCKS_COPPER)
+                            .define('4', Items.REDSTONE_LAMP)
+                            .define('5', AEItems.ENCHANTMENT_VESSEL));
         }
 
         {

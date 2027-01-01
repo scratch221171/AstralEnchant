@@ -7,6 +7,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.client.enchantment.handler.CurseOfIgnoranceClientHandler;
+import net.scratch221171.astralenchant.client.enchantment.handler.ElectrificationClientHandler;
 import net.scratch221171.astralenchant.client.enchantment.handler.EssenceOfEnchantmentClientHandler;
 import net.scratch221171.astralenchant.client.enchantment.handler.OverMendingClientHandler;
 import net.scratch221171.astralenchant.client.enchantment.handler.OverloadClientHandler;
@@ -19,6 +20,7 @@ public class EnchantmentEvents {
         EssenceOfEnchantmentClientHandler.shine(event);
         OverloadClientHandler.rainbowColor(event);
         OverMendingClientHandler.insertExtraDurabilityLine(event);
+        ElectrificationClientHandler.insertEnergyLine(event);
         CurseOfIgnoranceClientHandler.makeUnreadable(event);
     }
 }

@@ -25,6 +25,7 @@ import net.scratch221171.astralenchant.Constants;
 import net.scratch221171.astralenchant.common.enchantment.handler.AffinityHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.AttributeEffectHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.CurseOfEnchantmentHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ElectrificationHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.EssenceOfEnchantmentHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.FeatherTouchHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.NullificationHandler;
@@ -56,6 +57,7 @@ public class EnchantmentEvents {
         if (e.phase != TickEvent.Phase.END) return;
         FeatherTouchHandler.clearCache();
         ReprisalHandler.strike();
+        ElectrificationHandler.endTick();
     }
 
     @SubscribeEvent
@@ -82,6 +84,12 @@ public class EnchantmentEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingHurtLast(LivingHurtEvent e) {
         ReprisalHandler.reduceDamage(e);
+    }
+
+    // 他のmodの計算も含めた全体に掛ける
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
+        ElectrificationHandler.multiplyBreakSpeed(e);
     }
 
     @SubscribeEvent
@@ -146,6 +154,7 @@ public class EnchantmentEvents {
     @SubscribeEvent
     public static void onEntityJoinLevel(EntityJoinLevelEvent e) {
         WeaponUtil.markProjectile(e);
+        ElectrificationHandler.markProjectile(e);
     }
 
     // 落ちたアイテムを直接回収するmodより先に、中身を入れておく

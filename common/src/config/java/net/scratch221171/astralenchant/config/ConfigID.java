@@ -40,6 +40,14 @@ public class ConfigID {
             ATTACKS_PER_LEVEL = "attacks_per_level",
             // Renown
             HEALTH_DIVISOR = "health_divisor",
+            // Electrification
+            PERFORMANCE_MULTIPLIERS = "performance_multipliers",
+            MULTIPLIER_PER_EXTRA_LEVEL = "multiplier_per_extra_level",
+            ARMOR_DIVISOR = "armor_divisor",
+            ENERGY_PER_DURABILITY = "energy_per_durability",
+            UNBREAKABLE_ENERGY_PER_DURABILITY = "unbreakable_energy_per_durability",
+            BASE_CAPACITY = "base_capacity",
+            CAPACITY_GROWTH = "capacity_growth",
             // Item Settings
             // Ender Hand
             ENDER_HAND = "ender_hand",
@@ -69,6 +77,7 @@ public class ConfigID {
             REPRISAL = "reprisal",
             RENOWN = "renown",
             ENGINEERING = "engineering",
+            ELECTRIFICATION = "electrification",
             // Recipe Toggling
             VANILLA_ENCHANTED_BOOKS = "vanilla_enchanted_books",
             DISPLAY_CONDITION = "display_condition",

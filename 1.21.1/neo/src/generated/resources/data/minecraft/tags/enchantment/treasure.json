@@ -29,6 +29,10 @@
       "required": false
     },
     {
+      "id": "astralenchant:electrification",
+      "required": false
+    },
+    {
       "id": "astralenchant:endless_appetite",
       "required": false
     },

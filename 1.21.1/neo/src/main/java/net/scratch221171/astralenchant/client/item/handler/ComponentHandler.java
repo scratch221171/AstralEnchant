@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.scratch221171.astralenchant.client.item.renderer.ExtraDurabilityBarDecorator;
 import net.scratch221171.astralenchant.client.item.renderer.ProgressBarDecorator;
+import net.scratch221171.astralenchant.client.item.renderer.StoredEnergyBarDecorator;
 import net.scratch221171.astralenchant.common.component.DisabledEnchantments;
 import net.scratch221171.astralenchant.common.registry.AEDataComponents;
 import net.scratch221171.astralenchant.common.registry.AEItems;
@@ -32,6 +33,7 @@ public class ComponentHandler {
         for (Item item : BuiltInRegistries.ITEM) {
             if (item != Items.AIR) {
                 event.register(item, new ExtraDurabilityBarDecorator());
+                event.register(item, new StoredEnergyBarDecorator());
             }
         }
     }

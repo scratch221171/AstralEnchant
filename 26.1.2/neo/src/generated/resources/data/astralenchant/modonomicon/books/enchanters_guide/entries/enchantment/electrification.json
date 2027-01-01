@@ -1,0 +1,21 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/square_gold",
+    "width": 26
+  },
+  "category": "astralenchant:enchantment",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "enchantment.astralenchant.electrification.desc",
+  "icon": {
+    "id": "minecraft:lightning_rod"
+  },
+  "id": "astralenchant:enchantment/electrification",
+  "name": "enchantment.astralenchant.electrification",
+  "sort_number": 21,
+  "x": 0,
+  "y": 0
+}

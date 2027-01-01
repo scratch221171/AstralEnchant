@@ -6,7 +6,8 @@
   "mixins": [
     "apothic.ApothEnchantmentHelperMixin",
     "ftbultimine.FTBUltimineMixin",
-    "justdirethings.BlockBreakerMixin"
+    "justdirethings.BlockBreakerMixin",
+    "oritech.EndericRailgunItemMixin"
   ],
   "client": [
     "client.bettercombat.TargetFinderMixin"

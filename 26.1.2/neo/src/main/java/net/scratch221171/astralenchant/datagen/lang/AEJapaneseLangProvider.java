@@ -84,12 +84,14 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addEnchantmentWithDesc(AEEnchantments.REPRISAL, "擬写", "受けた攻撃をためて、次に攻撃を当てた相手にまとめてそっくり返します。");
         addEnchantmentWithDesc(AEEnchantments.RENOWN, "威名", "達成した進捗の数に応じて、弱いモブが襲ってこなくなります。");
         addEnchantmentWithDesc(AEEnchantments.ENGINEERING, "整備", "他のmodのレンチとしても使えるようにします。");
+        addEnchantmentWithDesc(AEEnchantments.ELECTRIFICATION, "通電", "電力をためておき、それを使って性能を大きく引き上げます。");
 
         addAttributeWithDesc(AEAttributes.COOLDOWN_DURATION, "クールダウン時間", "アイテム使用のクールダウン時間の倍率");
         addAttributeWithDesc(AEAttributes.FOOD_LEVEL_CAP_MULTIPLIER, "満腹度上限", "満腹度の上限の倍率");
 
         add("item.disabled_enchantments", "無効化されたエンチャント: %s個");
         add("item.extra_durability", "追加の耐久値: ");
+        add("item.stored_energy", "電力: %s / %s FE");
 
         add("itemGroup." + Constants.MODID + ".main", "Astral Enchant");
         add("itemGroup." + Constants.MODID + ".enchantment", "Astral Enchant - エンチャント");
@@ -141,6 +143,15 @@ public class AEJapaneseLangProvider extends AELangProvider implements Modonomico
         addConfigWithDesc(ConfigID.ATTACKS_PER_LEVEL, "レベルごとの攻撃数", "レベルnのとき、最近受けた順に n * (攻撃数) 回分までためられます。");
         addConfigWithDesc(
                 ConfigID.HEALTH_DIVISOR, "最大体力の除数", "レベルnのとき、襲ってこなくなるモブの最大体力の上限は以下の計算式で表されます：n * (進捗の数)^2 / (除数)");
+        addConfigWithDesc(
+                ConfigID.PERFORMANCE_MULTIPLIERS, "性能の倍率", "レベル1から順に並べた、採掘速度と攻撃力の倍率。耐久値と電力の消費は (倍率)^2 倍になります。");
+        addConfigWithDesc(ConfigID.MULTIPLIER_PER_EXTRA_LEVEL, "超過レベルごとの倍率", "上の一覧を超えたレベル1つごとに増える倍率。");
+        addConfigWithDesc(ConfigID.ARMOR_DIVISOR, "防具の除数", "受けるダメージは次の値で割られます：1 + (身に着けた防具の(倍率 - 1)の合計) / (除数)");
+        addConfigWithDesc(ConfigID.ENERGY_PER_DURABILITY, "耐久値1あたりの電力（FE）", "本来減る耐久値1につき使われる電力：(この値) * (倍率)^2");
+        addConfigWithDesc(
+                ConfigID.UNBREAKABLE_ENERGY_PER_DURABILITY, "壊れないアイテムの追加電力（FE）", "耐久値が減らないアイテムで、耐久値1あたりの電力に加算される値。");
+        addConfigWithDesc(ConfigID.BASE_CAPACITY, "容量の基本値（FE）", "レベルnのときの容量：(容量の基本値) * (容量の増加率)^(n - 1)");
+        addConfigWithDesc(ConfigID.CAPACITY_GROWTH, "容量の増加率", "レベルnのときの容量：(容量の基本値) * (容量の増加率)^(n - 1)");
         addConfig("item_settings", "アイテムの設定");
         addConfig(ConfigID.ENDER_HAND, "エンダーハンド");
         addConfigWithDesc(ConfigID.BLOCKS_PER_FOOD, "満腹度1あたりの距離", "満腹度1で移動できるブロック数。端数は切り上げられます。");

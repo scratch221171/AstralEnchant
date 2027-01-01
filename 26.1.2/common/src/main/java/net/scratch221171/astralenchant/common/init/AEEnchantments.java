@@ -255,7 +255,18 @@ public class AEEnchantments {
                                     MIN_COST,
                                     MAX_COST,
                                     16,
-                                    EquipmentSlotGroup.MAINHAND)));
+                                    EquipmentSlotGroup.MAINHAND))),
+            ELECTRIFICATION =
+                    create(
+                            ID.ELECTRIFICATION,
+                            lookups -> Enchantment.enchantment(Enchantment.definition(
+                                    lookups.items().getOrThrow(AETags.Items.ELECTRIFICATION_ENCHANTABLE),
+                                    1,
+                                    3,
+                                    MIN_COST,
+                                    MAX_COST,
+                                    32,
+                                    EquipmentSlotGroup.ANY)));
 
     private static ResourceKey<Enchantment> create(
             String name, Function<EnchantmentLookups, Enchantment.Builder> func) {

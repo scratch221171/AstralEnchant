@@ -1,0 +1,11 @@
+{
+  "type": "modonomicon:text",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "id": "armor",
+  "show_title_separator": true,
+  "sort_number": 1,
+  "text": "book.astralenchant.enchanters_guide.enchantment.electrification.armor.text",
+  "title": "enchantment.astralenchant.electrification"
+}

@@ -13,6 +13,7 @@ public final class AEItemData {
     public static final String DISABLED_ENCHANTMENTS = "disabled_enchantments";
     public static final String EXTRA_DURABILITY = "extra_durability";
     public static final String GLINT = "glint";
+    public static final String STORED_ENERGY = "stored_energy";
 
     private AEItemData() {}
 
@@ -50,6 +51,19 @@ public final class AEItemData {
             stack.getOrCreateTagElement(ROOT).putInt(EXTRA_DURABILITY, value);
         } else {
             remove(stack, EXTRA_DURABILITY);
+        }
+    }
+
+    public static int getStoredEnergy(ItemStack stack) {
+        var data = stack.getTagElement(ROOT);
+        return data == null ? 0 : Math.max(0, data.getInt(STORED_ENERGY));
+    }
+
+    public static void setStoredEnergy(ItemStack stack, int value) {
+        if (value > 0) {
+            stack.getOrCreateTagElement(ROOT).putInt(STORED_ENERGY, value);
+        } else {
+            remove(stack, STORED_ENERGY);
         }
     }
 

@@ -13,6 +13,7 @@
     "AnvilMenuMixin",
     "BlockBehaviourMixin",
     "BlockMixin",
+    "CapabilityProviderMixin",
     "DamageSourceMixin",
     "EnchantCommandMixin",
     "EnchantmentMixin",
@@ -32,8 +33,10 @@
     "client.ClientTextTooltipAccessor",
     "client.FontMixin",
     "client.GuiGraphicsMixin",
+    "client.ItemInHandRendererMixin",
     "client.LocalPlayerMixin",
     "client.MinecraftMixin",
+    "client.MultiPlayerGameModeMixin",
     "compat.client.appleskin.HUDOverlayHandlerAccessor",
     "compat.client.modonomicon.BookPageRendererMixin"
   ],

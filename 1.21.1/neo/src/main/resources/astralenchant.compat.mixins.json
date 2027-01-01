@@ -11,7 +11,8 @@
     "ftbultimine.FTBUltimineMixin",
     "industrialforegoing.MycelialDataManagerMixin",
     "justdirethings.BlockBreakerMixin",
-    "magitech.BlockBreakEventMixin"
+    "magitech.BlockBreakEventMixin",
+    "oritech.PortableLaserItemMixin"
   ],
   "client": [
     "client.bettercombat.TargetFinderMixin"

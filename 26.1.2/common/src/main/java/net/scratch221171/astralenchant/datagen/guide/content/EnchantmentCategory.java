@@ -45,6 +45,7 @@ public class EnchantmentCategory extends AECategoryProvider {
         add(new ReprisalEntry(this).generate());
         add(new RenownEntry(this).generate());
         add(new EngineeringEntry(this).generate());
+        add(new ElectrificationEntry(this).generate());
     }
 
     @Override

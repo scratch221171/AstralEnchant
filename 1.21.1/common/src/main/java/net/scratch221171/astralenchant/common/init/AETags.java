@@ -42,6 +42,9 @@ public final class AETags {
 
         /** 他のmodのレンチとして登録されているアイテム。整備を付けたツールは含まれない */
         public static final TagKey<Item> KNOWN_WRENCHES = createItem(ModUtils.loc("wrenches"));
+
+        public static final TagKey<Item> ELECTRIFICATION_ENCHANTABLE =
+                createItem(ModUtils.loc("enchantable/electrification"));
     }
 
     public static final class Entities {

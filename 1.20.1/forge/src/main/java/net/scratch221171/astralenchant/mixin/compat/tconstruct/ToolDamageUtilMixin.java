@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.scratch221171.astralenchant.common.enchantment.handler.ElectrificationHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +22,7 @@ public class ToolDamageUtilMixin {
             @Local(argsOnly = true) @Nullable LivingEntity entity,
             @Local(argsOnly = true) @Nullable ItemStack stack) {
         if (stack == null || entity instanceof Player player && player.getAbilities().instabuild) return amount;
-        return OverMendingHandler.consumeExtraDurability(stack, amount);
+        return OverMendingHandler.consumeExtraDurability(
+                stack, ElectrificationHandler.multiplyDirectWear(stack, amount));
     }
 }

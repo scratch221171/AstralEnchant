@@ -36,7 +36,8 @@ public class AEEnchantments {
         HEAD_ARMOR("armor_head"),
         CHEST_ARMOR("armor_chest"),
         LEG_ARMOR("armor_legs"),
-        FOOT_ARMOR("armor_feet");
+        FOOT_ARMOR("armor_feet"),
+        TOOL_WEAPON_ARMOR("tool, weapon, armor");
 
         private final String displayName;
 
@@ -151,7 +152,8 @@ public class AEEnchantments {
             CURSE_OF_INTANGIBILITY = createCurse(ID.CURSE_OF_INTANGIBILITY, Target.FOOT_ARMOR, 32, Slots.FEET, false),
             REPRISAL = create(ID.REPRISAL, Target.WEAPON, 3, 32, Slots.MAINHAND),
             RENOWN = create(ID.RENOWN, Target.HEAD_ARMOR, 3, 16, Slots.HEAD),
-            ENGINEERING = create(ID.ENGINEERING, Target.MINING_TOOL, 1, 16, Slots.MAINHAND);
+            ENGINEERING = create(ID.ENGINEERING, Target.MINING_TOOL, 1, 16, Slots.MAINHAND),
+            ELECTRIFICATION = create(ID.ELECTRIFICATION, Target.TOOL_WEAPON_ARMOR, 3, 32, Slots.ANY);
 
     private static ResourceKey<Enchantment> create(
             String name, Target target, int maxLevel, int anvilCost, Slots slots, AttributeEffect... effects) {

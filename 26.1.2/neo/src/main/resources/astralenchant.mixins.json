@@ -17,10 +17,12 @@
     "IExperienceOrbAccessor",
     "ILivingEntityAccessor",
     "IProjectileInvoker",
+    "ItemCapabilityMixin",
     "ItemCooldownsMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
     "PlayerMixin",
+    "ProjectileWeaponItemMixin",
     "RegistryDataLoaderMixin",
     "compat.curios.CurioAttributeModifiersMixin"
   ],
@@ -32,6 +34,7 @@
   },
   "client": [
     "client.LocalPlayerMixin",
+    "client.MultiPlayerGameModeMixin",
     "compat.client.appleskin.HUDOverlayHandlerAccessor"
   ]
 }

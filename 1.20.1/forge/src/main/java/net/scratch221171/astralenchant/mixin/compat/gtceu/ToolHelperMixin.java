@@ -2,6 +2,7 @@ package net.scratch221171.astralenchant.mixin.compat.gtceu;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.item.ItemStack;
+import net.scratch221171.astralenchant.common.enchantment.handler.ElectrificationHandler;
 import net.scratch221171.astralenchant.common.enchantment.handler.OverMendingHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -20,6 +21,7 @@ public class ToolHelperMixin {
             ordinal = 0)
     private static int astralenchant$consumeExtraDurability(
             int postUnbreakingDamage, @Local(argsOnly = true) ItemStack stack) {
-        return OverMendingHandler.consumeExtraDurability(stack, postUnbreakingDamage);
+        return OverMendingHandler.consumeExtraDurability(
+                stack, ElectrificationHandler.multiplyDirectWear(stack, postUnbreakingDamage));
     }
 }

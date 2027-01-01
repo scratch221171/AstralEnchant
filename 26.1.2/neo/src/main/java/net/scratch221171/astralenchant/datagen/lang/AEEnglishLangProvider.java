@@ -126,6 +126,10 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 "Keeps weaker mobs from attacking you, based on the number of advancements you have made.");
         addEnchantmentWithDesc(
                 AEEnchantments.ENGINEERING, "Engineering", "Lets the tool also be used as other mods' wrenches.");
+        addEnchantmentWithDesc(
+                AEEnchantments.ELECTRIFICATION,
+                "Electrification",
+                "Stores energy and spends it to greatly boost performance.");
 
         addAttributeWithDesc(
                 AEAttributes.COOLDOWN_DURATION,
@@ -136,6 +140,7 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
 
         add("item.disabled_enchantments", "disabled enchantment(s): %s");
         add("item.extra_durability", "Extra Durability: ");
+        add("item.stored_energy", "Energy: %s / %s FE");
 
         add("itemGroup." + Constants.MODID + ".main", "Astral Enchant");
         add("itemGroup." + Constants.MODID + ".enchantment", "Astral Enchant - Enchantment");
@@ -249,6 +254,34 @@ public class AEEnglishLangProvider extends AELangProvider implements Modonomicon
                 ConfigID.HEALTH_DIVISOR,
                 "Maximum Health Divisor",
                 "At level n, mobs stop attacking you if their maximum health is at or below: n * (advancements)^2 / (divisor)");
+        addConfigWithDesc(
+                ConfigID.PERFORMANCE_MULTIPLIERS,
+                "Performance Multipliers",
+                "The multipliers for mining speed and attack damage, from level 1 upwards. Durability and energy are used up (multiplier)^2 times as fast.");
+        addConfigWithDesc(
+                ConfigID.MULTIPLIER_PER_EXTRA_LEVEL,
+                "Multiplier per Extra Level",
+                "How much the multiplier grows for each level beyond the list above.");
+        addConfigWithDesc(
+                ConfigID.ARMOR_DIVISOR,
+                "Armor Divisor",
+                "Damage is divided by: 1 + (sum of (multiplier - 1) over all worn armor) / (divisor)");
+        addConfigWithDesc(
+                ConfigID.ENERGY_PER_DURABILITY,
+                "Energy per Durability (FE)",
+                "Energy used per point of durability that would normally be lost: (this value) * (multiplier)^2");
+        addConfigWithDesc(
+                ConfigID.UNBREAKABLE_ENERGY_PER_DURABILITY,
+                "Extra Energy for Unbreakable Items (FE)",
+                "Added to the energy per durability for items that do not lose durability.");
+        addConfigWithDesc(
+                ConfigID.BASE_CAPACITY,
+                "Base Capacity (FE)",
+                "At level n, the capacity is: (Base Capacity) * (Capacity Growth)^(n - 1)");
+        addConfigWithDesc(
+                ConfigID.CAPACITY_GROWTH,
+                "Capacity Growth",
+                "At level n, the capacity is: (Base Capacity) * (Capacity Growth)^(n - 1)");
         addConfig("item_settings", "Item Settings");
         addConfig(ConfigID.ENDER_HAND, "Ender Hand");
         addConfigWithDesc(

@@ -53,6 +53,14 @@ public class AEItemTagsProvider extends BlockTagCopyingItemTagProvider {
 
         tag(AEArmorMaterials.REPAIRS_ARCANIUM_ARMOR).addTag(AETags.Items.INGOTS_ARCANIUM);
 
+        tag(AETags.Items.ELECTRIFICATION_ENCHANTABLE)
+                .addTag(ItemTags.MINING_LOOT_ENCHANTABLE)
+                .addTag(ItemTags.WEAPON_ENCHANTABLE)
+                .addTag(ItemTags.BOW_ENCHANTABLE)
+                .addTag(ItemTags.CROSSBOW_ENCHANTABLE)
+                .addTag(ItemTags.TRIDENT_ENCHANTABLE)
+                .addTag(ItemTags.ARMOR_ENCHANTABLE);
+
         tag(ItemTags.HEAD_ARMOR).add(AEItems.ARCANIUM_HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(AEItems.ARCANIUM_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(AEItems.ARCANIUM_LEGGINGS.get());

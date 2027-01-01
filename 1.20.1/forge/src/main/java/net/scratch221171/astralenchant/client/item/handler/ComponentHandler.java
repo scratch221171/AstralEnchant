@@ -10,6 +10,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.scratch221171.astralenchant.client.item.renderer.ExtraDurabilityBarDecorator;
 import net.scratch221171.astralenchant.client.item.renderer.ProgressBarDecorator;
+import net.scratch221171.astralenchant.client.item.renderer.StoredEnergyBarDecorator;
 import net.scratch221171.astralenchant.common.component.AEItemData;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 
@@ -31,6 +32,7 @@ public class ComponentHandler {
         for (Item item : ForgeRegistries.ITEMS) {
             if (item != Items.AIR) {
                 event.register(item, new ExtraDurabilityBarDecorator());
+                event.register(item, new StoredEnergyBarDecorator());
             }
         }
     }

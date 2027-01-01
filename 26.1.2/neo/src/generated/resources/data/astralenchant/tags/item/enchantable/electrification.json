@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:enchantable/mining_loot",
+    "#minecraft:enchantable/weapon",
+    "#minecraft:enchantable/bow",
+    "#minecraft:enchantable/crossbow",
+    "#minecraft:enchantable/trident",
+    "#minecraft:enchantable/armor"
+  ]
+}
