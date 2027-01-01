@@ -79,6 +79,7 @@ public class ReprisalHandler {
     private static boolean striking = false;
     private static @Nullable Return current;
     private static boolean tickingEffects = false;
+    private static @Nullable HeldWeapon heldWeapon;
 
     /** 攻撃に伴う炎上や効果は、ダメージとは別に、同じtickの間に与えられる */
     private static class Window {
@@ -114,6 +115,9 @@ public class ReprisalHandler {
             this.damage = (float) (attack.getFloat(DAMAGE_KEY) * getRatio());
         }
     }
+
+    /** 覚えた武器を持たせている間、本来の武器を預かる */
+    private record HeldWeapon(ServerPlayer owner, int slot, ItemStack stack) {}
 
     /** 攻撃者が直接当てたことにすると、「直接殴ったとき」に発動する他のmodの効果が追撃の数だけ繰り返されてしまう */
     public static class FollowUpSource extends DamageSource {
@@ -426,7 +430,6 @@ public class ReprisalHandler {
         var accessor = (ILivingEntityAccessor) attacker;
         var inventory = attacker.getInventory();
         int slot = inventory.selected;
-        ItemStack held = inventory.items.get(slot);
         int strength = accessor.astralenchant$getAttackStrengthTicker();
         var movement = attacker.getDeltaMovement();
         boolean sprinting = attacker.isSprinting();
@@ -435,18 +438,26 @@ public class ReprisalHandler {
         // 空中にいて落ちていないことにすると、周りを巻き込む攻撃にも、クリティカルにもならない
         attacker.setOnGround(false);
         attacker.fallDistance = 0;
+        heldWeapon = new HeldWeapon(attacker, slot, inventory.items.get(slot));
         inventory.items.set(slot, weapon);
         accessor.astralenchant$setAttackStrengthTicker(1000);
         try {
             attacker.attack(hit.target);
         } finally {
-            inventory.items.set(slot, held);
+            giveBackWeapon(attacker);
             attacker.setOnGround(onGround);
             attacker.fallDistance = fallDistance;
             accessor.astralenchant$setAttackStrengthTicker(strength);
             attacker.setDeltaMovement(movement);
             attacker.setSprinting(sprinting);
         }
+    }
+
+    /** 反撃で倒れると、その場で持ち物が落ちる。覚えた武器の方が落ちて本来の武器が消えないように、その前にも呼ばれる */
+    public static void giveBackWeapon(LivingEntity owner) {
+        if (heldWeapon == null || heldWeapon.owner != owner) return;
+        heldWeapon.owner.getInventory().items.set(heldWeapon.slot, heldWeapon.stack);
+        heldWeapon = null;
     }
 
     private static void hurtWithType(Hit hit, CompoundTag attack, float damage) {

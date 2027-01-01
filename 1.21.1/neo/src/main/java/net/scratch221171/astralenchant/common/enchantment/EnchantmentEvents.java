@@ -93,6 +93,7 @@ public class EnchantmentEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     private static void onLivingDeath(LivingDeathEvent e) {
         LastStandHandler.revivePlayer(e);
+        if (!e.isCanceled()) ReprisalHandler.giveBackWeapon(e.getEntity());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

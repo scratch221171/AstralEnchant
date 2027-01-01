@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeHooks;
 import net.scratch221171.astralenchant.common.enchantment.handler.LastStandHandler;
+import net.scratch221171.astralenchant.common.enchantment.handler.ReprisalHandler;
 import net.scratch221171.astralenchant.common.recipe.handler.GrindstoneShardHandler;
 import net.scratch221171.astralenchant.common.registry.AEItems;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +26,11 @@ public class ForgeHooksMixin {
     @Inject(method = "onLivingDeath", at = @At("HEAD"), cancellable = true)
     private static void astralenchant$revivePlayer(
             LivingEntity entity, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
-        if (LastStandHandler.revivePlayer(entity, source)) cir.setReturnValue(true);
+        if (LastStandHandler.revivePlayer(entity, source)) {
+            cir.setReturnValue(true);
+        } else {
+            ReprisalHandler.giveBackWeapon(entity);
+        }
     }
 
     // GrindstoneEvent.OnTakeItemからは、砥石の場所が分からない

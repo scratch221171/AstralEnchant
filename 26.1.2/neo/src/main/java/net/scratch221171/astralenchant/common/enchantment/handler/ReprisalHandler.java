@@ -82,6 +82,7 @@ public class ReprisalHandler {
     private static boolean striking = false;
     private static @Nullable Return current;
     private static boolean tickingEffects = false;
+    private static @Nullable HeldWeapon heldWeapon;
 
     /** 攻撃に伴う炎上や効果は、ダメージとは別に、同じtickの間に与えられる */
     private static class Window {
@@ -115,6 +116,9 @@ public class ReprisalHandler {
             this.damage = (float) (attack.getFloatOr(DAMAGE_KEY, 0) * getRatio());
         }
     }
+
+    /** 覚えた武器を持たせている間、本来の武器を預かる */
+    private record HeldWeapon(ServerPlayer owner, int slot, ItemStack stack) {}
 
     /** 攻撃者が直接当てたことにすると、「直接殴ったとき」に発動する他のmodの効果が追撃の数だけ繰り返されてしまう */
     public static class FollowUpSource extends DamageSource {
@@ -446,20 +450,29 @@ public class ReprisalHandler {
         var accessor = (ILivingEntityAccessor) attacker;
         var inventory = attacker.getInventory();
         int slot = inventory.getSelectedSlot();
-        ItemStack held = inventory.getSelectedItem();
         int strength = accessor.astralenchant$getAttackStrengthTicker();
         var movement = attacker.getDeltaMovement();
         boolean sprinting = attacker.isSprinting();
+        // 本来の武器を返した後に壊れると、代わりに左手のアイテムが消されてしまう
+        if (weapon.isDamageableItem()) weapon.setDamageValue(0);
+        heldWeapon = new HeldWeapon(attacker, slot, inventory.getSelectedItem());
         inventory.setSelectedItem(weapon);
         accessor.astralenchant$setAttackStrengthTicker(1000);
         try {
             attacker.attack(hit.target);
         } finally {
-            inventory.getNonEquipmentItems().set(slot, held);
+            giveBackWeapon(attacker);
             accessor.astralenchant$setAttackStrengthTicker(strength);
             attacker.setDeltaMovement(movement);
             attacker.setSprinting(sprinting);
         }
+    }
+
+    /** 反撃で倒れると、その場で持ち物が落ちる。覚えた武器の方が落ちて本来の武器が消えないように、その前にも呼ばれる */
+    public static void giveBackWeapon(LivingEntity owner) {
+        if (heldWeapon == null || heldWeapon.owner != owner) return;
+        heldWeapon.owner.getInventory().getNonEquipmentItems().set(heldWeapon.slot, heldWeapon.stack);
+        heldWeapon = null;
     }
 
     private static void hurtWithType(ServerLevel level, Hit hit, CompoundTag attack, float damage) {
