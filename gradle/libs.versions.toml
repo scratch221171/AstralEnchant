@@ -55,6 +55,7 @@ modonomicon-mc2612-common = { module = "com.klikli_dev:modonomicon-26.1.2-common
 modonomicon-mc2612-neoforge = { module = "com.klikli_dev:modonomicon-26.1.2-neoforge" }
 modonomicon-mc1201-common = { module = "com.klikli_dev:modonomicon-1.20.1-common" }
 modonomicon-mc1201-forge = { module = "com.klikli_dev:modonomicon-1.20.1-forge" }
+modonomicon-modrinth = { module = "maven.modrinth:modonomicon" }
 clumps = { module = "maven.modrinth:clumps" }
 appleskin = { module = "squeek.appleskin:appleskin-neoforge" }
 appleskin-forge = { module = "squeek.appleskin:appleskin-forge" }

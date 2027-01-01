@@ -16,6 +16,7 @@ val createVersion: String by project
 
 val curiosVersion: String by project
 val modonomiconVersion: String by project
+val modonomiconModrinthVersion: String by project
 val clumpsVersion: String by project
 val appleskinVersion: String by project
 
@@ -44,7 +45,8 @@ dependencies {
     ciRuntimeMods(libs.curios.forge, req(curiosVersion))
 
     modImplementation(libs.modonomicon.mc1201.forge, req(modonomiconVersion))
-    ciRuntimeMods(libs.modonomicon.mc1201.forge, req(modonomiconVersion))
+    // Mavenのjarは開発環境用の名前のままで、本番のForgeでは起動できない。CIの起動試験にはModrinthの配布版を使う
+    ciRuntimeMods(libs.modonomicon.modrinth, req(modonomiconModrinthVersion))
 
     modImplementation(libs.clumps, req(clumpsVersion))
     ciRuntimeMods(libs.clumps, req(clumpsVersion))
