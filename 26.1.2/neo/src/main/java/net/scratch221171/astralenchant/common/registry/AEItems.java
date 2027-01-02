@@ -51,9 +51,9 @@ public class AEItems {
                     registerAEItem(ID.ENCHANTMENT_VESSEL, p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)),
             RESONANT_VESSEL =
                     registerAEItem(ID.RESONANT_VESSEL, p -> p.stacksTo(1).rarity(Rarity.RARE)),
-            ROTTEN_BONE = registerAEItem(ID.ROTTEN_BONE),
-            ALLAY_WING = registerAEItem(ID.ALLAY_WING, Desc.defaultKey(), null),
-            VEX_WING = registerAEItem(ID.VEX_WING);
+            ROTTEN_BONE = registerAEItem(ID.ROTTEN_BONE, p -> p.rarity(Rarity.UNCOMMON)),
+            ALLAY_WING = registerAEItem(ID.ALLAY_WING, p -> p.rarity(Rarity.UNCOMMON), Desc.defaultKey(), null),
+            VEX_WING = registerAEItem(ID.VEX_WING, p -> p.rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<EnchantmentSeedsItem> ENCHANTMENT_SEEDS = registerAEItem(
             ID.ENCHANTMENT_SEEDS,
@@ -70,7 +70,7 @@ public class AEItems {
 
     public static final DeferredItem<EnderHandItem> ENDER_HAND = registerAEItem(
             ID.ENDER_HAND,
-            UnaryOperator.identity(),
+            p -> p.rarity(Rarity.UNCOMMON),
             Desc.defaultKey(),
             Style.EMPTY.withColor(ChatFormatting.GRAY),
             EnderHandItem::new);

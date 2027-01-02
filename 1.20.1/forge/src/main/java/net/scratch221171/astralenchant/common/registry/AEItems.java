@@ -74,9 +74,10 @@ public class AEItems {
                     registerAEItem(
                             ID.RESONANT_VESSEL,
                             () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE)),
-            ROTTEN_BONE = registerAEItem(ID.ROTTEN_BONE, Item.Properties::new),
-            ALLAY_WING = registerDescribed(ID.ALLAY_WING, Item.Properties::new, AEItem::new),
-            VEX_WING = registerAEItem(ID.VEX_WING, Item.Properties::new);
+            ROTTEN_BONE = registerAEItem(ID.ROTTEN_BONE, () -> new Item.Properties().rarity(Rarity.UNCOMMON)),
+            ALLAY_WING =
+                    registerDescribed(ID.ALLAY_WING, () -> new Item.Properties().rarity(Rarity.UNCOMMON), AEItem::new),
+            VEX_WING = registerAEItem(ID.VEX_WING, () -> new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final RegistryObject<EnchantmentSeedsItem> ENCHANTMENT_SEEDS = REGISTER.register(
             ID.ENCHANTMENT_SEEDS,
@@ -92,7 +93,8 @@ public class AEItems {
                     GRAY));
 
     public static final RegistryObject<EnderHandItem> ENDER_HAND = REGISTER.register(
-            ID.ENDER_HAND, () -> new EnderHandItem(new Item.Properties(), descKey(ID.ENDER_HAND), GRAY));
+            ID.ENDER_HAND,
+            () -> new EnderHandItem(new Item.Properties().rarity(Rarity.UNCOMMON), descKey(ID.ENDER_HAND), GRAY));
 
     public static final RegistryObject<AEItem> GLIMMERING_SEALING_WAX = REGISTER.register(
             ID.GLIMMERING_SEALING_WAX,
